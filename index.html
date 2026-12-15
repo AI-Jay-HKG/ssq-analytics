@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雙色球量化分析系統 | SSQ Analytics</title>
 <meta name="description" content="中國福利彩票雙色球分析框架：每期四組紙上推介，開獎後覆盤量度。回測顯示冇策略可靠地贏過隨機。">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261215c">
 </head>
 <body>
 <header class="site-header">
@@ -40,7 +40,7 @@
   <p class="muted">SSQ Analytics — disciplined paper analysis with post-draw reviews measured against theory. No strategy reliably beats random.</p>
 </footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>document.write('<script src="data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
+<script src="app.js?v=20261215c"></script>
 </body>
 </html>
