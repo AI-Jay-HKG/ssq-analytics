@@ -73,7 +73,9 @@ th { color: var(--muted); font-weight: 600; }
 footer { max-width: 860px; margin: 0 auto; padding: 1rem 1rem 2.5rem; font-size: .85rem; color: var(--muted); }
 a { color: var(--accent-2); }
 .balls { display: flex; gap: .45rem; flex-wrap: wrap; margin: .4rem 0; }
-.ball { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: var(--accent); color: #fff; }
-.ball.extra { background: var(--surface-2); color: var(--text); border: 2px dashed var(--accent); }
-.ball.blue { background: var(--accent-2); }
+.ball { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); box-shadow: inset -3px -4px 6px rgba(0,0,0,.25), inset 3px 4px 6px rgba(255,255,255,.35), 0 2px 4px rgba(0,0,0,.25); background: radial-gradient(circle at 32% 30%, #ff8a7a, #d81f26 62%, #a30f16); }
+.ball.blue { background: radial-gradient(circle at 32% 30%, #7ec8ff, #1668d8 62%, #0b4396); }
+.dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
+.dot.red { background: #d81f26; }
+.dot.blue { background: #1668d8; }
 .set-name { font-weight: 700; color: var(--accent); }

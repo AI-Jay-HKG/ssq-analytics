@@ -77,10 +77,10 @@
   var st = D.stats || {};
   function pairList(list) { return (list || []).map(function (x) { return pad(x[0]) + "（" + x[1] + "）"; }).join("、"); }
   var redRows = (st.reds || []).map(function (f) {
-    return "<tr><td>" + pad(f.n) + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
+    return "<tr><td><span class='dot red'></span>" + pad(f.n) + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
   }).join("");
   var blueRows = (st.blues || []).map(function (f) {
-    return "<tr><td>" + pad(f.n) + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
+    return "<tr><td><span class='dot blue'></span>" + pad(f.n) + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
   }).join("");
   document.getElementById("stats-content").innerHTML =
     '<div class="card"><h2>歷史統計（' + st.draws + " 期）</h2>" +
