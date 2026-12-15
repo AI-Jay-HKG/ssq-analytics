@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-15 13:32 HKT",
+ "updated_at": "2026-12-15 13:45 HKT",
  "framework_version": "SSQ v1",
  "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
  "pending_issue": "26144",

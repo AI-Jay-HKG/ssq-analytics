@@ -114,3 +114,10 @@ a { color: var(--accent-2); }
 .table-scroll table { min-width: 560px; }
 .small-v { font-size: 1.05rem !important; }
 hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+@media (max-width: 560px) {
+  .bar-row { flex-wrap: wrap; }
+  .bar-label { flex: 0 0 2.2rem; }
+  .bar-track { flex: 1 1 40%; }
+  .bar-val.wide { flex: 1 1 100%; text-align: left; padding-left: 2.8rem; }
+  .table-scroll table { min-width: 480px; font-size: .85rem; }
+}
