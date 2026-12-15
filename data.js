@@ -1,19 +1,19 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-15 15:17 HKT",
+ "updated_at": "2026-12-15 23:16 HKT",
  "framework_version": "SSQ v1",
  "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
- "pending_issue": "26144",
- "pending_date": "2026-12-15",
+ "pending_issue": "26145",
+ "pending_date": "2026-12-17",
  "generation": {
   "framework_version": "ssq-v1",
-  "seed_key": "26144",
-  "based_on_latest_issue": "2026143",
-  "based_on_latest_date": "2026-12-13",
-  "draws_used": 3540,
+  "seed_key": "26145",
+  "based_on_latest_issue": "2026144",
+  "based_on_latest_date": "2026-12-15",
+  "draws_used": 3541,
   "stats": {
-   "draws": 3540,
+   "draws": 3541,
    "first": {
     "issue": "2003001",
     "date": "2003-02-23",
@@ -28,20 +28,20 @@ window.SITE_DATA = {
     "blue": 11
    },
    "latest": {
-    "issue": "2026143",
-    "date": "2026-12-13",
+    "issue": "2026144",
+    "date": "2026-12-15",
     "reds": [
-     7,
-     15,
-     17,
-     21,
+     10,
+     13,
      27,
-     30
+     30,
+     31,
+     32
     ],
-    "blue": 14
+    "blue": 8
    },
-   "red_chi_square_df32": 46.42,
-   "blue_chi_square_df15": 8.46,
+   "red_chi_square_df32": 46.48,
+   "blue_chi_square_df15": 8.33,
    "red_freq_top": [
     [
      14,
@@ -99,7 +99,7 @@ window.SITE_DATA = {
     ],
     [
      31,
-     606
+     607
     ],
     [
      11,
@@ -143,7 +143,7 @@ window.SITE_DATA = {
     ],
     [
      8,
-     207
+     208
     ],
     [
      2,
@@ -157,83 +157,83 @@ window.SITE_DATA = {
    "red_omission_top": [
     [
      25,
-     14
-    ],
-    [
-     31,
-     12
-    ],
-    [
-     13,
-     11
+     15
     ],
     [
      4,
-     9
+     10
     ],
     [
      26,
-     8
+     9
     ],
     [
      11,
-     7
+     8
     ],
     [
      9,
-     6
+     7
     ],
     [
      29,
-     6
+     7
     ],
     [
      14,
-     5
+     6
     ],
     [
      19,
+     6
+    ],
+    [
+     24,
+     6
+    ],
+    [
+     2,
      5
     ]
    ],
    "blue_omission_top": [
     [
      7,
-     45
+     46
     ],
     [
      16,
-     35
+     36
     ],
     [
      6,
-     34
+     35
     ],
     [
      4,
-     24
+     25
     ],
     [
      9,
-     19
+     20
     ],
     [
      15,
-     12
+     13
     ],
     [
      11,
-     11
+     12
     ],
     [
      13,
-     10
+     11
     ]
    ],
    "red_last50_top": [
     [
      30,
-     16
+     17
     ],
     [
      22,
@@ -244,6 +244,10 @@ window.SITE_DATA = {
      14
     ],
     [
+     10,
+     12
+    ],
+    [
      13,
      12
     ],
@@ -256,19 +260,15 @@ window.SITE_DATA = {
      12
     ],
     [
-     10,
-     11
-    ],
-    [
      5,
      10
     ],
     [
-     6,
+     16,
      10
     ],
     [
-     16,
+     20,
      10
     ]
    ],
@@ -286,15 +286,15 @@ window.SITE_DATA = {
      5
     ],
     [
+     8,
+     5
+    ],
+    [
      11,
      5
     ],
     [
      3,
-     4
-    ],
-    [
-     8,
      4
     ],
     [
@@ -306,8 +306,8 @@ window.SITE_DATA = {
      3
     ]
    ],
-   "sum_mean": 100.98,
-   "sum_median": 101.0,
+   "sum_mean": 100.99,
+   "sum_median": 101,
    "sum_p10_p90": [
     74,
     128
@@ -317,151 +317,564 @@ window.SITE_DATA = {
    "avg_red_last50": 9.091
   },
   "generation": {
-   "seed_key": "26144",
-   "based_on_latest_issue": "2026143",
-   "based_on_latest_date": "2026-12-13",
+   "seed_key": "26145",
+   "based_on_latest_issue": "2026144",
+   "based_on_latest_date": "2026-12-15",
    "sets": {
     "A": {
      "reds": [
       2,
-      8,
-      19,
-      22,
-      23,
-      27
+      5,
+      17,
+      20,
+      26,
+      33
      ],
      "blue": 15,
-     "score": 0.1629,
+     "score": 0.1815,
      "metrics": {
-      "sum": 101,
+      "sum": 103,
       "odd": 3,
       "zones": [
        2,
        2,
        2
       ],
-      "span": 25,
-      "max_run": 2,
-      "consecutive_pairs": 1,
-      "avg_red_omission": 3,
+      "span": 31,
+      "max_run": 1,
+      "consecutive_pairs": 0,
+      "avg_red_omission": 3.833,
       "overall_avg_red_omission": 3.848,
-      "red_omission_top8_count": 0,
-      "avg_red_last50": 8,
+      "red_omission_top8_count": 1,
+      "avg_red_last50": 9.167,
       "overall_avg_red_last50": 9.091,
-      "red_last50_top10_count": 1,
-      "blue_omission": 12,
+      "red_last50_top10_count": 3,
+      "blue_omission": 13,
       "blue_last50": 2,
-      "popularity_score": 3,
+      "popularity_score": 0,
       "reds_ge_27": 1,
-      "reds_gt_31": 0
+      "reds_gt_31": 1
      }
     },
     "B": {
      "reds": [
       4,
-      6,
-      9,
-      13,
-      17,
-      25
+      11,
+      14,
+      25,
+      29,
+      32
      ],
      "blue": 7,
-     "score": 24.6237,
+     "score": 27.2906,
      "metrics": {
-      "sum": 74,
-      "odd": 4,
+      "sum": 115,
+      "odd": 3,
       "zones": [
-       3,
        2,
-       1
+       1,
+       3
       ],
-      "span": 21,
+      "span": 28,
       "max_run": 1,
       "consecutive_pairs": 0,
-      "avg_red_omission": 7.167,
+      "avg_red_omission": 7.667,
       "overall_avg_red_omission": 3.848,
-      "red_omission_top8_count": 4,
-      "avg_red_last50": 10.167,
+      "red_omission_top8_count": 5,
+      "avg_red_last50": 9.667,
       "overall_avg_red_last50": 9.091,
-      "red_last50_top10_count": 3,
-      "blue_omission": 45,
+      "red_last50_top10_count": 2,
+      "blue_omission": 46,
       "blue_last50": 1,
-      "popularity_score": 3,
-      "reds_ge_27": 0,
-      "reds_gt_31": 0
+      "popularity_score": 0,
+      "reds_ge_27": 2,
+      "reds_gt_31": 1
      }
     },
     "C": {
      "reds": [
       5,
-      7,
+      13,
       14,
       16,
-      22,
+      21,
       30
      ],
      "blue": 12,
-     "score": 39.7955,
+     "score": 39.7519,
      "metrics": {
-      "sum": 94,
-      "odd": 2,
+      "sum": 99,
+      "odd": 3,
       "zones": [
-       2,
-       3,
+       1,
+       4,
        1
       ],
       "span": 25,
-      "max_run": 1,
-      "consecutive_pairs": 0,
-      "avg_red_omission": 1.833,
+      "max_run": 2,
+      "consecutive_pairs": 1,
+      "avg_red_omission": 2.333,
       "overall_avg_red_omission": 3.848,
-      "red_omission_top8_count": 0,
+      "red_omission_top8_count": 1,
       "avg_red_last50": 11.667,
       "overall_avg_red_last50": 9.091,
       "red_last50_top10_count": 5,
-      "blue_omission": 6,
+      "blue_omission": 7,
       "blue_last50": 6,
-      "popularity_score": 1,
+      "popularity_score": 2,
       "reds_ge_27": 1,
       "reds_gt_31": 0
      }
     },
     "D": {
      "reds": [
-      14,
-      17,
+      1,
+      12,
+      24,
       27,
       29,
-      31,
       33
      ],
-     "blue": 13,
-     "score": 5.3723,
+     "blue": 4,
+     "score": 5.0002,
      "metrics": {
-      "sum": 151,
-      "odd": 5,
+      "sum": 126,
+      "odd": 4,
       "zones": [
-       0,
-       2,
+       1,
+       1,
        4
       ],
-      "span": 19,
+      "span": 32,
       "max_run": 1,
       "consecutive_pairs": 0,
-      "avg_red_omission": 4.167,
+      "avg_red_omission": 3.667,
       "overall_avg_red_omission": 3.848,
-      "red_omission_top8_count": 2,
-      "avg_red_last50": 8.833,
+      "red_omission_top8_count": 1,
+      "avg_red_last50": 8.333,
       "overall_avg_red_last50": 9.091,
-      "red_last50_top10_count": 1,
-      "blue_omission": 10,
-      "blue_last50": 1,
+      "red_last50_top10_count": 0,
+      "blue_omission": 25,
+      "blue_last50": 5,
       "popularity_score": 0,
-      "reds_ge_27": 4,
+      "reds_ge_27": 3,
       "reds_gt_31": 1
      }
     }
    },
+   "cross_set": {
+    "distinct_reds": 20,
+    "distinct_blues": 4,
+    "pairwise_red_overlap": {
+     "A-B": 0,
+     "A-C": 1,
+     "A-D": 1,
+     "B-C": 1,
+     "B-D": 1,
+     "C-D": 0
+    },
+    "max_pairwise_red_overlap": 1,
+    "total_score": 72.2241
+   }
+  },
+  "definition_checks": {
+   "A": {
+    "pass": true,
+    "metrics": {
+     "sum": 103,
+     "odd": 3,
+     "zones": [
+      2,
+      2,
+      2
+     ],
+     "span": 31,
+     "max_run": 1,
+     "consecutive_pairs": 0,
+     "avg_red_omission": 3.833,
+     "overall_avg_red_omission": 3.848,
+     "red_omission_top8_count": 1,
+     "avg_red_last50": 9.167,
+     "overall_avg_red_last50": 9.091,
+     "red_last50_top10_count": 3,
+     "blue_omission": 13,
+     "blue_last50": 2,
+     "popularity_score": 0,
+     "reds_ge_27": 1,
+     "reds_gt_31": 1
+    }
+   },
+   "B": {
+    "pass": true,
+    "metrics": {
+     "sum": 115,
+     "odd": 3,
+     "zones": [
+      2,
+      1,
+      3
+     ],
+     "span": 28,
+     "max_run": 1,
+     "consecutive_pairs": 0,
+     "avg_red_omission": 7.667,
+     "overall_avg_red_omission": 3.848,
+     "red_omission_top8_count": 5,
+     "avg_red_last50": 9.667,
+     "overall_avg_red_last50": 9.091,
+     "red_last50_top10_count": 2,
+     "blue_omission": 46,
+     "blue_last50": 1,
+     "popularity_score": 0,
+     "reds_ge_27": 2,
+     "reds_gt_31": 1
+    }
+   },
+   "C": {
+    "pass": true,
+    "metrics": {
+     "sum": 99,
+     "odd": 3,
+     "zones": [
+      1,
+      4,
+      1
+     ],
+     "span": 25,
+     "max_run": 2,
+     "consecutive_pairs": 1,
+     "avg_red_omission": 2.333,
+     "overall_avg_red_omission": 3.848,
+     "red_omission_top8_count": 1,
+     "avg_red_last50": 11.667,
+     "overall_avg_red_last50": 9.091,
+     "red_last50_top10_count": 5,
+     "blue_omission": 7,
+     "blue_last50": 6,
+     "popularity_score": 2,
+     "reds_ge_27": 1,
+     "reds_gt_31": 0
+    }
+   },
+   "D": {
+    "pass": true,
+    "metrics": {
+     "sum": 126,
+     "odd": 4,
+     "zones": [
+      1,
+      1,
+      4
+     ],
+     "span": 32,
+     "max_run": 1,
+     "consecutive_pairs": 0,
+     "avg_red_omission": 3.667,
+     "overall_avg_red_omission": 3.848,
+     "red_omission_top8_count": 1,
+     "avg_red_last50": 8.333,
+     "overall_avg_red_last50": 9.091,
+     "red_last50_top10_count": 0,
+     "blue_omission": 25,
+     "blue_last50": 5,
+     "popularity_score": 0,
+     "reds_ge_27": 3,
+     "reds_gt_31": 1
+    }
+   }
+  },
+  "reproducibility": {
+   "seed_key": "26145",
+   "match": true
+  },
+  "watch_items": [
+   "C平均近50 11.667對門檻11.364（+0.303）再次貼線通過，唔事後改門檻",
+   "跨組distinct紅球20再次貼下限；V22回測未顯示超出噪音改善，繼續觀察"
+  ],
+  "paper_stake_cny": 8,
+  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設"
+ },
+ "latest_review": {
+  "issue": "26144",
+  "issue_full": "2026144",
+  "draw_date": "2026-12-15",
+  "reviewed_at": "2026-12-15T23:10:56+08:00",
+  "winning_reds": [
+   10,
+   13,
+   27,
+   30,
+   31,
+   32
+  ],
+  "winning_blue": 8,
+  "sources": [
+   {
+    "name": "500.com datachart",
+    "url": "https://datachart.500.com/ssq/history/newinc/history.php?limit=4000&sort=0",
+    "reds": [
+     10,
+     13,
+     27,
+     30,
+     31,
+     32
+    ],
+    "blue": 8,
+    "date": "2026-12-15",
+    "prize_fields": "0（21:40 HKT 擷取時未更新）"
+   },
+   {
+    "name": "新浪彩票",
+    "url": "https://lottery.sina.com.cn/kaijiang/detail.shtml?game=101",
+    "issue": "2026144",
+    "reds": [
+     10,
+     13,
+     27,
+     30,
+     31,
+     32
+    ],
+    "blue": 8,
+    "date": "2026-12-15",
+    "sales_cny": 392317168,
+    "pool_cny": 1316200893,
+    "prizes": {
+     "一等奖": [
+      3,
+      10000000
+     ],
+     "二等奖": [
+      60,
+      452034
+     ],
+     "二等奖特别奖": [
+      29,
+      689655
+     ],
+     "三等奖": [
+      881,
+      3000
+     ],
+     "四等奖": [
+      54364,
+      200
+     ],
+     "五等奖": [
+      1137827,
+      10
+     ],
+     "六等奖": [
+      11770609,
+      5
+     ],
+     "六等奖翻番奖": [
+      6852664,
+      5
+     ]
+    }
+   },
+   {
+    "name": "牛彩网 cz89.com",
+    "url": "https://www.cz89.com/kaijiang/ssq",
+    "issue": "2026144",
+    "reds": [
+     10,
+     13,
+     27,
+     30,
+     31,
+     32
+    ],
+    "blue": 8,
+    "date": "2026-12-15",
+    "prizes": {
+     "一等奖": [
+      3,
+      10000000
+     ],
+     "二等奖": [
+      60,
+      452034
+     ],
+     "三等奖": [
+      881,
+      3000
+     ],
+     "四等奖": [
+      54364,
+      200
+     ],
+     "五等奖": [
+      1137827,
+      10
+     ],
+     "六等奖": [
+      11770609,
+      5
+     ]
+    }
+   },
+   {
+    "name": "彩经趋势 caijingqushi.com",
+    "url": "https://www.caijingqushi.com/kaijiang/ssq/2026144.html",
+    "issue": "2026144",
+    "reds": [
+     10,
+     13,
+     27,
+     30,
+     31,
+     32
+    ],
+    "blue": 8,
+    "date": "2026-12-15",
+    "prizes": {
+     "一等奖": [
+      3,
+      10000000
+     ],
+     "二等奖": [
+      60,
+      452034
+     ],
+     "三等奖": [
+      881,
+      3000
+     ],
+     "四等奖": [
+      54364,
+      500
+     ],
+     "五等奖": [
+      1137827,
+      30
+     ],
+     "六等奖": [
+      11770609,
+      5
+     ],
+     "福运奖": [
+      null,
+      5
+     ]
+    },
+    "note": "四等/五等單注金額呈現為500/30（派獎合計呈現），注數同其餘來源一致"
+   },
+   {
+    "name": "中國福利彩票 cwl.gov.cn（官方，優先）",
+    "url": "https://www.cwl.gov.cn/c/2026/12/15/676363.shtml",
+    "status": "被网宿云安全平台阻擋（多次重載、更換瀏覽環境後仍封鎖），未能取得官方公告對照；公告頁存在，待封鎖解除後覆核"
+   }
+  ],
+  "sources_agree": true,
+  "official_first_second_prize": "未經官方核實：官方站被网宿云安全封鎖；一等獎3注×¥10,000,000、二等獎60注×¥452,034、二等獎特別獎29注×¥689,655為三個獨立來源一致數字；本期四組無任何獎級，不影響計分",
+  "results": {
+   "A": {
+    "reds": [
+     2,
+     8,
+     19,
+     22,
+     23,
+     27
+    ],
+    "blue": 15,
+    "matched_reds": [
+     27
+    ],
+    "red_hits": 1,
+    "blue_hit": false,
+    "prize": null,
+    "fixed_prize_cny": 0,
+    "floating_prize_cny": null
+   },
+   "B": {
+    "reds": [
+     4,
+     6,
+     9,
+     13,
+     17,
+     25
+    ],
+    "blue": 7,
+    "matched_reds": [
+     13
+    ],
+    "red_hits": 1,
+    "blue_hit": false,
+    "prize": null,
+    "fixed_prize_cny": 0,
+    "floating_prize_cny": null
+   },
+   "C": {
+    "reds": [
+     5,
+     7,
+     14,
+     16,
+     22,
+     30
+    ],
+    "blue": 12,
+    "matched_reds": [
+     30
+    ],
+    "red_hits": 1,
+    "blue_hit": false,
+    "prize": null,
+    "fixed_prize_cny": 0,
+    "floating_prize_cny": null
+   },
+   "D": {
+    "reds": [
+     14,
+     17,
+     27,
+     29,
+     31,
+     33
+    ],
+    "blue": 13,
+    "matched_reds": [
+     27,
+     31
+    ],
+    "red_hits": 2,
+    "blue_hit": false,
+    "prize": null,
+    "fixed_prize_cny": 0,
+    "floating_prize_cny": null
+   }
+  },
+  "paper_stake_cny": 8,
+  "paper_fixed_return_cny": 0,
+  "paper_net_cny": -8,
+  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+  "cumulative": {
+   "issues_reviewed": 2,
+   "tickets": 8,
+   "total_red_hits": 9,
+   "blue_hits": 0,
+   "any_prize_tickets": 0,
+   "paper_stake_cny": 16,
+   "paper_fixed_return_cny": 0,
+   "paper_net_cny": -16
+  },
+  "theory_expectation": {
+   "total_red_hits_8_tickets": 8.7273,
+   "blue_hits_8_tickets": 0.5,
+   "any_prize_8_tickets": 0.5368,
+   "total_red_hits_4_tickets": 4.3636,
+   "blue_hits_4_tickets": 0.25,
+   "any_prize_4_tickets": 0.2684
+  },
+  "reproducibility": {
+   "seed_key": "26144",
+   "based_on_latest_issue": "2026143",
+   "match": true,
    "cross_set": {
     "distinct_reds": 20,
     "distinct_blues": 4,
@@ -583,300 +996,331 @@ window.SITE_DATA = {
     }
    }
   },
-  "paper_stake_cny": 8,
-  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設"
- },
- "latest_review": {
-  "issue": "26143",
-  "issue_full": "2026143",
-  "draw_date": "2026-12-13",
-  "reviewed_at": "2026-12-13T21:51:00+08:00",
-  "winning_reds": [
-   7,
-   15,
-   17,
-   21,
-   27,
-   30
-  ],
-  "winning_blue": 14,
-  "sources": [
-   {
-    "name": "500.com datachart",
-    "url": "https://datachart.500.com/ssq/history/newinc/history.php?limit=4000&sort=0",
-    "reds": [
-     7,
-     15,
-     17,
-     21,
-     27,
-     30
-    ],
-    "blue": 14,
-    "date": "2026-12-13",
-    "prize_fields": "0（未更新）"
+  "structural_inspection": {
+   "definition_compliance": {
+    "A": "通過：奇數3（=3）、和值101（85–120，距最近邊界16）、三區2/2/2、跨度25（≥18，+7）、連號對1（≤1）、藍球15遺漏12（≤17.625，餘量5.625）",
+    "B": "通過：平均遺漏7.167（門檻6.158，+1.010）、遺漏Top8有4個（≥2）、三區3/2/1、無三連、藍球07遺漏45（≥第75百分位19）",
+    "C": "通過（貼線）：平均近50 11.667（門檻11.364，+0.303）、近50 Top10有5個（≥2）、三區2/3/1、無三連、藍球12近50有6次（≥4）",
+    "D": "通過：熱門度0（≤2，餘量2）、連號對0、≥27紅球4個、>31紅球1個、藍球13非熱門且非上期藍球14",
+    "cross_set": "通過（貼下限）：distinct紅球20（下限20）、distinct藍球4、最大兩兩重疊1（≤1）"
    },
-   {
-    "name": "新浪彩票",
-    "url": "https://sports.sina.com.cn/lotto/ssq/index.shtml",
-    "issue": "2026143",
-    "reds": [
-     7,
-     15,
-     17,
-     21,
-     27,
-     30
-    ],
-    "blue": 14,
-    "date": "2026-12-13",
-    "prize_fields": "奖金核算中／暂无数据"
-   },
-   {
-    "name": "500彩票网",
-    "url": "https://m.500.com/info/kaijiang/ssq/",
-    "issue": "26143",
-    "reds": [
-     7,
-     15,
-     17,
-     21,
-     27,
-     30
-    ],
-    "blue": 14,
-    "date": "2026-12-13",
-    "prize_fields": "奖金信息稍后更新"
-   },
-   {
-    "name": "中國福利彩票 cwl.gov.cn（官方，優先）",
-    "url": "https://www.cwl.gov.cn/",
-    "status": "被网宿云安全平台阻擋（IP封鎖），未能取得官方公告對照；搜尋未找到已索引的2026143官方公告頁"
-   }
-  ],
-  "sources_agree": true,
-  "official_first_second_prize": "未核實：官方站被阻擋，兩個獨立來源均顯示獎金核算中／稍后更新；本期四組無一、二等獎，不影響計分",
-  "results": {
-   "A": {
-    "reds": [
-     1,
-     8,
-     19,
-     20,
-     24,
-     29
-    ],
-    "blue": 15,
-    "matched_reds": [],
-    "red_hits": 0,
-    "blue_hit": false,
-    "prize": null,
-    "fixed_prize_cny": 0,
-    "floating_prize_cny": null
-   },
-   "B": {
-    "reds": [
-     6,
-     11,
-     13,
-     25,
-     26,
-     31
-    ],
-    "blue": 16,
-    "matched_reds": [],
-    "red_hits": 0,
-    "blue_hit": false,
-    "prize": null,
-    "fixed_prize_cny": 0,
-    "floating_prize_cny": null
-   },
-   "C": {
-    "reds": [
-     4,
-     10,
-     15,
-     22,
-     26,
-     30
-    ],
-    "blue": 3,
-    "matched_reds": [
-     15,
-     30
-    ],
-    "red_hits": 2,
-    "blue_hit": false,
-    "prize": null,
-    "fixed_prize_cny": 0,
-    "floating_prize_cny": null
-   },
-   "D": {
-    "reds": [
-     2,
-     14,
-     23,
-     27,
-     30,
-     33
-    ],
-    "blue": 7,
-    "matched_reds": [
-     27,
-     30
-    ],
-    "red_hits": 2,
-    "blue_hit": false,
-    "prize": null,
-    "fixed_prize_cny": 0,
-    "floating_prize_cny": null
-   }
-  },
-  "paper_stake_cny": 8,
-  "paper_fixed_return_cny": 0,
-  "paper_net_cny": -8,
-  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
-  "cumulative": {
-   "issues_reviewed": 1,
-   "tickets": 4,
-   "total_red_hits": 4,
-   "blue_hits": 0,
-   "any_prize_tickets": 0,
-   "paper_stake_cny": 8,
-   "paper_fixed_return_cny": 0,
-   "paper_net_cny": -8
-  },
-  "theory_expectation": {
-   "total_red_hits_4_tickets": 4.3636,
-   "blue_hits_4_tickets": 0.25,
-   "any_prize_4_tickets": 0.268
-  },
-  "reproducibility": {
-   "seed_key": "26143",
-   "based_on_latest_issue": "2026142",
-   "match": true,
-   "cross_set": {
-    "distinct_reds": 22,
-    "distinct_blues": 4,
-    "pairwise_red_overlap": {
-     "A-B": 0,
-     "A-C": 0,
-     "A-D": 0,
-     "B-C": 1,
-     "B-D": 0,
-     "C-D": 1
+   "cumulative_vs_theory": {
+    "per_strategy": {
+     "A": {
+      "tickets": 2,
+      "red_hits": 1,
+      "theory_red_hits": 2.1818,
+      "se_total_red": 1.2273,
+      "z_red": -0.963,
+      "blue_hits": 0,
+      "theory_blue": 0.125,
+      "any_prize": 0,
+      "theory_any_prize": 0.1342
+     },
+     "B": {
+      "tickets": 2,
+      "red_hits": 1,
+      "theory_red_hits": 2.1818,
+      "se_total_red": 1.2273,
+      "z_red": -0.963,
+      "blue_hits": 0,
+      "theory_blue": 0.125,
+      "any_prize": 0,
+      "theory_any_prize": 0.1342
+     },
+     "C": {
+      "tickets": 2,
+      "red_hits": 3,
+      "theory_red_hits": 2.1818,
+      "se_total_red": 1.2273,
+      "z_red": 0.667,
+      "blue_hits": 0,
+      "theory_blue": 0.125,
+      "any_prize": 0,
+      "theory_any_prize": 0.1342
+     },
+     "D": {
+      "tickets": 2,
+      "red_hits": 4,
+      "theory_red_hits": 2.1818,
+      "se_total_red": 1.2273,
+      "z_red": 1.482,
+      "blue_hits": 0,
+      "theory_blue": 0.125,
+      "any_prize": 0,
+      "theory_any_prize": 0.1342
+     }
     },
-    "max_pairwise_red_overlap": 1,
-    "total_score": 69.8716
+    "total": {
+     "tickets": 8,
+     "red_hits": 9,
+     "theory_red_hits": 8.7273,
+     "se_red_total": 2.4545,
+     "z_red": 0.111,
+     "blue_hits": 0,
+     "theory_blue": 0.5,
+     "se_blue": 0.6847,
+     "z_blue": -0.73,
+     "any_prize": 0,
+     "theory_any_prize": 0.5368,
+     "se_any_prize": 0.7076,
+     "z_any_prize": -0.759
+    },
+    "method_note": "紅球標準誤以單注超幾何標準差0.8678按獨立近似合成（逐組n=2、合計n=8）；四組同場開獎且兩兩重疊≤1，注間相關性令實際標準誤略有偏差，樣本只有2期，z只作噪音範圍參考，單期/雙期唔觸發改方向",
+    "interpretation": "逐組紅球z介乎−0.963至+1.482，全部喺噪音範圍；合計紅球9對理論8.727（z+0.111）；藍球0對0.5、任意獎級0對0.537均喺1個標準誤內。無持續偏離證據。"
+   },
+   "variant_backtests": {
+    "window_200": {
+     "from_issue": "2025096",
+     "to_issue": "2026144",
+     "draws": 200,
+     "method": "expanding window，配對seed；v1對V22（distinct≥22）同VC30（C門檻1.25→1.30）",
+     "v1_all": {
+      "n": 800,
+      "avg_red_hits": [
+       1.0575,
+       0.0304
+      ],
+      "blue_hit_rate": [
+       0.06,
+       0.0084
+      ],
+      "any_prize_rate": [
+       0.065,
+       0.0087
+      ]
+     },
+     "V22_all": {
+      "n": 800,
+      "avg_red_hits": [
+       1.085,
+       0.0305
+      ],
+      "blue_hit_rate": [
+       0.0563,
+       0.0081
+      ],
+      "any_prize_rate": [
+       0.0612,
+       0.0085
+      ]
+     },
+     "VC30_all": {
+      "n": 800,
+      "avg_red_hits": [
+       1.06,
+       0.0306
+      ],
+      "blue_hit_rate": [
+       0.06,
+       0.0084
+      ],
+      "any_prize_rate": [
+       0.065,
+       0.0087
+      ]
+     },
+     "avg_distinct_reds": {
+      "v1": 20.51,
+      "V22": 22.04,
+      "VC30": 20.52
+     },
+     "paired_diff_vs_v1": {
+      "V22": {
+       "A": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         0.11,
+         0.0603
+        ],
+        "any_prize_diff_mean_se": [
+         -0.005,
+         0.018
+        ]
+       },
+       "B": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         0.04,
+         0.038
+        ],
+        "any_prize_diff_mean_se": [
+         0.005,
+         0.005
+        ]
+       },
+       "C": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         -0.03,
+         0.0387
+        ],
+        "any_prize_diff_mean_se": [
+         -0.01,
+         0.01
+        ]
+       },
+       "D": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         -0.01,
+         0.0616
+        ],
+        "any_prize_diff_mean_se": [
+         -0.005,
+         0.0194
+        ]
+       }
+      },
+      "VC30": {
+       "A": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         0,
+         0.0
+        ],
+        "any_prize_diff_mean_se": [
+         0,
+         0.0
+        ]
+       },
+       "B": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         0,
+         0.0
+        ],
+        "any_prize_diff_mean_se": [
+         0,
+         0.0
+        ]
+       },
+       "C": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         0.015,
+         0.0111
+        ],
+        "any_prize_diff_mean_se": [
+         0,
+         0.0
+        ]
+       },
+       "D": {
+        "n_pairs": 200,
+        "red_hits_diff_mean_se": [
+         -0.005,
+         0.005
+        ],
+        "any_prize_diff_mean_se": [
+         0,
+         0.0
+        ]
+       }
+      }
+     },
+     "generation_failures": {
+      "v1": 0,
+      "V22": 0,
+      "VC30": 0
+     },
+     "interpretation": "V22平均distinct由20.51升至22.04（覆蓋較分散屬構造性結果），但配對任意獎級差異約0、紅球差異逐組不一致（A+0.110±0.060、B+0.040±0.038、C−0.030±0.039、D−0.010±0.062），未超出噪音；VC30對C紅球差異+0.015±0.011、任意獎級差異0。兩變體均無實質可重複改善，唔包裝成優化。"
+    },
+    "v1_300_refresh": {
+     "window": {
+      "from_issue": "2024147",
+      "to_issue": "2026144",
+      "draws": 300
+     },
+     "strategies": {
+      "A": {
+       "avg_red_hits": [
+        1.05,
+        0.051
+       ],
+       "blue_hit_rate": [
+        0.0533,
+        0.013
+       ],
+       "any_prize_rate": [
+        0.06,
+        0.0137
+       ]
+      },
+      "B": {
+       "avg_red_hits": [
+        1.0133,
+        0.0508
+       ],
+       "blue_hit_rate": [
+        0.0533,
+        0.013
+       ],
+       "any_prize_rate": [
+        0.0567,
+        0.0133
+       ]
+      },
+      "C": {
+       "avg_red_hits": [
+        1.1133,
+        0.0521
+       ],
+       "blue_hit_rate": [
+        0.0767,
+        0.0154
+       ],
+       "any_prize_rate": [
+        0.0867,
+        0.0162
+       ]
+      },
+      "D": {
+       "avg_red_hits": [
+        1.1033,
+        0.051
+       ],
+       "blue_hit_rate": [
+        0.06,
+        0.0137
+       ],
+       "any_prize_rate": [
+        0.0667,
+        0.0144
+       ]
+      }
+     },
+     "random_any_prize_rate": [
+      0.0715,
+      0.0033
+     ],
+     "interpretation": "300期刷新（2024147–2026144）：A1.050、B1.013、C1.113、D1.103對理論1.0909，全部喺約1.5個標準誤內，同v1基準結論一致：無可靠優勢。"
+    }
+   },
+   "data_integrity": {
+    "draws": 3541,
+    "latest_issue": "2026144",
+    "red_chi_square_df32": 46.48,
+    "blue_chi_square_df15": 8.33,
+    "sources": "四個來源（500 datachart、新浪、牛彩网、彩经趋势）期號/日期/號碼/注數一致；官方cwl.gov.cn被网宿云安全封鎖，公告頁待覆核；四等/五等單注金額呈現差異屬派獎合計呈現方式，唔影響本期計分",
+    "rules_change": "2026年雙色球派獎活動進行中（二等奖特别奖、六等奖翻番奖、福运奖見新浪/彩经趋势欄位）；基礎獎級結構（三至六等固定獎）未變，派獎屬臨時推廣，唔令v1設定不適用；本期四組最高2紅0藍，任何獎級均未中，計分不受派獎呈現差異影響",
+    "chi_note": "chi-square只作隨機一致性檢查，唔作號碼取向依據"
+   },
+   "alternative_directions": [
+    "distinct≥22：覆蓋較分散，但200期配對回測未顯示命中/獎級改善超出噪音；26145再次distinct=20，列觀察，深檢視（20期）或累積更多回測證據先再評估，唔即時建議更改",
+    "C門檻收緊（1.30）：回測差異約0；C貼線（26144、26145均+0.303）屬門檻附近嘅正常量度分布，唔事後改門檻",
+    "D分獎校準：手上無逐獎級派彩/中獎注數完整序列可校準熱門度權重，唔聲稱有明確分獎改善",
+    "預算/組數：維持四注¥8紙上紀律；任何方向只影響結構紀律、覆蓋同分獎風險，唔提高中獎概率"
+   ],
+   "evidence_bar_assessment": {
+    "definition_compliance_failure": false,
+    "sustained_deviation_beyond_noise_with_backtest_support": false,
+    "substantive_repeatable_backtest_improvement": false,
+    "d_popularity_calibration_gain": false,
+    "data_rules_change_making_settings_inapplicable": false
    }
   },
-  "definition_checks": {
-   "A": {
-    "pass": true,
-    "metrics": {
-     "sum": 101,
-     "odd": 3,
-     "zones": [
-      2,
-      2,
-      2
-     ],
-     "span": 28,
-     "max_run": 2,
-     "consecutive_pairs": 1,
-     "avg_red_omission": 2.833,
-     "overall_avg_red_omission": 3.636,
-     "red_omission_top8_count": 0,
-     "avg_red_last50": 8.333,
-     "overall_avg_red_last50": 9.091,
-     "red_last50_top10_count": 2,
-     "blue_omission": 11,
-     "blue_last50": 2,
-     "popularity_score": 3,
-     "reds_ge_27": 1,
-     "reds_gt_31": 0
-    }
-   },
-   "B": {
-    "pass": true,
-    "metrics": {
-     "sum": 112,
-     "odd": 4,
-     "zones": [
-      2,
-      1,
-      3
-     ],
-     "span": 25,
-     "max_run": 2,
-     "consecutive_pairs": 1,
-     "avg_red_omission": 8.167,
-     "overall_avg_red_omission": 3.636,
-     "red_omission_top8_count": 5,
-     "avg_red_last50": 10,
-     "overall_avg_red_last50": 9.091,
-     "red_last50_top10_count": 2,
-     "blue_omission": 34,
-     "blue_last50": 2,
-     "popularity_score": 3,
-     "reds_ge_27": 1,
-     "reds_gt_31": 0
-    }
-   },
-   "C": {
-    "pass": true,
-    "metrics": {
-     "sum": 107,
-     "odd": 1,
-     "zones": [
-      2,
-      2,
-      2
-     ],
-     "span": 26,
-     "max_run": 1,
-     "consecutive_pairs": 0,
-     "avg_red_omission": 3.667,
-     "overall_avg_red_omission": 3.636,
-     "red_omission_top8_count": 3,
-     "avg_red_last50": 12.5,
-     "overall_avg_red_last50": 9.091,
-     "red_last50_top10_count": 5,
-     "blue_omission": 3,
-     "blue_last50": 4,
-     "popularity_score": 1,
-     "reds_ge_27": 1,
-     "reds_gt_31": 0
-    }
-   },
-   "D": {
-    "pass": true,
-    "metrics": {
-     "sum": 129,
-     "odd": 3,
-     "zones": [
-      1,
-      1,
-      4
-     ],
-     "span": 31,
-     "max_run": 1,
-     "consecutive_pairs": 0,
-     "avg_red_omission": 3.5,
-     "overall_avg_red_omission": 3.636,
-     "red_omission_top8_count": 1,
-     "avg_red_last50": 9.333,
-     "overall_avg_red_last50": 9.091,
-     "red_last50_top10_count": 2,
-     "blue_omission": 44,
-     "blue_last50": 1,
-     "popularity_score": 0,
-     "reds_ge_27": 3,
-     "reds_gt_31": 1
-    }
-   }
-  },
-  "structural_conclusion": "四組全部通過v1門檻，跨組約束通過（distinct紅球22、distinct藍球4、最大兩兩重疊1）；生成器無違反定義。單期結果不觸發改方向：無需改方向。單期樣本（4注）不足以判斷任何優勢或劣勢。",
+  "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項）；累計2期8注紅球9對理論8.727（z+0.111），逐組|z|≤1.482，喺噪音範圍；200期變體配對回測同300期刷新均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26145維持ssq-v1生成。",
   "direction_change": "none"
  },
  "reviews": [
@@ -1172,6 +1616,735 @@ window.SITE_DATA = {
    },
    "structural_conclusion": "四組全部通過v1門檻，跨組約束通過（distinct紅球22、distinct藍球4、最大兩兩重疊1）；生成器無違反定義。單期結果不觸發改方向：無需改方向。單期樣本（4注）不足以判斷任何優勢或劣勢。",
    "direction_change": "none"
+  },
+  {
+   "issue": "26144",
+   "issue_full": "2026144",
+   "draw_date": "2026-12-15",
+   "reviewed_at": "2026-12-15T23:10:56+08:00",
+   "winning_reds": [
+    10,
+    13,
+    27,
+    30,
+    31,
+    32
+   ],
+   "winning_blue": 8,
+   "sources": [
+    {
+     "name": "500.com datachart",
+     "url": "https://datachart.500.com/ssq/history/newinc/history.php?limit=4000&sort=0",
+     "reds": [
+      10,
+      13,
+      27,
+      30,
+      31,
+      32
+     ],
+     "blue": 8,
+     "date": "2026-12-15",
+     "prize_fields": "0（21:40 HKT 擷取時未更新）"
+    },
+    {
+     "name": "新浪彩票",
+     "url": "https://lottery.sina.com.cn/kaijiang/detail.shtml?game=101",
+     "issue": "2026144",
+     "reds": [
+      10,
+      13,
+      27,
+      30,
+      31,
+      32
+     ],
+     "blue": 8,
+     "date": "2026-12-15",
+     "sales_cny": 392317168,
+     "pool_cny": 1316200893,
+     "prizes": {
+      "一等奖": [
+       3,
+       10000000
+      ],
+      "二等奖": [
+       60,
+       452034
+      ],
+      "二等奖特别奖": [
+       29,
+       689655
+      ],
+      "三等奖": [
+       881,
+       3000
+      ],
+      "四等奖": [
+       54364,
+       200
+      ],
+      "五等奖": [
+       1137827,
+       10
+      ],
+      "六等奖": [
+       11770609,
+       5
+      ],
+      "六等奖翻番奖": [
+       6852664,
+       5
+      ]
+     }
+    },
+    {
+     "name": "牛彩网 cz89.com",
+     "url": "https://www.cz89.com/kaijiang/ssq",
+     "issue": "2026144",
+     "reds": [
+      10,
+      13,
+      27,
+      30,
+      31,
+      32
+     ],
+     "blue": 8,
+     "date": "2026-12-15",
+     "prizes": {
+      "一等奖": [
+       3,
+       10000000
+      ],
+      "二等奖": [
+       60,
+       452034
+      ],
+      "三等奖": [
+       881,
+       3000
+      ],
+      "四等奖": [
+       54364,
+       200
+      ],
+      "五等奖": [
+       1137827,
+       10
+      ],
+      "六等奖": [
+       11770609,
+       5
+      ]
+     }
+    },
+    {
+     "name": "彩经趋势 caijingqushi.com",
+     "url": "https://www.caijingqushi.com/kaijiang/ssq/2026144.html",
+     "issue": "2026144",
+     "reds": [
+      10,
+      13,
+      27,
+      30,
+      31,
+      32
+     ],
+     "blue": 8,
+     "date": "2026-12-15",
+     "prizes": {
+      "一等奖": [
+       3,
+       10000000
+      ],
+      "二等奖": [
+       60,
+       452034
+      ],
+      "三等奖": [
+       881,
+       3000
+      ],
+      "四等奖": [
+       54364,
+       500
+      ],
+      "五等奖": [
+       1137827,
+       30
+      ],
+      "六等奖": [
+       11770609,
+       5
+      ],
+      "福运奖": [
+       null,
+       5
+      ]
+     },
+     "note": "四等/五等單注金額呈現為500/30（派獎合計呈現），注數同其餘來源一致"
+    },
+    {
+     "name": "中國福利彩票 cwl.gov.cn（官方，優先）",
+     "url": "https://www.cwl.gov.cn/c/2026/12/15/676363.shtml",
+     "status": "被网宿云安全平台阻擋（多次重載、更換瀏覽環境後仍封鎖），未能取得官方公告對照；公告頁存在，待封鎖解除後覆核"
+    }
+   ],
+   "sources_agree": true,
+   "official_first_second_prize": "未經官方核實：官方站被网宿云安全封鎖；一等獎3注×¥10,000,000、二等獎60注×¥452,034、二等獎特別獎29注×¥689,655為三個獨立來源一致數字；本期四組無任何獎級，不影響計分",
+   "results": {
+    "A": {
+     "reds": [
+      2,
+      8,
+      19,
+      22,
+      23,
+      27
+     ],
+     "blue": 15,
+     "matched_reds": [
+      27
+     ],
+     "red_hits": 1,
+     "blue_hit": false,
+     "prize": null,
+     "fixed_prize_cny": 0,
+     "floating_prize_cny": null
+    },
+    "B": {
+     "reds": [
+      4,
+      6,
+      9,
+      13,
+      17,
+      25
+     ],
+     "blue": 7,
+     "matched_reds": [
+      13
+     ],
+     "red_hits": 1,
+     "blue_hit": false,
+     "prize": null,
+     "fixed_prize_cny": 0,
+     "floating_prize_cny": null
+    },
+    "C": {
+     "reds": [
+      5,
+      7,
+      14,
+      16,
+      22,
+      30
+     ],
+     "blue": 12,
+     "matched_reds": [
+      30
+     ],
+     "red_hits": 1,
+     "blue_hit": false,
+     "prize": null,
+     "fixed_prize_cny": 0,
+     "floating_prize_cny": null
+    },
+    "D": {
+     "reds": [
+      14,
+      17,
+      27,
+      29,
+      31,
+      33
+     ],
+     "blue": 13,
+     "matched_reds": [
+      27,
+      31
+     ],
+     "red_hits": 2,
+     "blue_hit": false,
+     "prize": null,
+     "fixed_prize_cny": 0,
+     "floating_prize_cny": null
+    }
+   },
+   "paper_stake_cny": 8,
+   "paper_fixed_return_cny": 0,
+   "paper_net_cny": -8,
+   "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+   "cumulative": {
+    "issues_reviewed": 2,
+    "tickets": 8,
+    "total_red_hits": 9,
+    "blue_hits": 0,
+    "any_prize_tickets": 0,
+    "paper_stake_cny": 16,
+    "paper_fixed_return_cny": 0,
+    "paper_net_cny": -16
+   },
+   "theory_expectation": {
+    "total_red_hits_8_tickets": 8.7273,
+    "blue_hits_8_tickets": 0.5,
+    "any_prize_8_tickets": 0.5368,
+    "total_red_hits_4_tickets": 4.3636,
+    "blue_hits_4_tickets": 0.25,
+    "any_prize_4_tickets": 0.2684
+   },
+   "reproducibility": {
+    "seed_key": "26144",
+    "based_on_latest_issue": "2026143",
+    "match": true,
+    "cross_set": {
+     "distinct_reds": 20,
+     "distinct_blues": 4,
+     "pairwise_red_overlap": {
+      "A-B": 0,
+      "A-C": 1,
+      "A-D": 1,
+      "B-C": 0,
+      "B-D": 1,
+      "C-D": 1
+     },
+     "max_pairwise_red_overlap": 1,
+     "total_score": 69.9544
+    }
+   },
+   "definition_checks": {
+    "A": {
+     "pass": true,
+     "metrics": {
+      "sum": 101,
+      "odd": 3,
+      "zones": [
+       2,
+       2,
+       2
+      ],
+      "span": 25,
+      "max_run": 2,
+      "consecutive_pairs": 1,
+      "avg_red_omission": 3,
+      "overall_avg_red_omission": 3.848,
+      "red_omission_top8_count": 0,
+      "avg_red_last50": 8,
+      "overall_avg_red_last50": 9.091,
+      "red_last50_top10_count": 1,
+      "blue_omission": 12,
+      "blue_last50": 2,
+      "popularity_score": 3,
+      "reds_ge_27": 1,
+      "reds_gt_31": 0
+     }
+    },
+    "B": {
+     "pass": true,
+     "metrics": {
+      "sum": 74,
+      "odd": 4,
+      "zones": [
+       3,
+       2,
+       1
+      ],
+      "span": 21,
+      "max_run": 1,
+      "consecutive_pairs": 0,
+      "avg_red_omission": 7.167,
+      "overall_avg_red_omission": 3.848,
+      "red_omission_top8_count": 4,
+      "avg_red_last50": 10.167,
+      "overall_avg_red_last50": 9.091,
+      "red_last50_top10_count": 3,
+      "blue_omission": 45,
+      "blue_last50": 1,
+      "popularity_score": 3,
+      "reds_ge_27": 0,
+      "reds_gt_31": 0
+     }
+    },
+    "C": {
+     "pass": true,
+     "metrics": {
+      "sum": 94,
+      "odd": 2,
+      "zones": [
+       2,
+       3,
+       1
+      ],
+      "span": 25,
+      "max_run": 1,
+      "consecutive_pairs": 0,
+      "avg_red_omission": 1.833,
+      "overall_avg_red_omission": 3.848,
+      "red_omission_top8_count": 0,
+      "avg_red_last50": 11.667,
+      "overall_avg_red_last50": 9.091,
+      "red_last50_top10_count": 5,
+      "blue_omission": 6,
+      "blue_last50": 6,
+      "popularity_score": 1,
+      "reds_ge_27": 1,
+      "reds_gt_31": 0
+     }
+    },
+    "D": {
+     "pass": true,
+     "metrics": {
+      "sum": 151,
+      "odd": 5,
+      "zones": [
+       0,
+       2,
+       4
+      ],
+      "span": 19,
+      "max_run": 1,
+      "consecutive_pairs": 0,
+      "avg_red_omission": 4.167,
+      "overall_avg_red_omission": 3.848,
+      "red_omission_top8_count": 2,
+      "avg_red_last50": 8.833,
+      "overall_avg_red_last50": 9.091,
+      "red_last50_top10_count": 1,
+      "blue_omission": 10,
+      "blue_last50": 1,
+      "popularity_score": 0,
+      "reds_ge_27": 4,
+      "reds_gt_31": 1
+     }
+    }
+   },
+   "structural_inspection": {
+    "definition_compliance": {
+     "A": "通過：奇數3（=3）、和值101（85–120，距最近邊界16）、三區2/2/2、跨度25（≥18，+7）、連號對1（≤1）、藍球15遺漏12（≤17.625，餘量5.625）",
+     "B": "通過：平均遺漏7.167（門檻6.158，+1.010）、遺漏Top8有4個（≥2）、三區3/2/1、無三連、藍球07遺漏45（≥第75百分位19）",
+     "C": "通過（貼線）：平均近50 11.667（門檻11.364，+0.303）、近50 Top10有5個（≥2）、三區2/3/1、無三連、藍球12近50有6次（≥4）",
+     "D": "通過：熱門度0（≤2，餘量2）、連號對0、≥27紅球4個、>31紅球1個、藍球13非熱門且非上期藍球14",
+     "cross_set": "通過（貼下限）：distinct紅球20（下限20）、distinct藍球4、最大兩兩重疊1（≤1）"
+    },
+    "cumulative_vs_theory": {
+     "per_strategy": {
+      "A": {
+       "tickets": 2,
+       "red_hits": 1,
+       "theory_red_hits": 2.1818,
+       "se_total_red": 1.2273,
+       "z_red": -0.963,
+       "blue_hits": 0,
+       "theory_blue": 0.125,
+       "any_prize": 0,
+       "theory_any_prize": 0.1342
+      },
+      "B": {
+       "tickets": 2,
+       "red_hits": 1,
+       "theory_red_hits": 2.1818,
+       "se_total_red": 1.2273,
+       "z_red": -0.963,
+       "blue_hits": 0,
+       "theory_blue": 0.125,
+       "any_prize": 0,
+       "theory_any_prize": 0.1342
+      },
+      "C": {
+       "tickets": 2,
+       "red_hits": 3,
+       "theory_red_hits": 2.1818,
+       "se_total_red": 1.2273,
+       "z_red": 0.667,
+       "blue_hits": 0,
+       "theory_blue": 0.125,
+       "any_prize": 0,
+       "theory_any_prize": 0.1342
+      },
+      "D": {
+       "tickets": 2,
+       "red_hits": 4,
+       "theory_red_hits": 2.1818,
+       "se_total_red": 1.2273,
+       "z_red": 1.482,
+       "blue_hits": 0,
+       "theory_blue": 0.125,
+       "any_prize": 0,
+       "theory_any_prize": 0.1342
+      }
+     },
+     "total": {
+      "tickets": 8,
+      "red_hits": 9,
+      "theory_red_hits": 8.7273,
+      "se_red_total": 2.4545,
+      "z_red": 0.111,
+      "blue_hits": 0,
+      "theory_blue": 0.5,
+      "se_blue": 0.6847,
+      "z_blue": -0.73,
+      "any_prize": 0,
+      "theory_any_prize": 0.5368,
+      "se_any_prize": 0.7076,
+      "z_any_prize": -0.759
+     },
+     "method_note": "紅球標準誤以單注超幾何標準差0.8678按獨立近似合成（逐組n=2、合計n=8）；四組同場開獎且兩兩重疊≤1，注間相關性令實際標準誤略有偏差，樣本只有2期，z只作噪音範圍參考，單期/雙期唔觸發改方向",
+     "interpretation": "逐組紅球z介乎−0.963至+1.482，全部喺噪音範圍；合計紅球9對理論8.727（z+0.111）；藍球0對0.5、任意獎級0對0.537均喺1個標準誤內。無持續偏離證據。"
+    },
+    "variant_backtests": {
+     "window_200": {
+      "from_issue": "2025096",
+      "to_issue": "2026144",
+      "draws": 200,
+      "method": "expanding window，配對seed；v1對V22（distinct≥22）同VC30（C門檻1.25→1.30）",
+      "v1_all": {
+       "n": 800,
+       "avg_red_hits": [
+        1.0575,
+        0.0304
+       ],
+       "blue_hit_rate": [
+        0.06,
+        0.0084
+       ],
+       "any_prize_rate": [
+        0.065,
+        0.0087
+       ]
+      },
+      "V22_all": {
+       "n": 800,
+       "avg_red_hits": [
+        1.085,
+        0.0305
+       ],
+       "blue_hit_rate": [
+        0.0563,
+        0.0081
+       ],
+       "any_prize_rate": [
+        0.0612,
+        0.0085
+       ]
+      },
+      "VC30_all": {
+       "n": 800,
+       "avg_red_hits": [
+        1.06,
+        0.0306
+       ],
+       "blue_hit_rate": [
+        0.06,
+        0.0084
+       ],
+       "any_prize_rate": [
+        0.065,
+        0.0087
+       ]
+      },
+      "avg_distinct_reds": {
+       "v1": 20.51,
+       "V22": 22.04,
+       "VC30": 20.52
+      },
+      "paired_diff_vs_v1": {
+       "V22": {
+        "A": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          0.11,
+          0.0603
+         ],
+         "any_prize_diff_mean_se": [
+          -0.005,
+          0.018
+         ]
+        },
+        "B": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          0.04,
+          0.038
+         ],
+         "any_prize_diff_mean_se": [
+          0.005,
+          0.005
+         ]
+        },
+        "C": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          -0.03,
+          0.0387
+         ],
+         "any_prize_diff_mean_se": [
+          -0.01,
+          0.01
+         ]
+        },
+        "D": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          -0.01,
+          0.0616
+         ],
+         "any_prize_diff_mean_se": [
+          -0.005,
+          0.0194
+         ]
+        }
+       },
+       "VC30": {
+        "A": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          0,
+          0.0
+         ],
+         "any_prize_diff_mean_se": [
+          0,
+          0.0
+         ]
+        },
+        "B": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          0,
+          0.0
+         ],
+         "any_prize_diff_mean_se": [
+          0,
+          0.0
+         ]
+        },
+        "C": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          0.015,
+          0.0111
+         ],
+         "any_prize_diff_mean_se": [
+          0,
+          0.0
+         ]
+        },
+        "D": {
+         "n_pairs": 200,
+         "red_hits_diff_mean_se": [
+          -0.005,
+          0.005
+         ],
+         "any_prize_diff_mean_se": [
+          0,
+          0.0
+         ]
+        }
+       }
+      },
+      "generation_failures": {
+       "v1": 0,
+       "V22": 0,
+       "VC30": 0
+      },
+      "interpretation": "V22平均distinct由20.51升至22.04（覆蓋較分散屬構造性結果），但配對任意獎級差異約0、紅球差異逐組不一致（A+0.110±0.060、B+0.040±0.038、C−0.030±0.039、D−0.010±0.062），未超出噪音；VC30對C紅球差異+0.015±0.011、任意獎級差異0。兩變體均無實質可重複改善，唔包裝成優化。"
+     },
+     "v1_300_refresh": {
+      "window": {
+       "from_issue": "2024147",
+       "to_issue": "2026144",
+       "draws": 300
+      },
+      "strategies": {
+       "A": {
+        "avg_red_hits": [
+         1.05,
+         0.051
+        ],
+        "blue_hit_rate": [
+         0.0533,
+         0.013
+        ],
+        "any_prize_rate": [
+         0.06,
+         0.0137
+        ]
+       },
+       "B": {
+        "avg_red_hits": [
+         1.0133,
+         0.0508
+        ],
+        "blue_hit_rate": [
+         0.0533,
+         0.013
+        ],
+        "any_prize_rate": [
+         0.0567,
+         0.0133
+        ]
+       },
+       "C": {
+        "avg_red_hits": [
+         1.1133,
+         0.0521
+        ],
+        "blue_hit_rate": [
+         0.0767,
+         0.0154
+        ],
+        "any_prize_rate": [
+         0.0867,
+         0.0162
+        ]
+       },
+       "D": {
+        "avg_red_hits": [
+         1.1033,
+         0.051
+        ],
+        "blue_hit_rate": [
+         0.06,
+         0.0137
+        ],
+        "any_prize_rate": [
+         0.0667,
+         0.0144
+        ]
+       }
+      },
+      "random_any_prize_rate": [
+       0.0715,
+       0.0033
+      ],
+      "interpretation": "300期刷新（2024147–2026144）：A1.050、B1.013、C1.113、D1.103對理論1.0909，全部喺約1.5個標準誤內，同v1基準結論一致：無可靠優勢。"
+     }
+    },
+    "data_integrity": {
+     "draws": 3541,
+     "latest_issue": "2026144",
+     "red_chi_square_df32": 46.48,
+     "blue_chi_square_df15": 8.33,
+     "sources": "四個來源（500 datachart、新浪、牛彩网、彩经趋势）期號/日期/號碼/注數一致；官方cwl.gov.cn被网宿云安全封鎖，公告頁待覆核；四等/五等單注金額呈現差異屬派獎合計呈現方式，唔影響本期計分",
+     "rules_change": "2026年雙色球派獎活動進行中（二等奖特别奖、六等奖翻番奖、福运奖見新浪/彩经趋势欄位）；基礎獎級結構（三至六等固定獎）未變，派獎屬臨時推廣，唔令v1設定不適用；本期四組最高2紅0藍，任何獎級均未中，計分不受派獎呈現差異影響",
+     "chi_note": "chi-square只作隨機一致性檢查，唔作號碼取向依據"
+    },
+    "alternative_directions": [
+     "distinct≥22：覆蓋較分散，但200期配對回測未顯示命中/獎級改善超出噪音；26145再次distinct=20，列觀察，深檢視（20期）或累積更多回測證據先再評估，唔即時建議更改",
+     "C門檻收緊（1.30）：回測差異約0；C貼線（26144、26145均+0.303）屬門檻附近嘅正常量度分布，唔事後改門檻",
+     "D分獎校準：手上無逐獎級派彩/中獎注數完整序列可校準熱門度權重，唔聲稱有明確分獎改善",
+     "預算/組數：維持四注¥8紙上紀律；任何方向只影響結構紀律、覆蓋同分獎風險，唔提高中獎概率"
+    ],
+    "evidence_bar_assessment": {
+     "definition_compliance_failure": false,
+     "sustained_deviation_beyond_noise_with_backtest_support": false,
+     "substantive_repeatable_backtest_improvement": false,
+     "d_popularity_calibration_gain": false,
+     "data_rules_change_making_settings_inapplicable": false
+    }
+   },
+   "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項）；累計2期8注紅球9對理論8.727（z+0.111），逐組|z|≤1.482，喺噪音範圍；200期變體配對回測同300期刷新均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26145維持ssq-v1生成。",
+   "direction_change": "none"
   }
  ],
  "backtest": {
@@ -1310,238 +2483,238 @@ window.SITE_DATA = {
   "interpretation": "No reliable edge over theory/random in 300-draw expanding-window backtest; C is nominally highest but within about 1.6 standard errors on any-prize rate and should not be treated as predictive advantage."
  },
  "stats": {
-  "draws": 3540,
-  "red_chi_square_df32": 46.4,
-  "blue_chi_square_df15": 8.5,
+  "draws": 3541,
+  "red_chi_square_df32": 46.5,
+  "blue_chi_square_df15": 8.3,
   "reds": [
    {
     "n": 1,
     "count": 684,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last100": 19
    },
    {
     "n": 2,
     "count": 668,
-    "omission": 4,
+    "omission": 5,
     "last50": 9,
-    "last100": 18
+    "last100": 17
    },
    {
     "n": 3,
     "count": 646,
-    "omission": 1,
+    "omission": 2,
     "last50": 6,
     "last100": 13
    },
    {
     "n": 4,
     "count": 634,
-    "omission": 9,
+    "omission": 10,
     "last50": 14,
     "last100": 25
    },
    {
     "n": 5,
     "count": 635,
-    "omission": 1,
+    "omission": 2,
     "last50": 10,
     "last100": 20
    },
    {
     "n": 6,
     "count": 675,
-    "omission": 3,
-    "last50": 10,
+    "omission": 4,
+    "last50": 9,
     "last100": 17
    },
    {
     "n": 7,
     "count": 662,
-    "omission": 0,
+    "omission": 1,
     "last50": 7,
     "last100": 17
    },
    {
     "n": 8,
     "count": 653,
-    "omission": 4,
+    "omission": 5,
     "last50": 3,
     "last100": 12
    },
    {
     "n": 9,
     "count": 657,
-    "omission": 6,
+    "omission": 7,
     "last50": 9,
     "last100": 18
    },
    {
     "n": 10,
-    "count": 658,
-    "omission": 2,
-    "last50": 11,
-    "last100": 20
+    "count": 659,
+    "omission": 0,
+    "last50": 12,
+    "last100": 21
    },
    {
     "n": 11,
     "count": 618,
-    "omission": 7,
+    "omission": 8,
     "last50": 9,
     "last100": 18
    },
    {
     "n": 12,
     "count": 629,
-    "omission": 3,
+    "omission": 4,
     "last50": 7,
     "last100": 13
    },
    {
     "n": 13,
-    "count": 646,
-    "omission": 11,
+    "count": 647,
+    "omission": 0,
     "last50": 12,
-    "last100": 17
+    "last100": 18
    },
    {
     "n": 14,
     "count": 698,
-    "omission": 5,
+    "omission": 6,
     "last50": 12,
-    "last100": 25
+    "last100": 24
    },
    {
     "n": 15,
     "count": 621,
-    "omission": 0,
-    "last50": 8,
+    "omission": 1,
+    "last50": 7,
     "last100": 19
    },
    {
     "n": 16,
     "count": 623,
-    "omission": 4,
+    "omission": 5,
     "last50": 10,
     "last100": 21
    },
    {
     "n": 17,
     "count": 676,
-    "omission": 0,
-    "last50": 8,
-    "last100": 14
+    "omission": 1,
+    "last50": 7,
+    "last100": 13
    },
    {
     "n": 18,
     "count": 672,
-    "omission": 3,
+    "omission": 4,
     "last50": 8,
-    "last100": 19
+    "last100": 18
    },
    {
     "n": 19,
     "count": 647,
-    "omission": 5,
+    "omission": 6,
     "last50": 7,
     "last100": 13
    },
    {
     "n": 20,
     "count": 661,
-    "omission": 2,
+    "omission": 3,
     "last50": 10,
     "last100": 15
    },
    {
     "n": 21,
     "count": 600,
-    "omission": 0,
+    "omission": 1,
     "last50": 9,
     "last100": 18
    },
    {
     "n": 22,
     "count": 689,
-    "omission": 1,
+    "omission": 2,
     "last50": 15,
-    "last100": 22
+    "last100": 21
    },
    {
     "n": 23,
     "count": 605,
-    "omission": 4,
+    "omission": 5,
     "last50": 5,
     "last100": 12
    },
    {
     "n": 24,
     "count": 619,
-    "omission": 5,
-    "last50": 10,
+    "omission": 6,
+    "last50": 9,
     "last100": 27
    },
    {
     "n": 25,
     "count": 628,
-    "omission": 14,
-    "last50": 8,
+    "omission": 15,
+    "last50": 7,
     "last100": 18
    },
    {
     "n": 26,
     "count": 685,
-    "omission": 8,
+    "omission": 9,
     "last50": 12,
     "last100": 16
    },
    {
     "n": 27,
-    "count": 658,
+    "count": 659,
     "omission": 0,
-    "last50": 9,
-    "last100": 19
+    "last50": 10,
+    "last100": 20
    },
    {
     "n": 28,
     "count": 587,
-    "omission": 2,
+    "omission": 3,
     "last50": 6,
     "last100": 18
    },
    {
     "n": 29,
     "count": 601,
-    "omission": 6,
+    "omission": 7,
     "last50": 8,
     "last100": 18
    },
    {
     "n": 30,
-    "count": 649,
+    "count": 650,
     "omission": 0,
-    "last50": 16,
+    "last50": 17,
     "last100": 31
    },
    {
     "n": 31,
-    "count": 606,
-    "omission": 12,
-    "last50": 9,
-    "last100": 15
+    "count": 607,
+    "omission": 0,
+    "last50": 10,
+    "last100": 16
    },
    {
     "n": 32,
-    "count": 666,
-    "omission": 2,
-    "last50": 7,
-    "last100": 15
+    "count": 667,
+    "omission": 0,
+    "last50": 8,
+    "last100": 16
    },
    {
     "n": 33,
     "count": 584,
-    "omission": 2,
+    "omission": 3,
     "last50": 7,
     "last100": 18
    }
@@ -1550,112 +2723,112 @@ window.SITE_DATA = {
    {
     "n": 1,
     "count": 240,
-    "omission": 2,
-    "last50": 2,
-    "last100": 8
+    "omission": 3,
+    "last50": 1,
+    "last100": 7
    },
    {
     "n": 2,
     "count": 212,
-    "omission": 3,
+    "omission": 4,
     "last50": 5,
     "last100": 10
    },
    {
     "n": 3,
     "count": 221,
-    "omission": 4,
+    "omission": 5,
     "last50": 4,
     "last100": 8
    },
    {
     "n": 4,
     "count": 219,
-    "omission": 24,
+    "omission": 25,
     "last50": 5,
     "last100": 10
    },
    {
     "n": 5,
     "count": 220,
-    "omission": 7,
+    "omission": 8,
     "last50": 3,
     "last100": 9
    },
    {
     "n": 6,
     "count": 219,
-    "omission": 34,
+    "omission": 35,
     "last50": 1,
     "last100": 2
    },
    {
     "n": 7,
     "count": 219,
-    "omission": 45,
+    "omission": 46,
     "last50": 1,
     "last100": 5
    },
    {
     "n": 8,
-    "count": 207,
-    "omission": 1,
-    "last50": 4,
-    "last100": 7
+    "count": 208,
+    "omission": 0,
+    "last50": 5,
+    "last100": 8
    },
    {
     "n": 9,
     "count": 217,
-    "omission": 19,
+    "omission": 20,
     "last50": 3,
     "last100": 5
    },
    {
     "n": 10,
     "count": 206,
-    "omission": 5,
+    "omission": 6,
     "last50": 2,
     "last100": 3
    },
    {
     "n": 11,
     "count": 229,
-    "omission": 11,
+    "omission": 12,
     "last50": 5,
     "last100": 9
    },
    {
     "n": 12,
     "count": 230,
-    "omission": 6,
+    "omission": 7,
     "last50": 6,
     "last100": 7
    },
    {
     "n": 13,
     "count": 205,
-    "omission": 10,
+    "omission": 11,
     "last50": 1,
     "last100": 3
    },
    {
     "n": 14,
     "count": 220,
-    "omission": 0,
+    "omission": 1,
     "last50": 4,
     "last100": 4
    },
    {
     "n": 15,
     "count": 238,
-    "omission": 12,
+    "omission": 13,
     "last50": 2,
     "last100": 6
    },
    {
     "n": 16,
     "count": 238,
-    "omission": 35,
+    "omission": 36,
     "last50": 2,
     "last100": 4
    }
@@ -1717,7 +2890,7 @@ window.SITE_DATA = {
    ],
    [
     31,
-    606
+    607
    ],
    [
     11,
@@ -1731,75 +2904,75 @@ window.SITE_DATA = {
   "red_longest_omission": [
    [
     25,
-    14
-   ],
-   [
-    31,
-    12
-   ],
-   [
-    13,
-    11
+    15
    ],
    [
     4,
-    9
+    10
    ],
    [
     26,
-    8
+    9
    ],
    [
     11,
-    7
+    8
    ],
    [
     9,
-    6
+    7
    ],
    [
     29,
+    7
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    19,
     6
    ]
   ],
   "blue_longest_omission": [
    [
     7,
-    45
+    46
    ],
    [
     16,
-    35
+    36
    ],
    [
     6,
-    34
+    35
    ],
    [
     4,
-    24
+    25
    ],
    [
     9,
-    19
+    20
    ],
    [
     15,
-    12
+    13
    ],
    [
     11,
-    11
+    12
    ],
    [
     13,
-    10
+    11
    ]
   ],
   "red_last50_top6": [
    [
     30,
-    16
+    17
    ],
    [
     22,
@@ -1810,15 +2983,15 @@ window.SITE_DATA = {
     14
    ],
    [
+    10,
+    12
+   ],
+   [
     13,
     12
    ],
    [
     14,
-    12
-   ],
-   [
-    26,
     12
    ]
   ],
@@ -1829,31 +3002,31 @@ window.SITE_DATA = {
   "span_mean": 24.3,
   "avg_red_omission": 3.848,
   "avg_red_last50": 9.091,
-  "avg_blue_omission": 13.625,
-  "blue_omission_p75": 24,
+  "avg_blue_omission": 14.5,
+  "blue_omission_p75": 25,
   "omission_top8": [
    25,
-   31,
-   13,
    4,
    26,
    11,
    9,
-   29
+   29,
+   14,
+   19
   ],
   "last50_top10": [
    30,
    22,
    4,
+   10,
    13,
    14,
    26,
-   10,
    5,
-   6,
-   16
+   16,
+   20
   ],
-  "prev_blue": 14,
+  "prev_blue": 8,
   "distributions": {
    "sum": [
     {
@@ -1906,7 +3079,7 @@ window.SITE_DATA = {
     },
     {
      "range": "140-149",
-     "count": 87
+     "count": 88
     },
     {
      "range": "150-159",
@@ -1936,7 +3109,7 @@ window.SITE_DATA = {
     },
     {
      "range": "20-24",
-     "count": 1037
+     "count": 1038
     },
     {
      "range": "25-29",
@@ -1951,7 +3124,7 @@ window.SITE_DATA = {
     35,
     243,
     819,
-    1252,
+    1253,
     863,
     283,
     45
@@ -1959,7 +3132,7 @@ window.SITE_DATA = {
    "zones": [
     [
      218,
-     910,
+     911,
      1276,
      855,
      245,
@@ -1968,7 +3141,7 @@ window.SITE_DATA = {
     ],
     [
      221,
-     900,
+     901,
      1322,
      809,
      250,
@@ -1980,7 +3153,7 @@ window.SITE_DATA = {
      934,
      1306,
      788,
-     218,
+     219,
      20,
      1
     ]
@@ -2074,6 +3247,19 @@ window.SITE_DATA = {
   ]
  },
  "latest_draws": [
+  {
+   "issue": "2026144",
+   "date": "2026-12-15",
+   "reds": [
+    10,
+    13,
+    27,
+    30,
+    31,
+    32
+   ],
+   "blue": 8
+  },
   {
    "issue": "2026143",
    "date": "2026-12-13",
@@ -2216,22 +3402,22 @@ window.SITE_DATA = {
     26
    ],
    "blue": 13
-  },
-  {
-   "issue": "2026132",
-   "date": "2026-11-17",
-   "reds": [
-    5,
-    9,
-    13,
-    17,
-    18,
-    21
-   ],
-   "blue": 11
   }
  ],
  "recent30": [
+  {
+   "issue": "2026144",
+   "date": "2026-12-15",
+   "reds": [
+    10,
+    13,
+    27,
+    30,
+    31,
+    32
+   ],
+   "blue": 8
+  },
   {
    "issue": "2026143",
    "date": "2026-12-13",
@@ -2608,19 +3794,6 @@ window.SITE_DATA = {
     24
    ],
    "blue": 3
-  },
-  {
-   "issue": "2026114",
-   "date": "2026-10-06",
-   "reds": [
-    7,
-    18,
-    23,
-    24,
-    29,
-    31
-   ],
-   "blue": 10
   }
  ],
  "governance": {
