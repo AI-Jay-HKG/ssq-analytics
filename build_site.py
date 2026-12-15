@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Generate data.js for the public SSQ Analytics site from the SSQ ledger.
+
+Sources of truth:
+  ~/workspace/ssq/ledger_ssq.json      (framework, picks, reviews, backtest)
+  ~/workspace/ssq/draws_current.json   (draw snapshot, engine default)
+"""
+import json
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+HKT = timezone(timedelta(hours=8))
+HERE = Path(__file__).resolve().parent
+HOME = Path.home()
+LEDGER = HOME / "workspace/ssq/ledger_ssq.json"
+DRAWS = HOME / "workspace/ssq/draws_current.json"
+
+
+def load_draws():
+    raw = json.loads(DRAWS.read_text(encoding="utf-8"))
+    rows = raw if isinstance(raw, list) else raw.get("draws", [])
+    out = []
+    for r in rows:
+        if isinstance(r, list):
+            issue, date, reds, blue = r[0], r[1], r[2], r[3]
+        else:
+            issue = r.get("issue") or r.get("issue_no") or r.get("code") or ""
+            date = r.get("date") or ""
+            reds = r.get("reds") or r.get("red") or r.get("front") or []
+            blue = r.get("blue")
+            if blue is None and r.get("back"):
+                blue = r["back"][0]
+        if reds:
+            out.append({"issue": str(issue), "date": str(date)[:10],
+                        "reds": [int(x) for x in reds], "blue": int(blue)})
+    out.sort(key=lambda x: x["date"])
+    return out
+
+
+def stats(rows):
+    n = len(rows)
+    rfreq = {i: 0 for i in range(1, 34)}
+    bfreq = {i: 0 for i in range(1, 17)}
+    rlast = {i: None for i in rfreq}
+    blast = {i: None for i in bfreq}
+    r50 = {i: 0 for i in rfreq}
+    b50 = {i: 0 for i in bfreq}
+    for idx, r in enumerate(rows):
+        for x in r["reds"]:
+            rfreq[x] += 1
+            rlast[x] = idx
+            if idx >= n - 50:
+                r50[x] += 1
+        bfreq[r["blue"]] += 1
+        blast[r["blue"]] = idx
+        if idx >= n - 50:
+            b50[r["blue"]] += 1
+    rom = {i: (n - 1 - rlast[i]) if rlast[i] is not None else n for i in rfreq}
+    bom = {i: (n - 1 - blast[i]) if blast[i] is not None else n for i in bfreq}
+    rexp, bexp = n * 6 / 33, n / 16
+    rchi = sum((rfreq[i] - rexp) ** 2 / rexp for i in rfreq)
+    bchi = sum((bfreq[i] - bexp) ** 2 / bexp for i in bfreq)
+    return {
+        "draws": n,
+        "red_chi_square_df32": round(rchi, 1),
+        "blue_chi_square_df15": round(bchi, 1),
+        "reds": [{"n": i, "count": rfreq[i], "omission": rom[i], "last50": r50[i]} for i in range(1, 34)],
+        "blues": [{"n": i, "count": bfreq[i], "omission": bom[i], "last50": b50[i]} for i in range(1, 17)],
+        "red_hottest": sorted(rfreq.items(), key=lambda kv: -kv[1])[:8],
+        "red_coldest": sorted(rfreq.items(), key=lambda kv: kv[1])[:8],
+        "red_longest_omission": sorted(rom.items(), key=lambda kv: -kv[1])[:8],
+        "blue_longest_omission": sorted(bom.items(), key=lambda kv: -kv[1])[:8],
+    }
+
+
+def main():
+    ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+    draws = load_draws()
+    now = datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
+
+    pending = ledger.get("pending_next_issue")
+    # Pick the generation for the pending issue; fall back to the newest
+    # generation_* entry. Never hardcode an issue number here: after each
+    # review the ledger gains generation_<next> and pending moves on.
+    gen = ledger.get(f"generation_{pending}") if pending else None
+    if not gen:
+        gens = sorted((k for k in ledger if k.startswith("generation_")),
+                      key=lambda k: k.rsplit("_", 1)[-1])
+        gen = ledger.get(gens[-1]) if gens else (ledger.get("generation") or {})
+    # Reviews accumulate as review_<issue>; expose the latest one (its
+    # cumulative block is the running total) plus the full list.
+    review_keys = sorted((k for k in ledger if k.startswith("review_")),
+                         key=lambda k: k.rsplit("_", 1)[-1])
+    reviews = [ledger[k] for k in review_keys]
+    review = reviews[-1] if reviews else {}
+    backtest = ledger.get("backtest") or {}
+
+    data = {
+        "site_title": "雙色球量化分析系統",
+        "site_subtitle": "SSQ Analytics",
+        "updated_at": now,
+        "framework_version": "SSQ v1",
+        "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。"
+                   "300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。"
+                   "所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
+        "pending_issue": ledger.get("pending_next_issue"),
+        "pending_date": ledger.get("pending_draw_date"),
+        "generation": gen,
+        "latest_review": review,
+        "reviews": reviews,
+        "backtest": backtest,
+        "stats": stats(draws),
+        "latest_draws": draws[-12:][::-1],
+        "definitions": {
+            "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
+            "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",
+            "theory": "理論值：每組每期紅球命中 1.0909、藍球 0.0625、任何獎項 0.0671；四組合計紅球 4.3636。",
+        },
+    }
+    out = HERE / "data.js"
+    out.write_text("window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
+                   encoding="utf-8")
+    print(f"data.js written at {now}; draws={len(draws)}; pending={data['pending_issue']}")
+
+
+if __name__ == "__main__":
+    main()
