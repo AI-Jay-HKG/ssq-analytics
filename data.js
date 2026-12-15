@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-15 12:58 HKT",
+ "updated_at": "2026-12-15 13:32 HKT",
  "framework_version": "SSQ v1",
  "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
  "pending_issue": "26144",
@@ -1318,199 +1318,232 @@ window.SITE_DATA = {
     "n": 1,
     "count": 684,
     "omission": 1,
-    "last50": 9
+    "last50": 9,
+    "last100": 19
    },
    {
     "n": 2,
     "count": 668,
     "omission": 4,
-    "last50": 9
+    "last50": 9,
+    "last100": 18
    },
    {
     "n": 3,
     "count": 646,
     "omission": 1,
-    "last50": 6
+    "last50": 6,
+    "last100": 13
    },
    {
     "n": 4,
     "count": 634,
     "omission": 9,
-    "last50": 14
+    "last50": 14,
+    "last100": 25
    },
    {
     "n": 5,
     "count": 635,
     "omission": 1,
-    "last50": 10
+    "last50": 10,
+    "last100": 20
    },
    {
     "n": 6,
     "count": 675,
     "omission": 3,
-    "last50": 10
+    "last50": 10,
+    "last100": 17
    },
    {
     "n": 7,
     "count": 662,
     "omission": 0,
-    "last50": 7
+    "last50": 7,
+    "last100": 17
    },
    {
     "n": 8,
     "count": 653,
     "omission": 4,
-    "last50": 3
+    "last50": 3,
+    "last100": 12
    },
    {
     "n": 9,
     "count": 657,
     "omission": 6,
-    "last50": 9
+    "last50": 9,
+    "last100": 18
    },
    {
     "n": 10,
     "count": 658,
     "omission": 2,
-    "last50": 11
+    "last50": 11,
+    "last100": 20
    },
    {
     "n": 11,
     "count": 618,
     "omission": 7,
-    "last50": 9
+    "last50": 9,
+    "last100": 18
    },
    {
     "n": 12,
     "count": 629,
     "omission": 3,
-    "last50": 7
+    "last50": 7,
+    "last100": 13
    },
    {
     "n": 13,
     "count": 646,
     "omission": 11,
-    "last50": 12
+    "last50": 12,
+    "last100": 17
    },
    {
     "n": 14,
     "count": 698,
     "omission": 5,
-    "last50": 12
+    "last50": 12,
+    "last100": 25
    },
    {
     "n": 15,
     "count": 621,
     "omission": 0,
-    "last50": 8
+    "last50": 8,
+    "last100": 19
    },
    {
     "n": 16,
     "count": 623,
     "omission": 4,
-    "last50": 10
+    "last50": 10,
+    "last100": 21
    },
    {
     "n": 17,
     "count": 676,
     "omission": 0,
-    "last50": 8
+    "last50": 8,
+    "last100": 14
    },
    {
     "n": 18,
     "count": 672,
     "omission": 3,
-    "last50": 8
+    "last50": 8,
+    "last100": 19
    },
    {
     "n": 19,
     "count": 647,
     "omission": 5,
-    "last50": 7
+    "last50": 7,
+    "last100": 13
    },
    {
     "n": 20,
     "count": 661,
     "omission": 2,
-    "last50": 10
+    "last50": 10,
+    "last100": 15
    },
    {
     "n": 21,
     "count": 600,
     "omission": 0,
-    "last50": 9
+    "last50": 9,
+    "last100": 18
    },
    {
     "n": 22,
     "count": 689,
     "omission": 1,
-    "last50": 15
+    "last50": 15,
+    "last100": 22
    },
    {
     "n": 23,
     "count": 605,
     "omission": 4,
-    "last50": 5
+    "last50": 5,
+    "last100": 12
    },
    {
     "n": 24,
     "count": 619,
     "omission": 5,
-    "last50": 10
+    "last50": 10,
+    "last100": 27
    },
    {
     "n": 25,
     "count": 628,
     "omission": 14,
-    "last50": 8
+    "last50": 8,
+    "last100": 18
    },
    {
     "n": 26,
     "count": 685,
     "omission": 8,
-    "last50": 12
+    "last50": 12,
+    "last100": 16
    },
    {
     "n": 27,
     "count": 658,
     "omission": 0,
-    "last50": 9
+    "last50": 9,
+    "last100": 19
    },
    {
     "n": 28,
     "count": 587,
     "omission": 2,
-    "last50": 6
+    "last50": 6,
+    "last100": 18
    },
    {
     "n": 29,
     "count": 601,
     "omission": 6,
-    "last50": 8
+    "last50": 8,
+    "last100": 18
    },
    {
     "n": 30,
     "count": 649,
     "omission": 0,
-    "last50": 16
+    "last50": 16,
+    "last100": 31
    },
    {
     "n": 31,
     "count": 606,
     "omission": 12,
-    "last50": 9
+    "last50": 9,
+    "last100": 15
    },
    {
     "n": 32,
     "count": 666,
     "omission": 2,
-    "last50": 7
+    "last50": 7,
+    "last100": 15
    },
    {
     "n": 33,
     "count": 584,
     "omission": 2,
-    "last50": 7
+    "last50": 7,
+    "last100": 18
    }
   ],
   "blues": [
@@ -1518,97 +1551,113 @@ window.SITE_DATA = {
     "n": 1,
     "count": 240,
     "omission": 2,
-    "last50": 2
+    "last50": 2,
+    "last100": 8
    },
    {
     "n": 2,
     "count": 212,
     "omission": 3,
-    "last50": 5
+    "last50": 5,
+    "last100": 10
    },
    {
     "n": 3,
     "count": 221,
     "omission": 4,
-    "last50": 4
+    "last50": 4,
+    "last100": 8
    },
    {
     "n": 4,
     "count": 219,
     "omission": 24,
-    "last50": 5
+    "last50": 5,
+    "last100": 10
    },
    {
     "n": 5,
     "count": 220,
     "omission": 7,
-    "last50": 3
+    "last50": 3,
+    "last100": 9
    },
    {
     "n": 6,
     "count": 219,
     "omission": 34,
-    "last50": 1
+    "last50": 1,
+    "last100": 2
    },
    {
     "n": 7,
     "count": 219,
     "omission": 45,
-    "last50": 1
+    "last50": 1,
+    "last100": 5
    },
    {
     "n": 8,
     "count": 207,
     "omission": 1,
-    "last50": 4
+    "last50": 4,
+    "last100": 7
    },
    {
     "n": 9,
     "count": 217,
     "omission": 19,
-    "last50": 3
+    "last50": 3,
+    "last100": 5
    },
    {
     "n": 10,
     "count": 206,
     "omission": 5,
-    "last50": 2
+    "last50": 2,
+    "last100": 3
    },
    {
     "n": 11,
     "count": 229,
     "omission": 11,
-    "last50": 5
+    "last50": 5,
+    "last100": 9
    },
    {
     "n": 12,
     "count": 230,
     "omission": 6,
-    "last50": 6
+    "last50": 6,
+    "last100": 7
    },
    {
     "n": 13,
     "count": 205,
     "omission": 10,
-    "last50": 1
+    "last50": 1,
+    "last100": 3
    },
    {
     "n": 14,
     "count": 220,
     "omission": 0,
-    "last50": 4
+    "last50": 4,
+    "last100": 4
    },
    {
     "n": 15,
     "count": 238,
     "omission": 12,
-    "last50": 2
+    "last50": 2,
+    "last100": 6
    },
    {
     "n": 16,
     "count": 238,
     "omission": 35,
-    "last50": 2
+    "last50": 2,
+    "last100": 4
    }
   ],
   "red_hottest": [
@@ -1746,6 +1795,282 @@ window.SITE_DATA = {
     13,
     10
    ]
+  ],
+  "red_last50_top6": [
+   [
+    30,
+    16
+   ],
+   [
+    22,
+    15
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    13,
+    12
+   ],
+   [
+    14,
+    12
+   ],
+   [
+    26,
+    12
+   ]
+  ],
+  "sum_mean": 101.0,
+  "sum_median": 101,
+  "sum_p10": 74,
+  "sum_p90": 128,
+  "span_mean": 24.3,
+  "avg_red_omission": 3.848,
+  "avg_red_last50": 9.091,
+  "avg_blue_omission": 13.625,
+  "blue_omission_p75": 24,
+  "omission_top8": [
+   25,
+   31,
+   13,
+   4,
+   26,
+   11,
+   9,
+   29
+  ],
+  "last50_top10": [
+   30,
+   22,
+   4,
+   13,
+   14,
+   26,
+   10,
+   5,
+   6,
+   16
+  ],
+  "prev_blue": 14,
+  "distributions": {
+   "sum": [
+    {
+     "range": "20-29",
+     "count": 1
+    },
+    {
+     "range": "30-39",
+     "count": 1
+    },
+    {
+     "range": "40-49",
+     "count": 19
+    },
+    {
+     "range": "50-59",
+     "count": 64
+    },
+    {
+     "range": "60-69",
+     "count": 159
+    },
+    {
+     "range": "70-79",
+     "count": 317
+    },
+    {
+     "range": "80-89",
+     "count": 476
+    },
+    {
+     "range": "90-99",
+     "count": 622
+    },
+    {
+     "range": "100-109",
+     "count": 654
+    },
+    {
+     "range": "110-119",
+     "count": 541
+    },
+    {
+     "range": "120-129",
+     "count": 368
+    },
+    {
+     "range": "130-139",
+     "count": 200
+    },
+    {
+     "range": "140-149",
+     "count": 87
+    },
+    {
+     "range": "150-159",
+     "count": 26
+    },
+    {
+     "range": "160-169",
+     "count": 3
+    },
+    {
+     "range": "170-179",
+     "count": 2
+    }
+   ],
+   "span": [
+    {
+     "range": "5-9",
+     "count": 8
+    },
+    {
+     "range": "10-14",
+     "count": 123
+    },
+    {
+     "range": "15-19",
+     "count": 492
+    },
+    {
+     "range": "20-24",
+     "count": 1037
+    },
+    {
+     "range": "25-29",
+     "count": 1394
+    },
+    {
+     "range": "30-34",
+     "count": 486
+    }
+   ],
+   "odd": [
+    35,
+    243,
+    819,
+    1252,
+    863,
+    283,
+    45
+   ],
+   "zones": [
+    [
+     218,
+     910,
+     1276,
+     855,
+     245,
+     33,
+     3
+    ],
+    [
+     221,
+     900,
+     1322,
+     809,
+     250,
+     37,
+     1
+    ],
+    [
+     273,
+     934,
+     1306,
+     788,
+     218,
+     20,
+     1
+    ]
+   ]
+  },
+  "pairs_top12": [
+   {
+    "pair": [
+     6,
+     14
+    ],
+    "count": 136
+   },
+   {
+    "pair": [
+     1,
+     22
+    ],
+    "count": 134
+   },
+   {
+    "pair": [
+     1,
+     18
+    ],
+    "count": 130
+   },
+   {
+    "pair": [
+     20,
+     26
+    ],
+    "count": 128
+   },
+   {
+    "pair": [
+     4,
+     30
+    ],
+    "count": 126
+   },
+   {
+    "pair": [
+     9,
+     22
+    ],
+    "count": 126
+   },
+   {
+    "pair": [
+     2,
+     17
+    ],
+    "count": 126
+   },
+   {
+    "pair": [
+     8,
+     17
+    ],
+    "count": 125
+   },
+   {
+    "pair": [
+     7,
+     14
+    ],
+    "count": 125
+   },
+   {
+    "pair": [
+     14,
+     27
+    ],
+    "count": 125
+   },
+   {
+    "pair": [
+     17,
+     30
+    ],
+    "count": 124
+   },
+   {
+    "pair": [
+     14,
+     30
+    ],
+    "count": 124
+   }
   ]
  },
  "latest_draws": [
@@ -1906,6 +2231,521 @@ window.SITE_DATA = {
    "blue": 11
   }
  ],
+ "recent30": [
+  {
+   "issue": "2026143",
+   "date": "2026-12-13",
+   "reds": [
+    7,
+    15,
+    17,
+    21,
+    27,
+    30
+   ],
+   "blue": 14
+  },
+  {
+   "issue": "2026142",
+   "date": "2026-12-10",
+   "reds": [
+    1,
+    3,
+    5,
+    15,
+    21,
+    22
+   ],
+   "blue": 8
+  },
+  {
+   "issue": "2026141",
+   "date": "2026-12-08",
+   "reds": [
+    10,
+    15,
+    20,
+    28,
+    32,
+    33
+   ],
+   "blue": 1
+  },
+  {
+   "issue": "2026140",
+   "date": "2026-12-06",
+   "reds": [
+    1,
+    6,
+    7,
+    10,
+    12,
+    18
+   ],
+   "blue": 2
+  },
+  {
+   "issue": "2026139",
+   "date": "2026-12-03",
+   "reds": [
+    2,
+    8,
+    15,
+    16,
+    23,
+    32
+   ],
+   "blue": 3
+  },
+  {
+   "issue": "2026138",
+   "date": "2026-12-01",
+   "reds": [
+    2,
+    14,
+    19,
+    21,
+    24,
+    27
+   ],
+   "blue": 10
+  },
+  {
+   "issue": "2026137",
+   "date": "2026-11-29",
+   "reds": [
+    2,
+    7,
+    9,
+    12,
+    18,
+    29
+   ],
+   "blue": 12
+  },
+  {
+   "issue": "2026136",
+   "date": "2026-11-26",
+   "reds": [
+    9,
+    11,
+    22,
+    27,
+    30,
+    33
+   ],
+   "blue": 5
+  },
+  {
+   "issue": "2026135",
+   "date": "2026-11-24",
+   "reds": [
+    2,
+    10,
+    16,
+    22,
+    26,
+    30
+   ],
+   "blue": 8
+  },
+  {
+   "issue": "2026134",
+   "date": "2026-11-22",
+   "reds": [
+    4,
+    5,
+    10,
+    17,
+    21,
+    32
+   ],
+   "blue": 8
+  },
+  {
+   "issue": "2026133",
+   "date": "2026-11-19",
+   "reds": [
+    7,
+    10,
+    11,
+    14,
+    21,
+    26
+   ],
+   "blue": 13
+  },
+  {
+   "issue": "2026132",
+   "date": "2026-11-17",
+   "reds": [
+    5,
+    9,
+    13,
+    17,
+    18,
+    21
+   ],
+   "blue": 11
+  },
+  {
+   "issue": "2026131",
+   "date": "2026-11-15",
+   "reds": [
+    1,
+    10,
+    19,
+    26,
+    31,
+    33
+   ],
+   "blue": 15
+  },
+  {
+   "issue": "2026130",
+   "date": "2026-11-12",
+   "reds": [
+    1,
+    2,
+    6,
+    16,
+    20,
+    28
+   ],
+   "blue": 2
+  },
+  {
+   "issue": "2026129",
+   "date": "2026-11-10",
+   "reds": [
+    3,
+    9,
+    16,
+    20,
+    25,
+    30
+   ],
+   "blue": 5
+  },
+  {
+   "issue": "2026128",
+   "date": "2026-11-08",
+   "reds": [
+    5,
+    6,
+    10,
+    25,
+    27,
+    30
+   ],
+   "blue": 11
+  },
+  {
+   "issue": "2026127",
+   "date": "2026-11-05",
+   "reds": [
+    13,
+    14,
+    19,
+    25,
+    29,
+    32
+   ],
+   "blue": 12
+  },
+  {
+   "issue": "2026126",
+   "date": "2026-11-03",
+   "reds": [
+    9,
+    10,
+    13,
+    22,
+    29,
+    32
+   ],
+   "blue": 12
+  },
+  {
+   "issue": "2026125",
+   "date": "2026-11-01",
+   "reds": [
+    4,
+    6,
+    10,
+    15,
+    26,
+    27
+   ],
+   "blue": 11
+  },
+  {
+   "issue": "2026124",
+   "date": "2026-10-29",
+   "reds": [
+    3,
+    11,
+    17,
+    22,
+    23,
+    29
+   ],
+   "blue": 9
+  },
+  {
+   "issue": "2026123",
+   "date": "2026-10-27",
+   "reds": [
+    4,
+    5,
+    20,
+    21,
+    26,
+    30
+   ],
+   "blue": 12
+  },
+  {
+   "issue": "2026122",
+   "date": "2026-10-25",
+   "reds": [
+    1,
+    2,
+    4,
+    17,
+    19,
+    30
+   ],
+   "blue": 9
+  },
+  {
+   "issue": "2026121",
+   "date": "2026-10-22",
+   "reds": [
+    2,
+    7,
+    20,
+    24,
+    26,
+    30
+   ],
+   "blue": 2
+  },
+  {
+   "issue": "2026120",
+   "date": "2026-10-20",
+   "reds": [
+    13,
+    14,
+    16,
+    18,
+    20,
+    31
+   ],
+   "blue": 3
+  },
+  {
+   "issue": "2026119",
+   "date": "2026-10-18",
+   "reds": [
+    12,
+    22,
+    23,
+    25,
+    27,
+    30
+   ],
+   "blue": 4
+  },
+  {
+   "issue": "2026118",
+   "date": "2026-10-15",
+   "reds": [
+    5,
+    21,
+    22,
+    23,
+    28,
+    31
+   ],
+   "blue": 14
+  },
+  {
+   "issue": "2026117",
+   "date": "2026-10-13",
+   "reds": [
+    4,
+    11,
+    14,
+    22,
+    26,
+    27
+   ],
+   "blue": 4
+  },
+  {
+   "issue": "2026116",
+   "date": "2026-10-11",
+   "reds": [
+    10,
+    19,
+    24,
+    27,
+    28,
+    33
+   ],
+   "blue": 12
+  },
+  {
+   "issue": "2026115",
+   "date": "2026-10-08",
+   "reds": [
+    4,
+    13,
+    14,
+    18,
+    22,
+    24
+   ],
+   "blue": 3
+  },
+  {
+   "issue": "2026114",
+   "date": "2026-10-06",
+   "reds": [
+    7,
+    18,
+    23,
+    24,
+    29,
+    31
+   ],
+   "blue": 10
+  }
+ ],
+ "governance": {
+  "approved_framework_version": "ssq-v1",
+  "structural_review_required_each_draw": true,
+  "user_instruction": "每次覆盤自動檢視各組結構，檢視優化需要，或更好的方向，如有，清楚跟我說明原因，再問我換唔換新方向",
+  "user_instruction_at": "2026-12-14T00:13:21+08:00",
+  "evidence_bar": [
+   "definition compliance failure",
+   "sustained deviation beyond noise with backtest support",
+   "substantive repeatable backtest improvement",
+   "clear D popularity-sharing calibration gain",
+   "data/rules/baseline change making current settings inapplicable"
+  ],
+  "proposal_handling": "record pending_direction_proposal, do not apply; generate next picks with approved version; ask user 換/維持; silence is not approval",
+  "implementation_error_exception": "fix generator to match definitions before next picks if not yet issued and disclose; ask first if fix would change already-issued picks user may have bought",
+  "deep_review_every_reviewed_issues": 20
+ },
+ "pending_direction_proposal": null,
+ "governance_baseline_check": {
+  "checked_at": "2026-12-14T00:13:00+08:00",
+  "scope": "SSQ v1 governance baseline before 26144 draw; reviewed issues=1 (26143), pending issue=26144",
+  "cumulative_after_26143": {
+   "tickets": 4,
+   "total_red_hits": 4,
+   "theory_total_red_hits": 4.3636,
+   "difference": -0.3636,
+   "blue_hits": 0,
+   "theory_blue_hits": 0.25,
+   "any_prize_tickets": 0,
+   "theory_any_prize_tickets": 0.268,
+   "per_strategy": {
+    "A": {
+     "red_hits": 0,
+     "theory": 1.0909,
+     "se": 0.8678,
+     "z": -1.257,
+     "blue_hit": false,
+     "prize": null
+    },
+    "B": {
+     "red_hits": 0,
+     "theory": 1.0909,
+     "se": 0.8678,
+     "z": -1.257,
+     "blue_hit": false,
+     "prize": null
+    },
+    "C": {
+     "red_hits": 2,
+     "theory": 1.0909,
+     "se": 0.8678,
+     "z": 1.048,
+     "blue_hit": false,
+     "prize": null
+    },
+    "D": {
+     "red_hits": 2,
+     "theory": 1.0909,
+     "se": 0.8678,
+     "z": 1.048,
+     "blue_hit": false,
+     "prize": null
+    }
+   },
+   "interpretation": "All per-strategy red-hit z values are within ±1.3 with only one ticket per strategy; total red hits 4 vs 4.3636 is well within random fluctuation. No sustained deviation evidence."
+  },
+  "pending_26144_structure": {
+   "A": {
+    "pass": true,
+    "sum": 101,
+    "odd": 3,
+    "zones": [
+     2,
+     2,
+     2
+    ],
+    "span": 25,
+    "consecutive_pairs": 1,
+    "blue_omission": 12
+   },
+   "B": {
+    "pass": true,
+    "avg_red_omission": 7.167,
+    "threshold": 6.157,
+    "margin": 1.01,
+    "omission_top8_count": 4,
+    "blue_omission": 45
+   },
+   "C": {
+    "pass": true,
+    "avg_red_last50": 11.667,
+    "threshold": 11.364,
+    "margin": 0.303,
+    "last50_top10_count": 5,
+    "blue_last50": 6,
+    "watch": "narrow pass; monitor margin distribution in future reviews, do not change threshold post hoc"
+   },
+   "D": {
+    "pass": true,
+    "popularity_score": 0,
+    "threshold_max": 2,
+    "reds_ge_27": 4,
+    "reds_gt_31": 1,
+    "blue": 13,
+    "previous_blue": 14
+   },
+   "cross_set": {
+    "distinct_reds": 20,
+    "minimum": 20,
+    "distinct_blues": 4,
+    "max_pairwise_red_overlap": 1,
+    "watch": "distinct reds exactly at minimum; test distinct>=22 variant in future backtests before proposing any change"
+   }
+  },
+  "backtest_reference": "v1 300-draw expanding-window backtest (2024145-2026142): A1.0433(SE0.0510), B1.0100(0.0509), C1.1200(0.0529), D1.0967(0.0506) vs theory1.0909; C any-prize +1.56SE not reliable after multiple comparisons.",
+  "conclusion": "無需改方向",
+  "reasons": [
+   "26144 all definition checks pass",
+   "26143 cumulative performance within noise (per-strategy |z|<=1.3, n=1 ticket each)",
+   "v1 backtest shows no reliable edge or variant improvement beyond noise",
+   "watch items only: C narrow margin +0.303 and distinct reds at minimum 20; these require future variant backtests, not an immediate direction change"
+  ],
+  "pending_direction_proposal": null
+ },
  "definitions": {
   "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
   "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",

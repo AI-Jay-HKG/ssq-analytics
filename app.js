@@ -10,16 +10,25 @@
     var m = {};
     (matched || []).forEach(function (x) { m[x] = true; });
     var h = '<div class="balls">' + (reds || []).map(function (n) {
-      return '<span class="ball"' + (m[n] ? ' style="outline:3px solid var(--good)"' : "") + ">" + pad(n) + "</span>";
+      var dim = matched && !m[n] ? ' style="opacity:.35"' : "";
+      return '<span class="ball"' + dim + ">" + pad(n) + "</span>";
     }).join("");
     if (blue != null) h += '<span class="ball blue">' + pad(blue) + "</span>";
     return h + "</div>";
+  }
+  function smallBall(n, blue) {
+    return '<span class="ball small' + (blue ? " blue" : "") + '">' + pad(n) + "</span>";
   }
 
   document.getElementById("site-title").textContent = D.site_title || "雙色球量化分析系統";
   document.getElementById("site-subtitle").textContent = D.site_subtitle || "SSQ Analytics";
   document.getElementById("framework-badge").textContent = "框架 " + (D.framework_version || "");
   document.getElementById("updated-at").textContent = "數據更新：" + (D.updated_at || "");
+  var latest = (D.latest_draws || [])[0] || {};
+  document.getElementById("latest-line").innerHTML =
+    "最新一期：第 " + esc(latest.issue || "—") + " 期 · " + esc(latest.date || "") + " · 紅球 " +
+    (latest.reds || []).map(pad).join(" ") + " + 藍 " + pad(latest.blue || 0) +
+    " · 共 " + ((D.stats || {}).draws || 0) + " 期 · 框架 ssq-v1";
 
   var tabs = document.querySelectorAll(".tab");
   tabs.forEach(function (t) {
@@ -31,93 +40,484 @@
     });
   });
 
-  document.getElementById("honesty-card").innerHTML = "<h2>先講清楚</h2><p>" + esc(D.honesty) + "</p>";
-
+  var names = { A: "A 均衡型", B: "B 遺漏型", C: "C 近熱型", D: "D 避熱門型" };
   var gen = D.generation || {};
   var sets = (gen.generation && gen.generation.sets) || gen.sets || {};
-  var names = { A: "A 均衡型", B: "B 遺漏型", C: "C 近熱型", D: "D 避熱門型" };
-  var picksHtml = ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
-    return '<p class="set-name">' + names[k] + "</p>" + balls(sets[k].reds, sets[k].blue);
-  }).join("");
-
-  document.getElementById("next-card").innerHTML =
-    "<h2>下一期推介</h2><p><strong>第 " + esc(D.pending_issue || "—") + " 期 · " + esc(D.pending_date || "") + "</strong></p>" +
-    picksHtml + '<p class="muted">紙上假設每期 ¥8（四組各 ¥2）。開獎後覆盤會更新。</p>';
-
-  var rv = D.latest_review || D.review_26143 || {};
-  var cum = rv.cumulative || {};
-  document.getElementById("cumulative-card").innerHTML =
-    "<h2>累計表現（紙上）</h2>" +
-    '<div class="big-stats">' +
-    '<div class="stat"><div class="v">' + (cum.issues_reviewed || 0) + '</div><div class="k">已覆盤期數</div></div>' +
-    '<div class="stat"><div class="v">' + (cum.total_red_hits || 0) + '</div><div class="k">紅球總命中</div></div>' +
-    '<div class="stat"><div class="v">' + (cum.blue_hits || 0) + '</div><div class="k">藍球命中</div></div>' +
-    '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數</div></div></div>' +
-    '<p class="muted">理論期望：每期四組合計紅球 4.3636、藍球 0.25、任何獎項 0.268 注。紙上投注 ¥' + (cum.paper_stake_cny || 0) + '，回報 ¥' + (cum.paper_fixed_return_cny || 0) + '。</p>';
-
-  document.getElementById("latest-card").innerHTML = "<h2>最近開獎</h2>" +
-    (D.latest_draws || []).map(function (d) {
-      return "<p><strong>" + esc(d.issue) + "</strong> · " + esc(d.date) + "</p>" + balls(d.reds, d.blue);
-    }).join("");
-
   var checks = gen.definition_checks || {};
-  var checkHtml = ["A", "B", "C", "D"].filter(function (k) { return checks[k]; }).map(function (k) {
-    var m = checks[k].metrics || {};
-    return "<tr><td>" + names[k] + "</td><td>" + (checks[k].pass ? "通過" : "未通過") +
-      "</td><td class='num'>" + (m.sum != null ? m.sum : "—") + "</td><td class='num'>" + (m.span != null ? m.span : "—") +
-      "</td><td class='num'>" + (m.avg_red_omission != null ? m.avg_red_omission : "—") +
-      "</td><td class='num'>" + (m.avg_red_last50 != null ? m.avg_red_last50 : "—") + "</td></tr>";
-  }).join("");
-  document.getElementById("picks-content").innerHTML =
-    '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期推介（" + esc(D.pending_date || "") + "）</h2>" +
-    picksHtml +
-    "<h3>定義檢查</h3><table><tr><th>組別</th><th>結果</th><th class='num'>總和</th><th class='num'>跨度</th><th class='num'>平均遺漏</th><th class='num'>近50平均</th></tr>" + checkHtml + "</table>" +
-    '<p class="muted">產生方式可重現：種子 <code>' + esc(gen.seed_key || (gen.generation && gen.generation.seed_key) || "") + '</code>，基準數據至第 ' + esc(gen.based_on_latest_issue || "") + " 期。</p></div>";
-
+  var cross = (gen.generation && gen.generation.cross_set) || gen.cross_set || {};
+  var rv = D.latest_review || {};
+  var cum = rv.cumulative || {};
   var st = D.stats || {};
-  function pairList(list) { return (list || []).map(function (x) { return pad(x[0]) + "（" + x[1] + "）"; }).join("、"); }
-  var redRows = (st.reds || []).map(function (f) {
-    return "<tr><td><span class='dot red'></span>" + pad(f.n) + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
-  }).join("");
-  var blueRows = (st.blues || []).map(function (f) {
-    return "<tr><td><span class='dot blue'></span>" + pad(f.n) + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
-  }).join("");
-  document.getElementById("stats-content").innerHTML =
-    '<div class="card"><h2>歷史統計（' + st.draws + " 期）</h2>" +
-    "<p>紅球卡方 χ² = " + st.red_chi_square_df32 + "（df=32）；藍球 χ² = " + st.blue_chi_square_df15 + "（df=15），與隨機一致。</p>" +
-    "<p>紅球最熱：" + pairList(st.red_hottest) + "<br>紅球最冷：" + pairList(st.red_coldest) +
-    "<br>紅球最長遺漏：" + pairList(st.red_longest_omission) + "<br>藍球最長遺漏：" + pairList(st.blue_longest_omission) + "</p>" +
-    "<h3>紅球</h3><table><tr><th>號碼</th><th class='num'>出現次數</th><th class='num'>遺漏期數</th><th class='num'>近 50 期</th></tr>" + redRows + "</table>" +
-    "<h3>藍球</h3><table><tr><th>號碼</th><th class='num'>出現次數</th><th class='num'>遺漏期數</th><th class='num'>近 50 期</th></tr>" + blueRows + "</table></div>";
 
-  var res = rv.results || {};
-  var resHtml = ["A", "B", "C", "D"].filter(function (k) { return res[k]; }).map(function (k) {
-    var r = res[k];
-    return '<p class="set-name">' + names[k] + " — 紅球命中 " + r.red_hits + (r.blue_hit ? "、藍球命中" : "") + (r.prize ? "、" + esc(r.prize) : "、無獎") + "</p>" + balls(r.reds, r.blue, r.matched_reds);
+  function checkLines(k) {
+    var c = checks[k];
+    if (!c || !c.metrics) return "";
+    var m = c.metrics;
+    var lines = [];
+    if (k === "A") {
+      lines.push("奇數 " + m.odd + "（需 3）");
+      lines.push("和值 " + m.sum + "（需 85–120）");
+      lines.push("三區 " + (m.zones || []).join("-") + "（每區 1–3）");
+      lines.push("跨度 " + m.span + "（需 ≥18）");
+      lines.push("連號對 " + m.consecutive_pairs + "、最大連號 " + m.max_run + "（需 ≤1 對、無三連）");
+      lines.push("藍球遺漏 " + m.blue_omission);
+    } else if (k === "B") {
+      lines.push("平均遺漏 " + m.avg_red_omission + "（門檻 " + (1.6 * m.overall_avg_red_omission).toFixed(2) + "）");
+      lines.push("遺漏 Top8 入選 " + m.red_omission_top8_count + "（需 ≥2）");
+      lines.push("三區 " + (m.zones || []).join("-") + "（每區 ≥1）");
+      lines.push("藍球遺漏 " + m.blue_omission + "（需 ≥75 百分位）");
+    } else if (k === "C") {
+      var margin = (m.avg_red_last50 - 1.25 * m.overall_avg_red_last50).toFixed(3);
+      lines.push("平均近50 " + m.avg_red_last50 + "（門檻 " + (1.25 * m.overall_avg_red_last50).toFixed(2) + "，邊際 +" + margin + (Math.abs(margin) < 0.5 ? "，貼線通過" : "") + "）");
+      lines.push("近50 Top10 入選 " + m.red_last50_top10_count + "（需 ≥2）");
+      lines.push("三區 " + (m.zones || []).join("-") + "（每區 ≥1）");
+      lines.push("藍球近50 " + m.blue_last50 + "（需 ≥4）");
+    } else if (k === "D") {
+      lines.push("熱門度 " + m.popularity_score + "（需 ≤2）");
+      lines.push(">31 有 " + m.reds_gt_31 + " 個、≥27 有 " + m.reds_ge_27 + " 個（需 >31 ≥1 或 ≥27 ≥3）");
+      lines.push("連號對 " + m.consecutive_pairs + "、最大連號 " + m.max_run);
+      lines.push("藍球非熱門且唔同上期");
+    }
+    return '<ul class="check-list">' + lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  }
+
+  // ---------- Tab 1: 推介覆盤 ----------
+  var mainHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>";
+  mainHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
+  mainHtml += ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
+    var pass = checks[k] && checks[k].pass;
+    return '<p class="set-name">' + names[k] + ' <span class="tag ' + (pass ? "ok" : "bad") + '">' + (pass ? "✓ 符合 v1 定義" : "✗ 未符合定義") + "</span></p>" +
+      balls(sets[k].reds, sets[k].blue) + checkLines(k);
   }).join("");
-  document.getElementById("review-content").innerHTML =
-    '<div class="card"><h2>第 ' + esc(rv.issue || "") + " 期覆盤（" + esc(rv.draw_date || "") + "）</h2>" +
-    "<p>開獎號碼：</p>" + balls(rv.winning_reds, rv.winning_blue) + resHtml +
-    "<p>紙上投注 ¥" + (rv.paper_stake_cny || 0) + "，回報 ¥" + (rv.paper_fixed_return_cny || 0) + "。</p>" +
-    (rv.structural_conclusion ? '<p class="muted">' + esc(typeof rv.structural_conclusion === "string" ? rv.structural_conclusion : JSON.stringify(rv.structural_conclusion)) + "</p>" : "") +
-    (rv.direction_change ? '<p class="muted">方向結論：' + esc(typeof rv.direction_change === "string" ? rv.direction_change : (rv.direction_change.conclusion || JSON.stringify(rv.direction_change))) + "</p>" : "") +
-    "</div>";
+  mainHtml += "<p>跨組檢查：distinct 紅球 " + (cross.distinct_reds || "—") + "（需 ≥20）、藍球不同 " + (cross.distinct_blues || "—") +
+    " 個、最大兩兩重疊 " + (cross.max_pairwise_red_overlap != null ? cross.max_pairwise_red_overlap : "—") +
+    "（需 ≤1）；seed <code>" + esc(gen.seed_key || (gen.generation && gen.generation.seed_key) || "") + "</code>，基準至第 " +
+    esc(gen.based_on_latest_issue || "") + " 期，共 " + (gen.draws_used || st.draws || "") + " 期。</p></div>";
+
+  var gbc = D.governance_baseline_check;
+  if (gbc) {
+    mainHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
+      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
+      "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
+      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
+  }
+
+  var prop = D.pending_direction_proposal;
+  if (prop) {
+    mainHtml += '<div class="card proposal"><h2>優化建議（待你決定）</h2><p>' + esc(JSON.stringify(prop)) +
+      "</p><p>未經批准，維持現行版本。換唔換新方向？</p></div>";
+  }
+
+  var gov = D.governance || {};
+  mainHtml += '<div class="card"><h2>結構檢視管治</h2>' +
+    "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v1") + "。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
+    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
+
+  // Reviews
+  var reviewsHtml = (D.reviews || []).slice().reverse().map(function (r) {
+    var res = r.results || {};
+    var rows = ["A", "B", "C", "D"].filter(function (k) { return res[k]; }).map(function (k) {
+      var x = res[k];
+      return '<p class="set-name">' + names[k] + " — 紅球命中 " + x.red_hits + (x.matched_reds && x.matched_reds.length ? "（" + x.matched_reds.map(pad).join(" ") + "）" : "") +
+        "、藍球" + (x.blue_hit ? "命中" : "未中") + "、" + (x.prize ? esc(x.prize) : "無獎") + "</p>" + balls(x.reds, x.blue, x.matched_reds);
+    }).join("");
+    var src = (r.sources || []).map(function (s) { return esc(s.name || ""); }).filter(Boolean).join("、");
+    return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</h2>" +
+      "<p>開獎號碼：</p>" + balls(r.winning_reds, r.winning_blue) + rows +
+      "<p>紙上投入 ¥" + (r.paper_stake_cny || 8) + "，回報 ¥" + (r.paper_fixed_return_cny || 0) + "，淨額 ¥" + (r.paper_net_cny != null ? r.paper_net_cny : -8) + "。</p>" +
+      (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + esc(r.structural_conclusion) + "</p>" : "") +
+      "<p class='muted'>來源：" + src + " · 覆盤時間：" + esc(r.reviewed_at || "") + "</p></div>";
+  }).join("");
+  mainHtml += reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
+
+  mainHtml += '<div class="card"><h2>累計（紙上）vs 理論期望</h2><div class="big-stats">' +
+    '<div class="stat"><div class="v">' + (cum.issues_reviewed || 0) + '</div><div class="k">已覆盤期數</div></div>' +
+    '<div class="stat"><div class="v">' + (cum.total_red_hits || 0) + '</div><div class="k">紅球命中（期望 4.3636/期）</div></div>' +
+    '<div class="stat"><div class="v">' + (cum.blue_hits || 0) + '</div><div class="k">藍球命中（期望 0.25/期）</div></div>' +
+    '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數（期望 0.268/期）</div></div>' +
+    '<div class="stat"><div class="v">¥' + (cum.paper_stake_cny || 0) + '</div><div class="k">紙上投入</div></div>' +
+    '<div class="stat"><div class="v">¥' + (cum.paper_fixed_return_cny || 0) + '</div><div class="k">紙上回報</div></div>' +
+    '<div class="stat"><div class="v">¥' + (cum.paper_net_cny != null ? cum.paper_net_cny : 0) + '</div><div class="k">紙上淨額</div></div>' +
+    "</div><p>金額屬紙上假設（每期 ¥8），唔代表已購買。</p></div>";
 
   var def = D.definitions || {};
+  mainHtml += '<div class="card"><h2>框架定義（SSQ v1）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
+    "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + esc(D.updated_at) + "。</p></div>";
+
+  mainHtml += '<div class="card"><h2>最近 30 期</h2>' + (D.recent30 || []).map(function (d) {
+    return '<div class="recent-row"><span class="recent-meta">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</span>" +
+      '<span class="recent-balls">' + (d.reds || []).map(function (n) { return smallBall(n); }).join("") + smallBall(d.blue, true) + "</span></div>";
+  }).join("") + "</div>";
+  document.getElementById("main-content").innerHTML = mainHtml;
+
+  // ---------- Tab 2: 統計 ----------
+  function barRow(label, value, max, suffix, cls) {
+    var pct = max > 0 ? Math.round(value / max * 100) : 0;
+    return '<div class="bar-row"><span class="bar-label">' + label + '</span>' +
+      '<span class="bar-track"><span class="bar-fill ' + (cls || "") + '" style="width:' + pct + '%"></span></span>' +
+      '<span class="bar-val">' + value + (suffix || "") + "</span></div>";
+  }
+  function numTable(items, blue, sortKey) {
+    var sorted = items.slice();
+    if (sortKey === "freq") sorted.sort(function (a, b) { return b.count - a.count || a.n - b.n; });
+    else if (sortKey === "last50") sorted.sort(function (a, b) { return b.last50 - a.last50 || a.n - b.n; });
+    else if (sortKey === "omission") sorted.sort(function (a, b) { return b.omission - a.omission || a.n - b.n; });
+    else sorted.sort(function (a, b) { return a.n - b.n; });
+    var max = Math.max.apply(null, items.map(function (x) { return x.count; }));
+    return sorted.map(function (f) {
+      return '<div class="bar-row"><span class="bar-label">' + smallBall(f.n, blue) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill ' + (blue ? "blue-fill" : "red-fill") + '" style="width:' + Math.round(f.count / max * 100) + '%"></span></span>' +
+        '<span class="bar-val wide">' + f.count + " 次 · 近50 " + f.last50 + " · 近100 " + f.last100 + " · 遺漏 " + f.omission + "</span></div>";
+    }).join("");
+  }
+  function sortBtns(id) {
+    return '<div class="sort-btns" id="' + id + '">' +
+      ["號碼", "頻率", "近50", "遺漏"].map(function (label, i) {
+        var key = ["num", "freq", "last50", "omission"][i];
+        return '<button type="button" class="sort-btn' + (i === 0 ? " active" : "") + '" data-key="' + key + '">' + label + "</button>";
+      }).join("") + "</div>";
+  }
+  var dist = st.distributions || {};
+  function distBars(list) {
+    var max = Math.max.apply(null, list.map(function (x) { return x.count; }));
+    var total = list.reduce(function (a, x) { return a + x.count; }, 0);
+    return list.map(function (x) {
+      return barRow(x.range, x.count, max, "（" + (total ? (x.count / total * 100).toFixed(1) : 0) + "%）", "blue-fill");
+    }).join("");
+  }
+  var oddBars = (function () {
+    var list = (dist.odd || []).map(function (c, i) { return { range: i + " 奇 " + (6 - i) + " 偶", count: c }; });
+    return distBars(list);
+  })();
+  var zoneBars = (dist.zones || []).map(function (zd, zi) {
+    var labels = ["第一區 1–11", "第二區 12–22", "第三區 23–33"];
+    var list = zd.map(function (c, i) { return { range: i + " 個", count: c }; });
+    return "<h4>" + labels[zi] + "</h4>" + distBars(list);
+  }).join("");
+  document.getElementById("stats-content").innerHTML =
+    '<div class="card"><h2>隨機性一致性檢查（' + st.draws + ' 期）</h2>' +
+    "<p>紅球卡方 χ² = " + st.red_chi_square_df32 + "（df=32）；藍球 χ² = " + st.blue_chi_square_df15 + "（df=15），與隨機一致。</p>" +
+    "<p>和值平均 " + st.sum_mean + "、中位數 " + st.sum_median + "、P10–P90 " + st.sum_p10 + "–" + st.sum_p90 + "；跨度平均 " + st.span_mean + "；紅球平均遺漏 " + st.avg_red_omission + " 期。</p>" +
+    '<div class="two-col"><div><h3>近50期較活躍紅球</h3>' +
+    (st.red_last50_top6 || []).map(function (x) { return "<p>" + smallBall(x[0]) + " " + x[1] + " 次</p>"; }).join("") +
+    '</div><div><h3>遺漏較長紅球</h3>' +
+    (st.red_longest_omission || []).slice(0, 6).map(function (x) { return "<p>" + smallBall(x[0]) + " " + x[1] + " 期</p>"; }).join("") +
+    "</div></div><p class='muted'>活躍唔代表會延續，遺漏長唔代表到期；每期獨立隨機。</p></div>" +
+    '<div class="card"><h2>紅球頻率 / 近50 / 近100 / 遺漏</h2>' + sortBtns("sort-red") + '<div id="red-table">' + numTable(st.reds || [], false, "num") + "</div></div>" +
+    '<div class="card"><h2>藍球頻率 / 近50 / 近100 / 遺漏</h2>' + sortBtns("sort-blue") + '<div id="blue-table">' + numTable(st.blues || [], true, "num") + "</div></div>" +
+    '<div class="card"><h2>結構分布</h2><h3>和值分布</h3>' + distBars(dist.sum || []) +
+    "<h3>跨度分布</h3>" + distBars(dist.span || []) +
+    "<h3>奇數個數分布</h3>" + oddBars +
+    "<h3>三區分布（每區紅球個數）</h3>" + zoneBars + "</div>" +
+    '<div class="card"><h2>紅球配對共現（最高 12 對）</h2><div class="pair-grid">' +
+    (st.pairs_top12 || []).map(function (x) {
+      return '<div class="pair-cell">' + smallBall(x.pair[0]) + smallBall(x.pair[1]) + " " + x.count + " 次</div>";
+    }).join("") + "</div><p class='muted'>共現次數高只係隨機波動，唔構成選號優勢。</p></div>";
+  function wireSort(btnId, tableId, items, blue) {
+    var box = document.getElementById(btnId);
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".sort-btn");
+      if (!b) return;
+      box.querySelectorAll(".sort-btn").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      document.getElementById(tableId).innerHTML = numTable(items, blue, b.dataset.key);
+    });
+  }
+  wireSort("sort-red", "red-table", st.reds || [], false);
+  wireSort("sort-blue", "blue-table", st.blues || [], true);
+
+  // ---------- Tab 3: 結構分析 ----------
+  var redMap = {}, blueMap = {};
+  (st.reds || []).forEach(function (f) { redMap[f.n] = f; });
+  (st.blues || []).forEach(function (f) { blueMap[f.n] = f; });
+  var LUCKY = { 6: 1, 8: 1, 9: 1, 18: 1, 28: 1 };
+  var POPBLUES = { 6: 1, 8: 1, 9: 1, 16: 1 };
+  function popularity(reds, blue) {
+    var score = reds.filter(function (x) { return LUCKY[x]; }).length;
+    var tails = {};
+    reds.forEach(function (x) { tails[x % 10] = (tails[x % 10] || 0) + 1; });
+    var sameTail = Math.max.apply(null, Object.keys(tails).map(function (k) { return tails[k]; }));
+    score += Math.max(0, sameTail - 2);
+    var s = reds.slice().sort(function (a, b) { return a - b; });
+    var pairs = 0;
+    for (var i = 0; i < 5; i++) if (s[i + 1] - s[i] === 1) pairs++;
+    score += pairs;
+    if (s[5] <= 31 && s.filter(function (x) { return x <= 22; }).length >= 4) score += 1;
+    if (POPBLUES[blue]) score += 1;
+    return score;
+  }
+  function analyze(reds, blue) {
+    var s = reds.slice().sort(function (a, b) { return a - b; });
+    var sum = s.reduce(function (a, b) { return a + b; }, 0);
+    var odd = s.filter(function (x) { return x % 2; }).length;
+    var zones = [s.filter(function (x) { return x <= 11; }).length,
+                 s.filter(function (x) { return x >= 12 && x <= 22; }).length,
+                 s.filter(function (x) { return x >= 23; }).length];
+    var span = s[5] - s[0];
+    var pairs = 0, maxRun = 1, run = 1;
+    for (var i = 0; i < 5; i++) {
+      if (s[i + 1] - s[i] === 1) { pairs++; run++; maxRun = Math.max(maxRun, run); } else run = 1;
+    }
+    var tails = {};
+    s.forEach(function (x) { tails[x % 10] = (tails[x % 10] || 0) + 1; });
+    var sameTail = Math.max.apply(null, Object.keys(tails).map(function (k) { return tails[k]; }));
+    var pop = popularity(s, blue);
+    var avgOm = s.reduce(function (a, x) { return a + redMap[x].omission; }, 0) / 6;
+    var avgL50 = s.reduce(function (a, x) { return a + redMap[x].last50; }, 0) / 6;
+    var topOm = s.filter(function (x) { return (st.omission_top8 || []).indexOf(x) >= 0; }).length;
+    var topL50 = s.filter(function (x) { return (st.last50_top10 || []).indexOf(x) >= 0; }).length;
+    var bOm = blueMap[blue].omission, bL50 = blueMap[blue].last50;
+    var checksA = odd === 3 && sum >= 85 && sum <= 120 && Math.min.apply(null, zones) >= 1 && Math.max.apply(null, zones) <= 3 &&
+      maxRun <= 2 && pairs <= 1 && span >= 18 && bOm <= st.avg_blue_omission + 4;
+    var checksB = avgOm >= 1.6 * st.avg_red_omission && topOm >= 2 && Math.min.apply(null, zones) >= 1 && maxRun <= 2 && bOm >= st.blue_omission_p75;
+    var checksC = avgL50 >= 1.25 * st.avg_red_last50 && topL50 >= 2 && Math.min.apply(null, zones) >= 1 && maxRun <= 2 && bL50 >= 4;
+    var checksD = pop <= 2 && maxRun <= 2 && pairs <= 1 &&
+      (s.filter(function (x) { return x > 31; }).length >= 1 || s.filter(function (x) { return x >= 27; }).length >= 3) &&
+      !POPBLUES[blue] && blue !== st.prev_blue;
+    return { sum: sum, odd: odd, zones: zones, span: span, pairs: pairs, maxRun: maxRun, sameTail: sameTail,
+             pop: pop, avgOm: avgOm, avgL50: avgL50, topOm: topOm, topL50: topL50, bOm: bOm, bL50: bL50,
+             A: checksA, B: checksB, C: checksC, D: checksD };
+  }
+  var anaReds = {}, anaBlue = null;
+  document.getElementById("analyzer-content").innerHTML =
+    '<div class="card"><h2>結構分析器</h2>' +
+    '<p>紅球（已揀 <span id="ana-count">0</span>/6）：</p><div class="pick-grid" id="ana-reds">' +
+    Array.from({ length: 33 }, function (_, i) { return '<button type="button" class="pick-btn red-pick" data-n="' + (i + 1) + '">' + pad(i + 1) + "</button>"; }).join("") + "</div>" +
+    '<p>藍球（揀 1 個）：</p><div class="pick-grid" id="ana-blues">' +
+    Array.from({ length: 16 }, function (_, i) { return '<button type="button" class="pick-btn blue-pick" data-n="' + (i + 1) + '">' + pad(i + 1) + "</button>"; }).join("") + "</div>" +
+    '<button type="button" id="ana-clear" class="action-btn">清除</button>' +
+    '<div id="ana-result"><p>揀齊 6 個紅球同 1 個藍球後即顯示分析結果。</p></div></div>';
+  function anaRender() {
+    var reds = Object.keys(anaReds).filter(function (k) { return anaReds[k]; }).map(Number).sort(function (a, b) { return a - b; });
+    document.getElementById("ana-count").textContent = reds.length;
+    var out = document.getElementById("ana-result");
+    if (reds.length !== 6 || anaBlue == null) {
+      out.innerHTML = "<p>揀齊 6 個紅球同 1 個藍球後即顯示分析結果。</p>";
+      return;
+    }
+    var a = analyze(reds, anaBlue);
+    function metric(k, v) { return '<div class="stat"><div class="v small-v">' + v + '</div><div class="k">' + k + "</div></div>"; }
+    function verdict(k, ok, text) {
+      return '<p class="set-name">' + names[k] + ' <span class="tag ' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ 符合" : "✗ 未符合") + "</span></p><p class='muted'>" + text + "</p>";
+    }
+    out.innerHTML = "<h3>分析結果</h3>" + balls(reds, anaBlue) +
+      '<div class="big-stats">' +
+      metric("和值（平均 " + st.sum_mean + "）", a.sum) +
+      metric("奇偶", a.odd + " 奇 " + (6 - a.odd) + " 偶") +
+      metric("三區", a.zones.join("-")) +
+      metric("跨度（平均 " + st.span_mean + "）", a.span) +
+      metric("最大連號／連號對", a.maxRun + "／" + a.pairs) +
+      metric("同尾數最大", a.sameTail) +
+      metric("熱門度（D 門檻 ≤2）", a.pop) +
+      metric("紅球平均遺漏（全體 " + st.avg_red_omission + "）", a.avgOm.toFixed(2)) +
+      metric("紅球平均近50（全體 " + st.avg_red_last50 + "）", a.avgL50.toFixed(2)) +
+      metric("遺漏Top8／近50Top10", a.topOm + "／" + a.topL50) +
+      metric("藍球遺漏／近50", a.bOm + "／" + a.bL50) +
+      "</div>" +
+      verdict("A", a.A, "奇偶 3、和值 85–120、三區各 1–3、跨度 ≥18、無三連、連號對 ≤1、藍球遺漏 ≤ 全體平均 +4") +
+      verdict("B", a.B, "平均遺漏 ≥1.6×全體、遺漏 Top8 ≥2、三區各 ≥1、無三連、藍球遺漏 ≥75 百分位") +
+      verdict("C", a.C, "平均近50 ≥1.25×全體、近50 Top10 ≥2、三區各 ≥1、無三連、藍球近50 ≥4") +
+      verdict("D", a.D, "熱門度 ≤2、無三連、連號對 ≤1、>31 ≥1 或 ≥27 ≥3、藍球非熱門且唔同上期") +
+      "<p class='muted'>符合定義只係結構紀律，唔改變中獎概率（任何獎項約 6.71%）。</p>";
+  }
+  document.getElementById("ana-reds").addEventListener("click", function (e) {
+    var b = e.target.closest(".pick-btn");
+    if (!b) return;
+    var n = +b.dataset.n;
+    var count = Object.keys(anaReds).filter(function (k) { return anaReds[k]; }).length;
+    if (!anaReds[n] && count >= 6) return;
+    anaReds[n] = !anaReds[n];
+    b.className = "pick-btn red-pick" + (anaReds[n] ? " include" : "");
+    anaRender();
+  });
+  document.getElementById("ana-blues").addEventListener("click", function (e) {
+    var b = e.target.closest(".pick-btn");
+    if (!b) return;
+    anaBlue = +b.dataset.n;
+    document.querySelectorAll("#ana-blues .pick-btn").forEach(function (x) { x.className = "pick-btn blue-pick"; });
+    b.className = "pick-btn blue-pick include-blue";
+    anaRender();
+  });
+  document.getElementById("ana-clear").addEventListener("click", function () {
+    anaReds = {}; anaBlue = null;
+    document.querySelectorAll("#ana-reds .pick-btn").forEach(function (x) { x.className = "pick-btn red-pick"; });
+    document.querySelectorAll("#ana-blues .pick-btn").forEach(function (x) { x.className = "pick-btn blue-pick"; });
+    anaRender();
+  });
+
+  // ---------- Tab 4: 回測 ----------
   var bt = D.backtest || {};
   var strat = bt.strategies || {};
   var btRows = ["A", "B", "C", "D"].filter(function (k) { return strat[k]; }).map(function (k) {
     var s = strat[k];
-    return "<tr><td>" + names[k] + "</td><td class='num'>" + s.avg_red_hits[0] + " ±" + s.avg_red_hits[1] +
-      "</td><td class='num'>" + (s.blue_hit_rate[0] * 100).toFixed(1) + "%</td><td class='num'>" + (s.any_prize_rate[0] * 100).toFixed(1) + "%</td></tr>";
+    function cell(v) { return v ? v[0].toFixed(4) + "（" + v[1].toFixed(4) + "）" : "—"; }
+    return "<tr><td>" + names[k] + "</td><td class='num'>" + cell(s.avg_red_hits) + "</td><td class='num'>" + cell(s.blue_hit_rate) +
+      "</td><td class='num'>" + cell(s.any_prize_rate) + "</td><td class='num'>" + cell(s.red_ge3_rate) + "</td></tr>";
   }).join("");
-  document.getElementById("framework-content").innerHTML =
-    '<div class="card"><h2>框架說明（' + esc(D.framework_version || "") + "）</h2>" +
-    "<h3>四組策略</h3><p>" + esc(def.sets || "") + "</p>" +
-    "<h3>覆盤管治</h3><p>" + esc(def.review || "") + "</p>" +
-    "<h3>理論值</h3><p>" + esc(def.theory || "") + "</p>" +
-    "<h3>300 期回測（" + esc((bt.window || {}).from_issue || "") + "–" + esc((bt.window || {}).to_issue || "") + "）</h3>" +
-    "<table><tr><th>策略</th><th class='num'>平均紅球命中</th><th class='num'>藍球命中率</th><th class='num'>任何獎項率</th></tr>" + btRows +
-    "<tr><td>理論值</td><td class='num'>1.0909</td><td class='num'>6.25%</td><td class='num'>6.71%</td></tr></table>" +
-    '<p class="muted">四組全部喺理論值噪音範圍內，冇可靠優勢；C 組任何獎項率偏高只屬多重比較噪音。</p></div>';
+  document.getElementById("backtest-content").innerHTML =
+    '<div class="card"><h2>v1 回測：最近 300 期 expanding window（' + esc((bt.window || {}).from_issue || "") + "–" + esc((bt.window || {}).to_issue || "") + "）</h2>" +
+    "<p>方法：每期只用之前嘅數據生成四組，再同當期開獎對照；括號內為標準誤。理論值：平均紅球命中 1.0909、藍球命中率 0.0625、任意獎級率 0.0671。</p>" +
+    '<div class="table-scroll"><table><tr><th>組別</th><th class="num">平均紅球命中</th><th class="num">藍球命中率</th><th class="num">任意獎級率</th><th class="num">紅球≥3率</th></tr>' +
+    btRows + "</table></div>" +
+    "<p>結論：四組全部喺理論值噪音範圍內，冇可靠優勢。C 組任意獎級率偏高只屬多重比較噪音（差距約 1.56 個標準誤，唔足以證明優勢）。</p></div>";
+
+  // ---------- Tab 5: 對獎預算 ----------
+  var FIXED = { 3: 3000, 4: 200, 5: 10, 6: 5 };
+  function prizeTier(redHits, blueHit) {
+    if (redHits === 6 && blueHit) return { tier: 1, label: "一等獎（浮動獎金，未核實）" };
+    if (redHits === 6) return { tier: 2, label: "二等獎（浮動獎金，未核實）" };
+    if (redHits === 5 && blueHit) return { tier: 3, label: "三等獎 ¥3,000" };
+    if ((redHits === 5) || (redHits === 4 && blueHit)) return { tier: 4, label: "四等獎 ¥200" };
+    if ((redHits === 4) || (redHits === 3 && blueHit)) return { tier: 5, label: "五等獎 ¥10" };
+    if ((redHits === 2 && blueHit) || (redHits === 1 && blueHit) || (redHits === 0 && blueHit)) return { tier: 6, label: "六等獎 ¥5" };
+    return { tier: 0, label: "無獎" };
+  }
+  var winReds = {}, winBlue = null, betReds = {}, betBlue = null, tickets = [];
+  function pickerHtml(id, count, cls) {
+    return '<div class="pick-grid" id="' + id + '">' +
+      Array.from({ length: count }, function (_, i) {
+        return '<button type="button" class="pick-btn ' + cls + '" data-n="' + (i + 1) + '">' + pad(i + 1) + "</button>";
+      }).join("") + "</div>";
+  }
+  document.getElementById("prize-content").innerHTML =
+    '<div class="card"><h2>對獎</h2>' +
+    "<p>開獎紅球（揀 6 個）：</p>" + pickerHtml("win-reds", 33, "red-pick") +
+    "<p>開獎藍球（揀 1 個）：</p>" + pickerHtml("win-blues", 16, "blue-pick") +
+    "<hr><p>投注紅球（揀 6 個）：</p>" + pickerHtml("bet-reds", 33, "red-pick") +
+    "<p>投注藍球（揀 1 個）：</p>" + pickerHtml("bet-blues", 16, "blue-pick") +
+    '<div class="controls"><button type="button" id="prize-add" class="action-btn" disabled>加入呢注</button>' +
+    '<button type="button" id="prize-load" class="action-btn">載入 ' + esc(D.pending_issue || "") + " 四組</button>" +
+    '<button type="button" id="prize-clear" class="action-btn">清除全部</button></div>' +
+    '<div id="prize-result"></div>' +
+    "<p class='muted'>固定獎金：三等 ¥3,000、四等 ¥200、五等 ¥10、六等 ¥5；一、二等浮動獎金未核實。</p></div>" +
+    '<div class="card"><h2>預算（紙上 vs 實際）</h2><div class="big-stats">' +
+    '<div class="stat"><div class="v">¥8</div><div class="k">每期紙上（四注）</div></div>' +
+    '<div class="stat"><div class="v">¥' + (cum.paper_stake_cny || 0) + '</div><div class="k">累計紙上投入</div></div>' +
+    '<div class="stat"><div class="v">¥' + (cum.paper_fixed_return_cny || 0) + '</div><div class="k">累計紙上回報</div></div>' +
+    '<div class="stat"><div class="v">¥' + (cum.paper_net_cny != null ? cum.paper_net_cny : 0) + '</div><div class="k">累計紙上淨額</div></div></div>' +
+    "<p>紙上金額只作量度，唔代表已購買。下面實際購買紀錄只存你部機嘅瀏覽器，唔會上傳，亦唔會影響紙上累計。</p>" +
+    '<div class="controls"><label>期號 <input id="act-issue" type="text" value="' + esc(D.pending_issue || "") + '"></label>' +
+    '<label>實際金額 ¥ <input id="act-amount" type="number" step="0.01" min="0"></label>' +
+    '<label>備註 <input id="act-note" type="text"></label>' +
+    '<button type="button" id="act-add" class="action-btn">記錄實際購買</button></div>' +
+    '<div id="act-list"></div>' +
+    "<p>預算紀律：先定預算，輸咗唔追數，唔借錢買。</p></div>";
+  function setPicker(gridId, sel, isBlue, single) {
+    document.querySelectorAll("#" + gridId + " .pick-btn").forEach(function (b) {
+      var n = +b.dataset.n;
+      var on = single ? sel === n : !!sel[n];
+      b.className = "pick-btn " + (isBlue ? "blue-pick" : "red-pick") + (on ? (isBlue ? " include-blue" : " include") : "");
+    });
+  }
+  function prizeRender() {
+    var wReds = Object.keys(winReds).filter(function (k) { return winReds[k]; }).map(Number);
+    var bReds = Object.keys(betReds).filter(function (k) { return betReds[k]; }).map(Number);
+    document.getElementById("prize-add").disabled = !(bReds.length === 6 && betBlue != null);
+    var out = document.getElementById("prize-result");
+    if (wReds.length !== 6 || winBlue == null) {
+      out.innerHTML = "<p>揀齊開獎 6 紅 + 1 藍後即顯示對獎結果。</p>";
+      return;
+    }
+    if (!tickets.length) {
+      out.innerHTML = "<p>開獎號碼：</p>" + balls(wReds.sort(function (a, b) { return a - b; }), winBlue) + "<p>未有注單，揀好投注號碼撳「加入呢注」，或者載入本期四組。</p>";
+      return;
+    }
+    out.innerHTML = "<p>開獎號碼：</p>" + balls(wReds.sort(function (a, b) { return a - b; }), winBlue) +
+      tickets.map(function (t) {
+        var matched = t.reds.filter(function (x) { return wReds.indexOf(x) >= 0; });
+        var bh = t.blue === winBlue;
+        var p = prizeTier(matched.length, bh);
+        return '<p class="set-name">' + esc(t.label) + " — 紅球命中 " + matched.length + "、藍球" + (bh ? "命中" : "未中") + "、" + p.label + "</p>" +
+          balls(t.reds, t.blue, matched);
+      }).join("");
+  }
+  function wirePicker(gridId, selObj, isBlue, single, setSingle) {
+    document.getElementById(gridId).addEventListener("click", function (e) {
+      var b = e.target.closest(".pick-btn");
+      if (!b) return;
+      var n = +b.dataset.n;
+      if (single) {
+        setSingle(n);
+        setPicker(gridId, n, isBlue, true);
+      } else {
+        var count = Object.keys(selObj).filter(function (k) { return selObj[k]; }).length;
+        if (!selObj[n] && count >= 6) return;
+        selObj[n] = !selObj[n];
+        setPicker(gridId, selObj, isBlue, false);
+      }
+      prizeRender();
+    });
+  }
+  wirePicker("win-reds", winReds, false, false);
+  wirePicker("win-blues", null, true, true, function (n) { winBlue = n; });
+  wirePicker("bet-reds", betReds, false, false);
+  wirePicker("bet-blues", null, true, true, function (n) { betBlue = n; });
+  // preset winning picker to latest draw
+  (latest.reds || []).forEach(function (n) { winReds[n] = true; });
+  winBlue = latest.blue;
+  setPicker("win-reds", winReds, false, false);
+  setPicker("win-blues", winBlue, true, true);
+  document.getElementById("prize-add").addEventListener("click", function () {
+    var reds = Object.keys(betReds).filter(function (k) { return betReds[k]; }).map(Number).sort(function (a, b) { return a - b; });
+    if (reds.length !== 6 || betBlue == null) return;
+    tickets.push({ label: "自選 " + (tickets.length + 1), reds: reds, blue: betBlue });
+    betReds = {}; betBlue = null;
+    setPicker("bet-reds", betReds, false, false);
+    setPicker("bet-blues", betBlue, true, true);
+    prizeRender();
+  });
+  document.getElementById("prize-load").addEventListener("click", function () {
+    tickets = ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
+      return { label: names[k], reds: sets[k].reds.slice(), blue: sets[k].blue };
+    });
+    prizeRender();
+  });
+  document.getElementById("prize-clear").addEventListener("click", function () {
+    tickets = [];
+    prizeRender();
+  });
+  prizeRender();
+
+  var ACT_KEY = "ssq-actual-entries";
+  function loadActual() {
+    try { return JSON.parse(localStorage.getItem(ACT_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function saveActual(list) {
+    try { localStorage.setItem(ACT_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function actRender() {
+    var list = loadActual();
+    var box = document.getElementById("act-list");
+    if (!list.length) {
+      box.innerHTML = "<p>未有實際購買紀錄。</p>";
+      return;
+    }
+    var total = list.reduce(function (a, x) { return a + (+x.amount || 0); }, 0);
+    box.innerHTML = list.map(function (x, i) {
+      return '<div class="recent-row"><span class="recent-meta">第 ' + esc(x.issue) + " 期 · ¥" + esc(x.amount) + (x.note ? " · " + esc(x.note) : "") + '</span>' +
+        '<button type="button" class="sort-btn" data-del="' + i + '">刪除</button></div>';
+    }).join("") + "<p>實際購買合計：¥" + total.toFixed(2) + "</p>";
+  }
+  document.getElementById("act-add").addEventListener("click", function () {
+    var issue = document.getElementById("act-issue").value.trim();
+    var amount = document.getElementById("act-amount").value;
+    var note = document.getElementById("act-note").value.trim();
+    if (!issue || amount === "" || +amount < 0) return;
+    var list = loadActual();
+    list.push({ issue: issue, amount: amount, note: note });
+    saveActual(list);
+    document.getElementById("act-amount").value = "";
+    document.getElementById("act-note").value = "";
+    actRender();
+  });
+  document.getElementById("act-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]");
+    if (!b) return;
+    var list = loadActual();
+    list.splice(+b.dataset.del, 1);
+    saveActual(list);
+    actRender();
+  });
+  actRender();
 })();

@@ -45,31 +45,84 @@ def stats(rows):
     blast = {i: None for i in bfreq}
     r50 = {i: 0 for i in rfreq}
     b50 = {i: 0 for i in bfreq}
+    r100 = {i: 0 for i in rfreq}
+    b100 = {i: 0 for i in bfreq}
+    sums = []
+    spans = []
+    odd_dist = [0] * 7
+    zone_dist = [[0] * 7 for _ in range(3)]
+    sum_buckets = {}
+    span_buckets = {}
+    from collections import Counter
+    pairs = Counter()
     for idx, r in enumerate(rows):
+        reds = sorted(r["reds"])
+        sums.append(sum(reds))
+        spans.append(reds[-1] - reds[0])
+        odd_dist[sum(1 for x in reds if x % 2)] += 1
+        zc = [sum(1 for x in reds if 1 <= x <= 11), sum(1 for x in reds if 12 <= x <= 22),
+              sum(1 for x in reds if 23 <= x <= 33)]
+        for zi in range(3):
+            zone_dist[zi][zc[zi]] += 1
+        sb = (sum(reds) // 10) * 10
+        sum_buckets[sb] = sum_buckets.get(sb, 0) + 1
+        spb = (spans[-1] // 5) * 5
+        span_buckets[spb] = span_buckets.get(spb, 0) + 1
+        for a in range(6):
+            for b in range(a + 1, 6):
+                pairs[(reds[a], reds[b])] += 1
         for x in r["reds"]:
             rfreq[x] += 1
             rlast[x] = idx
             if idx >= n - 50:
                 r50[x] += 1
+            if idx >= n - 100:
+                r100[x] += 1
         bfreq[r["blue"]] += 1
         blast[r["blue"]] = idx
         if idx >= n - 50:
             b50[r["blue"]] += 1
+        if idx >= n - 100:
+            b100[r["blue"]] += 1
     rom = {i: (n - 1 - rlast[i]) if rlast[i] is not None else n for i in rfreq}
     bom = {i: (n - 1 - blast[i]) if blast[i] is not None else n for i in bfreq}
     rexp, bexp = n * 6 / 33, n / 16
     rchi = sum((rfreq[i] - rexp) ** 2 / rexp for i in rfreq)
     bchi = sum((bfreq[i] - bexp) ** 2 / bexp for i in bfreq)
+    sums_sorted = sorted(sums)
+    def pct(q):
+        return sums_sorted[min(n - 1, int(q * n))] if n else 0
+    bom_sorted = sorted(bom.values())
     return {
         "draws": n,
         "red_chi_square_df32": round(rchi, 1),
         "blue_chi_square_df15": round(bchi, 1),
-        "reds": [{"n": i, "count": rfreq[i], "omission": rom[i], "last50": r50[i]} for i in range(1, 34)],
-        "blues": [{"n": i, "count": bfreq[i], "omission": bom[i], "last50": b50[i]} for i in range(1, 17)],
+        "reds": [{"n": i, "count": rfreq[i], "omission": rom[i], "last50": r50[i], "last100": r100[i]} for i in range(1, 34)],
+        "blues": [{"n": i, "count": bfreq[i], "omission": bom[i], "last50": b50[i], "last100": b100[i]} for i in range(1, 17)],
         "red_hottest": sorted(rfreq.items(), key=lambda kv: -kv[1])[:8],
         "red_coldest": sorted(rfreq.items(), key=lambda kv: kv[1])[:8],
         "red_longest_omission": sorted(rom.items(), key=lambda kv: -kv[1])[:8],
         "blue_longest_omission": sorted(bom.items(), key=lambda kv: -kv[1])[:8],
+        "red_last50_top6": sorted(r50.items(), key=lambda kv: -kv[1])[:6],
+        "sum_mean": round(sum(sums) / n, 1) if n else 0,
+        "sum_median": pct(0.5),
+        "sum_p10": pct(0.1),
+        "sum_p90": pct(0.9),
+        "span_mean": round(sum(spans) / n, 1) if n else 0,
+        "avg_red_omission": round(sum(rom.values()) / 33, 3),
+        "avg_red_last50": round(sum(r50.values()) / 33, 3),
+        "avg_blue_omission": round(sum(bom.values()) / 16, 3),
+        "blue_omission_p75": bom_sorted[int(0.75 * 16)] if bom_sorted else 0,
+        "omission_top8": [i for i, _ in sorted(rom.items(), key=lambda kv: -kv[1])[:8]],
+        "last50_top10": [i for i, _ in sorted(r50.items(), key=lambda kv: -kv[1])[:10]],
+        "prev_blue": rows[-1]["blue"] if rows else None,
+        "distributions": {
+            "sum": [{"range": f"{k}-{k + 9}", "count": sum_buckets[k]} for k in sorted(sum_buckets)],
+            "span": [{"range": f"{k}-{k + 4}", "count": span_buckets[k]} for k in sorted(span_buckets)],
+            "odd": odd_dist,
+            "zones": zone_dist,
+        },
+        "pairs_top12": [{"pair": [a, b], "count": c} for (a, b), c in pairs.most_common(12)],
     }
 
 
@@ -111,6 +164,10 @@ def main():
         "backtest": backtest,
         "stats": stats(draws),
         "latest_draws": draws[-12:][::-1],
+        "recent30": draws[-30:][::-1],
+        "governance": ledger.get("governance"),
+        "pending_direction_proposal": ledger.get("pending_direction_proposal"),
+        "governance_baseline_check": ledger.get("governance_baseline_check_2026_12_14"),
         "definitions": {
             "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
             "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",

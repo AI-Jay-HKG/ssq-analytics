@@ -4,43 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雙色球量化分析系統 | SSQ Analytics</title>
-<meta name="description" content="中國福利彩票雙色球分析框架：每期四組紙上推介，開獎後覆盤量度。回測顯示冇策略可靠地贏過隨機。">
-<link rel="stylesheet" href="style.css?v=20261215c">
+<meta name="description" content="中國福利彩票雙色球分析框架公開版：每期四組紙上推介，開獎後逐組覆盤、累計對理論值同結構檢視。分析唔可以提高中獎概率。">
+<link rel="stylesheet" href="style.css?v=20261215e">
 </head>
 <body>
 <header class="site-header">
   <h1 id="site-title">雙色球量化分析系統</h1>
   <p class="subtitle" id="site-subtitle">SSQ Analytics</p>
   <p class="meta"><span id="framework-badge" class="badge"></span> <span id="updated-at" class="muted"></span></p>
+  <p class="meta" id="latest-line"></p>
 </header>
 
 <nav class="tabs" role="tablist">
-  <button class="tab active" data-tab="overview">總覽</button>
-  <button class="tab" data-tab="picks">本期推介</button>
+  <button class="tab active" data-tab="main">推介覆盤</button>
   <button class="tab" data-tab="stats">統計</button>
-  <button class="tab" data-tab="review">覆盤</button>
-  <button class="tab" data-tab="framework">框架說明</button>
+  <button class="tab" data-tab="analyzer">結構分析</button>
+  <button class="tab" data-tab="backtest">回測</button>
+  <button class="tab" data-tab="prize">對獎預算</button>
 </nav>
 
 <main>
-  <section id="tab-overview" class="panel active">
-    <div class="card honesty" id="honesty-card"></div>
-    <div class="card" id="next-card"></div>
-    <div class="card" id="cumulative-card"></div>
-    <div class="card" id="latest-card"></div>
-  </section>
-  <section id="tab-picks" class="panel"><div id="picks-content"></div></section>
+  <section id="tab-main" class="panel active"><div id="main-content"></div></section>
   <section id="tab-stats" class="panel"><div id="stats-content"></div></section>
-  <section id="tab-review" class="panel"><div id="review-content"></div></section>
-  <section id="tab-framework" class="panel"><div id="framework-content"></div></section>
+  <section id="tab-analyzer" class="panel"><div id="analyzer-content"></div></section>
+  <section id="tab-backtest" class="panel"><div id="backtest-content"></div></section>
+  <section id="tab-prize" class="panel"><div id="prize-content"></div></section>
 </main>
 
 <footer>
-  <p>紙上分析：唔保證中獎，唔係投注建議。雙色球頭獎機率 1/17,721,088。數據來源：中國福利彩票開獎紀錄。</p>
-  <p class="muted">SSQ Analytics — disciplined paper analysis with post-draw reviews measured against theory. No strategy reliably beats random.</p>
+  <p>紙上分析：唔保證中獎，唔係投注建議。雙色球一等獎機率 1/17,721,088，任何獎項約 6.71%。數據來源：中國福利彩票雙色球開獎紀錄。</p>
+  <p class="muted">SSQ Analytics — disciplined paper analysis. No analysis can raise winning odds.</p>
 </footer>
 
 <script>document.write('<script src="data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
-<script src="app.js?v=20261215c"></script>
+<script src="app.js?v=20261215e"></script>
 </body>
 </html>
