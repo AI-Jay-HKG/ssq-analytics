@@ -1,9 +1,20 @@
 # 雙色球量化分析系統 | SSQ Analytics
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-jay-hkg.github.io/ssq-analytics/)
+
+**網站（即時睇）**：https://ai-jay-hkg.github.io/ssq-analytics/
+
 中國福利彩票雙色球分析框架公開版：每期四組紙上推介（均衡／遺漏／近熱／避熱門），
 開獎後逐組覆盤、累計命中對理論值量度，方向變更要證據達門檻先提出。
 
-**網站**：GitHub Pages（本 repo 發佈）
+## 功能（5 個分頁）
+
+- **推介覆盤**：本期四組連逐項定義檢查、結構檢視管治、逐期覆盤、累計對理論期望、最近 30 期
+- **統計**：隨機性檢查（卡方）、紅藍球頻率／近50／近100／遺漏（四種排序）、結構分布、配對共現
+- **結構分析**：揀 6 紅 + 1 藍即時計 11 項指標並檢查 A–D 定義
+- **回測**：最近 300 期 expanding window 回測表（連標準誤）
+- **對獎預算**：開獎／投注雙選號對獎、載入本期四組、紙上 vs 實際預算
 
 ## 框架要點（SSQ v1）
 
@@ -20,19 +31,29 @@
 
 ## 結構
 
-- `index.html` / `style.css` / `app.js` — 靜態網站（總覽／本期推介／統計／覆盤／框架說明）
+- `index.html` / `style.css` / `app.js` — 靜態網站（推介覆盤／統計／結構分析／回測／對獎預算）
 - `data.js` — 由分析帳本產生嘅數據快照（每期覆盤後更新）
 - `build_site.py` — 由帳本重新產生 `data.js` 嘅腳本
 
 數據來源：中國福利彩票開獎紀錄。
 
+## 相關項目
+
+- [香港賽馬量化分析系統](https://ai-jay-hkg.github.io/hk-racing-analytics/) — 賽前分析、臨場版、逐場覆盤
+- [香港六合彩量化分析系統](https://ai-jay-hkg.github.io/hk-marksix-analytics/) — 六合彩四組推介＋七字複式，逐期覆盤
+
+## English
+
+SSQ Analytics is a statistical analysis framework for China's Double Color Ball
+lottery: four structured picks per draw with measurable definition checks,
+post-draw reviews against theoretical expectations, number statistics with
+sorting, a 6+1 structure analyzer, a 300-draw expanding-window backtest, and a
+prize checker with budget tracking. Analysis cannot raise winning odds
+(jackpot 1/17,721,088); the value is discipline and measured review.
+
+Keywords: Double Color Ball, SSQ, China Welfare Lottery, lottery statistics,
+backtest, number frequency, omission analysis.
+
 ## 授權
 
-MIT License — 可以自由下載、使用、修改同再發佈，保留版權聲明即可。詳見 `LICENSE`。
-
----
-
-*SSQ Analytics — disciplined paper analysis for China Welfare Lottery Double Color
-Ball. Four strategy sets per draw with post-draw structural reviews measured against
-theory. A 300-draw backtest shows no strategy reliably beats random
-(jackpot 1/17,721,088).*
+MIT License，見 [LICENSE](LICENSE)。
