@@ -1,8 +1,65 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-15 23:16 HKT",
- "framework_version": "SSQ v1",
+ "updated_at": "2026-12-16 12:14 HKT",
+ "framework_version": "SSQ v2（26146 起）",
+ "version_approval": {
+  "approved_version": "ssq-v2",
+  "effective_from": "26146",
+  "approved_at": "2026-12-16T12:10:14+08:00",
+  "approved_by_user_quote": "換雙色球評分版，26146 生效",
+  "formula_version": "ssq-v2-scored-1",
+  "generation": "engine_ssq_scored.make_sets_scored(engine_ssq.load_draws())",
+  "change_scope": "generation method only: exhaustive scoring of all 906,192 red combinations with v1 thresholds and v1 score formulas (exact scaled arithmetic), proven global optimum quadruple, lexicographic tie-break, no randomness, no seed. Strategy thresholds, score formulas, cross-set rules, blue rules, statistics, review and governance rules unchanged.",
+  "backtest_basis": {
+   "window": "300 draws 2024147-2026144 expanding window; paired subset 296 (v1 failed to generate in 4)",
+   "avg_total_red_hits_per_draw": {
+    "v1": 4.402,
+    "v2_scored": 4.318,
+    "theory": 4.364,
+    "paired_diff": -0.085,
+    "paired_se": 0.106,
+    "paired_z": -0.8
+   },
+   "framework_total_score_mean": {
+    "v1": 77.36,
+    "v2_scored": 89.36,
+    "mean_diff": 12.0,
+    "draws_scored_lower": 0
+   },
+   "generation_failures": {
+    "v1": 4,
+    "v2_scored": 0
+   },
+   "honesty": "hit-rate difference is noise; no win-probability edge claimed for either version"
+  },
+  "previous_version": "ssq-v1 (26143-26145; 26145 issued under v1 and reviewed under v1)",
+  "known_character": "higher cross-draw repetition (same set as previous draw: A 41%, B 26%, C 38%, D 55% in backtest) and distinct reds near the 20 floor (mean 20.26 vs v1 20.53); neither affects win probability"
+ },
+ "cumulative_by_version": {
+  "ssq-v1": {
+   "issues_reviewed": 2,
+   "tickets": 8,
+   "total_red_hits": 9,
+   "blue_hits": 0,
+   "any_prize_tickets": 0,
+   "paper_stake_cny": 16,
+   "paper_fixed_return_cny": 0,
+   "paper_net_cny": -16,
+   "note": "through 26144 review; 26145 (v1) review will extend this"
+  },
+  "ssq-v2": {
+   "issues_reviewed": 0,
+   "tickets": 0,
+   "total_red_hits": 0,
+   "blue_hits": 0,
+   "any_prize_tickets": 0,
+   "paper_stake_cny": 0,
+   "paper_fixed_return_cny": 0,
+   "paper_net_cny": 0,
+   "note": "starts at 26146"
+  }
+ },
  "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
  "pending_issue": "26145",
  "pending_date": "2026-12-17",
@@ -592,7 +649,8 @@ window.SITE_DATA = {
    "跨組distinct紅球20再次貼下限；V22回測未顯示超出噪音改善，繼續觀察"
   ],
   "paper_stake_cny": 8,
-  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設"
+  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+  "review_basis": "ssq-v1: issued under v1, reviewed under v1; v2 takes effect from 26146 generation after the 26145 review"
  },
  "latest_review": {
   "issue": "26144",
@@ -769,7 +827,33 @@ window.SITE_DATA = {
    }
   ],
   "sources_agree": true,
-  "official_first_second_prize": "未經官方核實：官方站被网宿云安全封鎖；一等獎3注×¥10,000,000、二等獎60注×¥452,034、二等獎特別獎29注×¥689,655為三個獨立來源一致數字；本期四組無任何獎級，不影響計分",
+  "official_first_second_prize": {
+   "status": "official_verified",
+   "verified_at": "2026-12-16T09:21:52+08:00",
+   "source": "中國福利彩票官方公告 https://www.cwl.gov.cn/html5/c/2026/12/15/676363.shtml",
+   "reds": [
+    10,
+    13,
+    27,
+    30,
+    31,
+    32
+   ],
+   "blue": 8,
+   "first_prize": {
+    "count": 3,
+    "amount_cny": 10000000
+   },
+   "second_prize": {
+    "count": 60,
+    "amount_cny": 452034
+   },
+   "second_prize_special": {
+    "count": 29,
+    "amount_cny": 689655
+   },
+   "note": "覆盤當晚官方站被 CDN 安全封鎖，2026-12-16 上午覆核成功，官方數字與三個來源一致，計分無需更改"
+  },
   "results": {
    "A": {
     "reds": [
@@ -1792,7 +1876,33 @@ window.SITE_DATA = {
     }
    ],
    "sources_agree": true,
-   "official_first_second_prize": "未經官方核實：官方站被网宿云安全封鎖；一等獎3注×¥10,000,000、二等獎60注×¥452,034、二等獎特別獎29注×¥689,655為三個獨立來源一致數字；本期四組無任何獎級，不影響計分",
+   "official_first_second_prize": {
+    "status": "official_verified",
+    "verified_at": "2026-12-16T09:21:52+08:00",
+    "source": "中國福利彩票官方公告 https://www.cwl.gov.cn/html5/c/2026/12/15/676363.shtml",
+    "reds": [
+     10,
+     13,
+     27,
+     30,
+     31,
+     32
+    ],
+    "blue": 8,
+    "first_prize": {
+     "count": 3,
+     "amount_cny": 10000000
+    },
+    "second_prize": {
+     "count": 60,
+     "amount_cny": 452034
+    },
+    "second_prize_special": {
+     "count": 29,
+     "amount_cny": 689655
+    },
+    "note": "覆盤當晚官方站被 CDN 安全封鎖，2026-12-16 上午覆核成功，官方數字與三個來源一致，計分無需更改"
+   },
    "results": {
     "A": {
      "reds": [
@@ -2480,7 +2590,48 @@ window.SITE_DATA = {
     }
    }
   },
-  "interpretation": "No reliable edge over theory/random in 300-draw expanding-window backtest; C is nominally highest but within about 1.6 standard errors on any-prize rate and should not be treated as predictive advantage."
+  "interpretation": "No reliable edge over theory/random in 300-draw expanding-window backtest; C is nominally highest but within about 1.6 standard errors on any-prize rate and should not be treated as predictive advantage.",
+  "scored_comparison_2026_12_16": {
+   "window": {
+    "from_issue": "2024147",
+    "to_issue": "2026144",
+    "draws": 300,
+    "paired_draws": 296
+   },
+   "avg_total_red_hits_per_draw": {
+    "v1": 4.402,
+    "v2_scored": 4.318,
+    "theory": 4.364
+   },
+   "paired_diff_scored_minus_v1": {
+    "mean": -0.085,
+    "se": 0.106,
+    "z": -0.8
+   },
+   "blue_hits": {
+    "v1": 76,
+    "v2_scored": 75,
+    "expected": 74.0
+   },
+   "any_prize": {
+    "v1": 80,
+    "v2_scored": 83,
+    "expected": 79.4
+   },
+   "framework_total_score_mean": {
+    "v1": 77.36,
+    "v2_scored": 89.36
+   },
+   "generation_failures": {
+    "v1": 4,
+    "v2_scored": 0
+   },
+   "demo_26145_total_score": {
+    "v1": 72.2241,
+    "v2_scored": 82.8526
+   },
+   "interpretation": "hit difference within noise; no edge claimed. v2 chosen for framework fidelity, determinism and zero generation-failure risk."
+  }
  },
  "stats": {
   "draws": 3541,
@@ -3797,7 +3948,7 @@ window.SITE_DATA = {
   }
  ],
  "governance": {
-  "approved_framework_version": "ssq-v1",
+  "approved_framework_version": "ssq-v2",
   "structural_review_required_each_draw": true,
   "user_instruction": "每次覆盤自動檢視各組結構，檢視優化需要，或更好的方向，如有，清楚跟我說明原因，再問我換唔換新方向",
   "user_instruction_at": "2026-12-14T00:13:21+08:00",
@@ -3810,7 +3961,9 @@ window.SITE_DATA = {
   ],
   "proposal_handling": "record pending_direction_proposal, do not apply; generate next picks with approved version; ask user 換/維持; silence is not approval",
   "implementation_error_exception": "fix generator to match definitions before next picks if not yet issued and disclose; ask first if fix would change already-issued picks user may have bought",
-  "deep_review_every_reviewed_issues": 20
+  "deep_review_every_reviewed_issues": 20,
+  "approved_version_effective_from": "26146",
+  "version_note": "26145 and earlier: ssq-v1. 26146 onwards: ssq-v2 (generation method only; thresholds unchanged). Cumulative performance tracked per version: v1 cumulative retained, v2 cumulative starts at 26146."
  },
  "pending_direction_proposal": null,
  "governance_baseline_check": {
@@ -3922,6 +4075,7 @@ window.SITE_DATA = {
  "definitions": {
   "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
   "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",
-  "theory": "理論值：每組每期紅球命中 1.0909、藍球 0.0625、任何獎項 0.0671；四組合計紅球 4.3636。"
+  "theory": "理論值：每組每期紅球命中 1.0909、藍球 0.0625、任何獎項 0.0671；四組合計紅球 4.3636。",
+  "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 906,192 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。"
  }
 };

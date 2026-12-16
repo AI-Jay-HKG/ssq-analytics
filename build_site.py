@@ -148,11 +148,33 @@ def main():
     review = reviews[-1] if reviews else {}
     backtest = ledger.get("backtest") or {}
 
+    va = ledger.get("version_approval") or {}
+    fw_display = "SSQ v2（26146 起）" if va.get("approved_version") == "ssq-v2" else "SSQ v1"
+
+    # Public copy must never carry local filesystem paths from ledger
+    # bookkeeping fields (report/raw file locations stay private).
+    import copy, re
+
+    def strip_local_paths(obj):
+        if isinstance(obj, dict):
+            return {k: strip_local_paths(v) for k, v in obj.items()
+                    if k not in ("report", "raw", "path", "file")}
+        if isinstance(obj, list):
+            return [strip_local_paths(v) for v in obj]
+        if isinstance(obj, str):
+            return re.sub(r"(~|/home/hatch)/workspace/[^\s\"']*", "（內部檔案）", obj)
+        return obj
+
+    va = strip_local_paths(copy.deepcopy(va))
+    backtest = strip_local_paths(copy.deepcopy(backtest))
+
     data = {
         "site_title": "雙色球量化分析系統",
         "site_subtitle": "SSQ Analytics",
         "updated_at": now,
-        "framework_version": "SSQ v1",
+        "framework_version": fw_display,
+        "version_approval": va,
+        "cumulative_by_version": ledger.get("cumulative_by_version"),
         "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。"
                    "300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。"
                    "所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
@@ -172,6 +194,7 @@ def main():
             "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
             "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",
             "theory": "理論值：每組每期紅球命中 1.0909、藍球 0.0625、任何獎項 0.0671；四組合計紅球 4.3636。",
+            "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 906,192 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。",
         },
     }
     out = HERE / "data.js"

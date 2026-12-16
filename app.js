@@ -28,7 +28,7 @@
   document.getElementById("latest-line").innerHTML =
     "最新一期：第 " + esc(latest.issue || "—") + " 期 · " + esc(latest.date || "") + " · 紅球 " +
     (latest.reds || []).map(pad).join(" ") + " + 藍 " + pad(latest.blue || 0) +
-    " · 共 " + ((D.stats || {}).draws || 0) + " 期 · 框架 ssq-v1";
+    " · 共 " + ((D.stats || {}).draws || 0) + " 期 · 框架 " + esc(D.framework_version || "SSQ v2");
 
   var tabs = document.querySelectorAll(".tab");
   tabs.forEach(function (t) {
@@ -44,6 +44,13 @@
   var gen = D.generation || {};
   var sets = (gen.generation && gen.generation.sets) || gen.sets || {};
   var checks = gen.definition_checks || {};
+  // v2 scored generations carry metrics inside each set; fall back to them
+  // so the compliance lines render even without a definition_checks block.
+  ["A", "B", "C", "D"].forEach(function (k) {
+    if ((!checks[k] || !checks[k].metrics) && sets[k] && sets[k].metrics) {
+      checks[k] = { pass: sets[k].pass !== false, metrics: sets[k].metrics };
+    }
+  });
   var cross = (gen.generation && gen.generation.cross_set) || gen.cross_set || {};
   var rv = D.latest_review || {};
   var cum = rv.cumulative || {};
@@ -86,12 +93,18 @@
   mainHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
   mainHtml += ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
     var pass = checks[k] && checks[k].pass;
-    return '<p class="set-name">' + names[k] + ' <span class="tag ' + (pass ? "ok" : "bad") + '">' + (pass ? "✓ 符合 v1 定義" : "✗ 未符合定義") + "</span></p>" +
+    return '<p class="set-name">' + names[k] + ' <span class="tag ' + (pass ? "ok" : "bad") + '">' + (pass ? "✓ 符合框架定義" : "✗ 未符合定義") + "</span></p>" +
       balls(sets[k].reds, sets[k].blue) + checkLines(k);
   }).join("");
+  var genSeed = gen.seed_key || (gen.generation && gen.generation.seed_key);
+  var genVer = gen.framework_version || (genSeed ? "ssq-v1" : "ssq-v2");
+  var genMethod = genSeed
+    ? "生成版本 " + esc(genVer) + "；seed <code>" + esc(genSeed) + "</code>"
+    : "生成版本 " + esc(genVer) + "（純框架評分，全球最高分證明，無種子）" +
+      (cross.total_score != null ? "；框架總分 " + cross.total_score : "");
   mainHtml += "<p>跨組檢查：distinct 紅球 " + (cross.distinct_reds || "—") + "（需 ≥20）、藍球不同 " + (cross.distinct_blues || "—") +
     " 個、最大兩兩重疊 " + (cross.max_pairwise_red_overlap != null ? cross.max_pairwise_red_overlap : "—") +
-    "（需 ≤1）；seed <code>" + esc(gen.seed_key || (gen.generation && gen.generation.seed_key) || "") + "</code>，基準至第 " +
+    "（需 ≤1）；" + genMethod + "，基準至第 " +
     esc(gen.based_on_latest_issue || "") + " 期，共 " + (gen.draws_used || st.draws || "") + " 期。</p></div>";
 
   var gbc = D.governance_baseline_check;
@@ -110,7 +123,7 @@
 
   var gov = D.governance || {};
   mainHtml += '<div class="card"><h2>結構檢視管治</h2>' +
-    "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v1") + "。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
+    "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
     "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
 
   // Reviews
@@ -141,7 +154,7 @@
     "</div><p>金額屬紙上假設（每期 ¥8），唔代表已購買。</p></div>";
 
   var def = D.definitions || {};
-  mainHtml += '<div class="card"><h2>框架定義（SSQ v1）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
+  mainHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
     "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + esc(D.updated_at) + "。</p></div>";
 
   mainHtml += '<div class="card"><h2>最近 30 期</h2>' + (D.recent30 || []).map(function (d) {
@@ -360,7 +373,22 @@
     "<p>方法：每期只用之前嘅數據生成四組，再同當期開獎對照；括號內為標準誤。理論值：平均紅球命中 1.0909、藍球命中率 0.0625、任意獎級率 0.0671。</p>" +
     '<div class="table-scroll"><table><tr><th>組別</th><th class="num">平均紅球命中</th><th class="num">藍球命中率</th><th class="num">任意獎級率</th><th class="num">紅球≥3率</th></tr>' +
     btRows + "</table></div>" +
-    "<p>結論：四組全部喺理論值噪音範圍內，冇可靠優勢。C 組任意獎級率偏高只屬多重比較噪音（差距約 1.56 個標準誤，唔足以證明優勢）。</p></div>";
+    "<p>結論：四組全部喺理論值噪音範圍內，冇可靠優勢。C 組任意獎級率偏高只屬多重比較噪音（差距約 1.56 個標準誤，唔足以證明優勢）。</p></div>" +
+    (function () {
+      var sc = bt.scored_comparison_2026_12_16;
+      if (!sc) return "";
+      var at = sc.avg_total_red_hits_per_draw || {};
+      var fs = sc.framework_total_score_mean || {};
+      var gf = sc.generation_failures || {};
+      return '<div class="card"><h2>v2 評分版對照：300 期配對回測（' + esc((sc.window || {}).from_issue || "") + "–" + esc((sc.window || {}).to_issue || "") + "）</h2>" +
+        "<p>v2 自 26146 起用純框架評分生成（全部組合逐一計分，揀全球最高分），門檻同 v1 相同。配對比較（兩版都成功生成嘅 " + esc((sc.window || {}).paired_draws || "") + " 期）：</p>" +
+        '<div class="table-scroll"><table><tr><th>指標</th><th class="num">v1 抽樣版</th><th class="num">v2 評分版</th><th class="num">理論值</th></tr>' +
+        "<tr><td>每期四注紅球總命中（平均）</td><td class='num'>" + at.v1 + "</td><td class='num'>" + at.v2_scored + "</td><td class='num'>" + at.theory + "</td></tr>" +
+        "<tr><td>框架總分（平均）</td><td class='num'>" + fs.v1 + "</td><td class='num'>" + fs.v2_scored + "</td><td class='num'>—</td></tr>" +
+        "<tr><td>生成失敗期數</td><td class='num'>" + gf.v1 + "</td><td class='num'>" + gf.v2_scored + "</td><td class='num'>—</td></tr>" +
+        "</table></div>" +
+        "<p>命中差距喺噪音範圍（配對差 z −0.80），兩版中獎期望冇可靠分別，唔聲稱 v2 中獎機會高啲；v2 價值係號碼名副其實係框架最高分、重跑必得同一答案、冇生成失敗。</p></div>";
+    })();
 
   // ---------- Tab 5: 對獎預算 ----------
   var FIXED = { 3: 3000, 4: 200, 5: 10, 6: 5 };
