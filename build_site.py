@@ -99,11 +99,11 @@ def stats(rows):
         "blue_chi_square_df15": round(bchi, 1),
         "reds": [{"n": i, "count": rfreq[i], "omission": rom[i], "last50": r50[i], "last100": r100[i]} for i in range(1, 34)],
         "blues": [{"n": i, "count": bfreq[i], "omission": bom[i], "last50": b50[i], "last100": b100[i]} for i in range(1, 17)],
-        "red_hottest": sorted(rfreq.items(), key=lambda kv: -kv[1])[:8],
-        "red_coldest": sorted(rfreq.items(), key=lambda kv: kv[1])[:8],
-        "red_longest_omission": sorted(rom.items(), key=lambda kv: -kv[1])[:8],
-        "blue_longest_omission": sorted(bom.items(), key=lambda kv: -kv[1])[:8],
-        "red_last50_top6": sorted(r50.items(), key=lambda kv: -kv[1])[:6],
+        "red_hottest": sorted(rfreq.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
+        "red_coldest": sorted(rfreq.items(), key=lambda kv: (kv[1], kv[0]))[:8],
+        "red_longest_omission": sorted(rom.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
+        "blue_longest_omission": sorted(bom.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
+        "red_last50_top6": sorted(r50.items(), key=lambda kv: (-kv[1], kv[0]))[:6],
         "sum_mean": round(sum(sums) / n, 1) if n else 0,
         "sum_median": pct(0.5),
         "sum_p10": pct(0.1),
@@ -112,9 +112,13 @@ def stats(rows):
         "avg_red_omission": round(sum(rom.values()) / 33, 3),
         "avg_red_last50": round(sum(r50.values()) / 33, 3),
         "avg_blue_omission": round(sum(bom.values()) / 16, 3),
-        "blue_omission_p75": bom_sorted[int(0.75 * 16)] if bom_sorted else 0,
-        "omission_top8": [i for i, _ in sorted(rom.items(), key=lambda kv: -kv[1])[:8]],
-        "last50_top10": [i for i, _ in sorted(r50.items(), key=lambda kv: -kv[1])[:10]],
+        # Nearest-rank 75th percentile, identical to engine_ssq.Stats
+        # (16 values -> 12th smallest, index 11). int(0.75*16)=12 was an
+        # off-by-one that disagreed with the engine/tool (2026-12-16 debug).
+        "blue_omission_p75": bom_sorted[int(0.75 * (len(bom_sorted) - 1))] if bom_sorted else 0,
+        # Tie-break by smaller ball number, identical to the engine.
+        "omission_top8": [i for i, _ in sorted(rom.items(), key=lambda kv: (-kv[1], kv[0]))[:8]],
+        "last50_top10": [i for i, _ in sorted(r50.items(), key=lambda kv: (-kv[1], kv[0]))[:10]],
         "prev_blue": rows[-1]["blue"] if rows else None,
         "distributions": {
             "sum": [{"range": f"{k}-{k + 9}", "count": sum_buckets[k]} for k in sorted(sum_buckets)],
@@ -162,7 +166,7 @@ def main():
         if isinstance(obj, list):
             return [strip_local_paths(v) for v in obj]
         if isinstance(obj, str):
-            return re.sub(r"(~|/home/hatch)/workspace/[^\s\"']*", "（內部檔案）", obj)
+            return re.sub(r"(~|/home/hatch)/[^\s\"']*", "（內部檔案）", obj)
         return obj
 
     va = strip_local_paths(copy.deepcopy(va))
@@ -197,6 +201,10 @@ def main():
             "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 906,192 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。",
         },
     }
+    # Final sweep over the whole payload (generation/reviews/governance
+    # included), so a future ledger field carrying a local path can never
+    # reach the public site (2026-12-16 debug hardening).
+    data = strip_local_paths(data)
     out = HERE / "data.js"
     out.write_text("window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
                    encoding="utf-8")

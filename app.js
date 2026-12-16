@@ -91,17 +91,33 @@
   // ---------- Tab 1: 推介覆盤 ----------
   var mainHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>";
   mainHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
+  var searchInfo = (gen.generation && gen.generation.search) || gen.search || {};
+  var candCounts = searchInfo.candidate_counts || {};
   mainHtml += ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
     var pass = checks[k] && checks[k].pass;
+    var s = sets[k];
+    var extra = "";
+    if (s.score != null) {
+      extra += "<li>框架分 " + Number(s.score).toFixed(4) +
+        (s.red_rank != null ? " · 紅球排名第 " + s.red_rank + "（候選 " + (candCounts[k] != null ? Number(candCounts[k]).toLocaleString() : "—") + " 組）" : "") + "</li>";
+    }
+    if (s.strategy_alone_top) {
+      var top = s.strategy_alone_top;
+      extra += "<li>單獨最高：" + (top.reds || []).map(pad).join(" ") + " + " + pad(top.blue) +
+        "（" + Number(top.score).toFixed(4) + "）· 跨組成本 " + (s.cross_set_cost != null ? Number(s.cross_set_cost).toFixed(4) : "—") + "</li>";
+    }
     return '<p class="set-name">' + names[k] + ' <span class="tag ' + (pass ? "ok" : "bad") + '">' + (pass ? "✓ 符合框架定義" : "✗ 未符合定義") + "</span></p>" +
-      balls(sets[k].reds, sets[k].blue) + checkLines(k);
+      balls(s.reds, s.blue) + checkLines(k) +
+      (extra ? '<ul class="check-list">' + extra + "</ul>" : "");
   }).join("");
   var genSeed = gen.seed_key || (gen.generation && gen.generation.seed_key);
   var genVer = gen.framework_version || (genSeed ? "ssq-v1" : "ssq-v2");
   var genMethod = genSeed
     ? "生成版本 " + esc(genVer) + "；seed <code>" + esc(genSeed) + "</code>"
     : "生成版本 " + esc(genVer) + "（純框架評分，全球最高分證明，無種子）" +
-      (cross.total_score != null ? "；框架總分 " + cross.total_score : "");
+      (cross.total_score != null ? "；框架總分 " + cross.total_score : "") +
+      (cross.total_scaled_exact != null ? "；總縮放分 " + Number(cross.total_scaled_exact).toLocaleString() + "（scale " + Number(cross.scale || 0).toLocaleString() + "，等於證明最高分）" : "") +
+      (searchInfo.search_nodes != null ? "；搜尋節點 " + Number(searchInfo.search_nodes).toLocaleString() : "");
   mainHtml += "<p>跨組檢查：distinct 紅球 " + (cross.distinct_reds || "—") + "（需 ≥20）、藍球不同 " + (cross.distinct_blues || "—") +
     " 個、最大兩兩重疊 " + (cross.max_pairwise_red_overlap != null ? cross.max_pairwise_red_overlap : "—") +
     "（需 ≤1）；" + genMethod + "，基準至第 " +

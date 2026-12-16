@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-16 12:14 HKT",
+ "updated_at": "2026-12-16 12:28 HKT",
  "framework_version": "SSQ v2（26146 起）",
  "version_approval": {
   "approved_version": "ssq-v2",
@@ -1128,7 +1128,7 @@ window.SITE_DATA = {
       "red_hits": 4,
       "theory_red_hits": 2.1818,
       "se_total_red": 1.2273,
-      "z_red": 1.482,
+      "z_red": 1.481,
       "blue_hits": 0,
       "theory_blue": 0.125,
       "any_prize": 0,
@@ -1151,7 +1151,7 @@ window.SITE_DATA = {
      "z_any_prize": -0.759
     },
     "method_note": "紅球標準誤以單注超幾何標準差0.8678按獨立近似合成（逐組n=2、合計n=8）；四組同場開獎且兩兩重疊≤1，注間相關性令實際標準誤略有偏差，樣本只有2期，z只作噪音範圍參考，單期/雙期唔觸發改方向",
-    "interpretation": "逐組紅球z介乎−0.963至+1.482，全部喺噪音範圍；合計紅球9對理論8.727（z+0.111）；藍球0對0.5、任意獎級0對0.537均喺1個標準誤內。無持續偏離證據。"
+    "interpretation": "逐組紅球z介乎−0.963至+1.481，全部喺噪音範圍；合計紅球9對理論8.727（z+0.111）；藍球0對0.5、任意獎級0對0.537均喺1個標準誤內。無持續偏離證據。"
    },
    "variant_backtests": {
     "window_200": {
@@ -1404,7 +1404,7 @@ window.SITE_DATA = {
     "data_rules_change_making_settings_inapplicable": false
    }
   },
-  "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項）；累計2期8注紅球9對理論8.727（z+0.111），逐組|z|≤1.482，喺噪音範圍；200期變體配對回測同300期刷新均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26145維持ssq-v1生成。",
+  "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項）；累計2期8注紅球9對理論8.727（z+0.111），逐組|z|≤1.481，喺噪音範圍；200期變體配對回測同300期刷新均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26145維持ssq-v1生成。",
   "direction_change": "none"
  },
  "reviews": [
@@ -2177,7 +2177,7 @@ window.SITE_DATA = {
        "red_hits": 4,
        "theory_red_hits": 2.1818,
        "se_total_red": 1.2273,
-       "z_red": 1.482,
+       "z_red": 1.481,
        "blue_hits": 0,
        "theory_blue": 0.125,
        "any_prize": 0,
@@ -2200,7 +2200,7 @@ window.SITE_DATA = {
       "z_any_prize": -0.759
      },
      "method_note": "紅球標準誤以單注超幾何標準差0.8678按獨立近似合成（逐組n=2、合計n=8）；四組同場開獎且兩兩重疊≤1，注間相關性令實際標準誤略有偏差，樣本只有2期，z只作噪音範圍參考，單期/雙期唔觸發改方向",
-     "interpretation": "逐組紅球z介乎−0.963至+1.482，全部喺噪音範圍；合計紅球9對理論8.727（z+0.111）；藍球0對0.5、任意獎級0對0.537均喺1個標準誤內。無持續偏離證據。"
+     "interpretation": "逐組紅球z介乎−0.963至+1.481，全部喺噪音範圍；合計紅球9對理論8.727（z+0.111）；藍球0對0.5、任意獎級0對0.537均喺1個標準誤內。無持續偏離證據。"
     },
     "variant_backtests": {
      "window_200": {
@@ -2453,7 +2453,7 @@ window.SITE_DATA = {
      "data_rules_change_making_settings_inapplicable": false
     }
    },
-   "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項）；累計2期8注紅球9對理論8.727（z+0.111），逐組|z|≤1.482，喺噪音範圍；200期變體配對回測同300期刷新均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26145維持ssq-v1生成。",
+   "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項）；累計2期8注紅球9對理論8.727（z+0.111），逐組|z|≤1.481，喺噪音範圍；200期變體配對回測同300期刷新均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26145維持ssq-v1生成。",
    "direction_change": "none"
   }
  ],
@@ -3154,7 +3154,7 @@ window.SITE_DATA = {
   "avg_red_omission": 3.848,
   "avg_red_last50": 9.091,
   "avg_blue_omission": 14.5,
-  "blue_omission_p75": 25,
+  "blue_omission_p75": 20,
   "omission_top8": [
    25,
    4,
