@@ -220,9 +220,15 @@
     return "<h4>" + labels[zi] + "</h4>" + distBars(list);
   }).join("");
   document.getElementById("stats-content").innerHTML =
+    '<div class="card"><h2>點睇呢啲數字</h2>' +
+    "<p><strong>遺漏</strong>：嗰個號碼已經幾多期冇出過。遺漏長唔代表「到期」會出，每期獨立隨機。</p>" +
+    "<p><strong>近50／近100</strong>：最近 50／100 期出過幾多次，睇近期熱唔熱。</p>" +
+    "<p><strong>和值</strong>：6 個紅球加埋嘅總和；<strong>跨度</strong>：最大紅球減最小紅球。兩個都只係形容組合形狀，唔影響中獎機會。</p>" +
+    "<p><strong>卡方檢定（χ²）</strong>：檢查號碼分佈係咪同完全隨機差唔多。「與隨機一致」即係熱冷偏差唔出奇，唔可以預測下一期。</p>" +
+    "<p><strong>熱門度</strong>：估計幾多人會揀呢組號碼（例如生日號、幸運號）。熱門度低只係中獎時可能少啲人分，唔會提高中獎機會。</p></div>" +
     '<div class="card"><h2>隨機性一致性檢查（' + st.draws + ' 期）</h2>' +
-    "<p>紅球卡方 χ² = " + st.red_chi_square_df32 + "（df=32）；藍球 χ² = " + st.blue_chi_square_df15 + "（df=15），與隨機一致。</p>" +
-    "<p>和值平均 " + st.sum_mean + "、中位數 " + st.sum_median + "、P10–P90 " + st.sum_p10 + "–" + st.sum_p90 + "；跨度平均 " + st.span_mean + "；紅球平均遺漏 " + st.avg_red_omission + " 期。</p>" +
+    "<p>隨機性檢查結論：與隨機一致（紅球 χ² = " + st.red_chi_square_df32 + "；藍球 χ² = " + st.blue_chi_square_df15 + "）。</p>" +
+    "<p>和值平均 " + st.sum_mean + "、中位數 " + st.sum_median + "、常見範圍（P10–P90）" + st.sum_p10 + "–" + st.sum_p90 + "；跨度平均 " + st.span_mean + "；紅球平均遺漏 " + st.avg_red_omission + " 期。</p>" +
     '<div class="two-col"><div><h3>近50期較活躍紅球</h3>' +
     (st.red_last50_top6 || []).map(function (x) { return "<p>" + smallBall(x[0]) + " " + x[1] + " 次</p>"; }).join("") +
     '</div><div><h3>遺漏較長紅球</h3>' +
