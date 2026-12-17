@@ -169,6 +169,21 @@ def main():
             return re.sub(r"(~|/home/hatch)/[^\s\"']*", "（內部檔案）", obj)
         return obj
 
+    # User 2026-12-17 removed paper stake/return/net displays from the SSQ
+    # tool and public site. The ledger keeps paper_* fields internally for
+    # measurement, but they must never reach the public payload.
+    def strip_paper_amounts(obj):
+        if isinstance(obj, dict):
+            return {k: strip_paper_amounts(v) for k, v in obj.items()
+                    if not k.startswith("paper_")}
+        if isinstance(obj, list):
+            return [strip_paper_amounts(v) for v in obj]
+        if isinstance(obj, str):
+            obj = obj.replace("；金額只作紙上假設", "")
+            obj = obj.replace("四注¥8紙上紀律", "四組紀律")
+            return obj
+        return obj
+
     va = strip_local_paths(copy.deepcopy(va))
     backtest = strip_local_paths(copy.deepcopy(backtest))
 
@@ -203,8 +218,9 @@ def main():
     }
     # Final sweep over the whole payload (generation/reviews/governance
     # included), so a future ledger field carrying a local path can never
-    # reach the public site (2026-12-16 debug hardening).
-    data = strip_local_paths(data)
+    # reach the public site (2026-12-16 debug hardening). Paper amount
+    # fields are stripped in the same sweep (user, 2026-12-17).
+    data = strip_paper_amounts(strip_local_paths(data))
     out = HERE / "data.js"
     out.write_text("window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
                    encoding="utf-8")

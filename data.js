@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-17 09:16 HKT",
+ "updated_at": "2026-12-17 10:09 HKT",
  "framework_version": "SSQ v2（26146 起）",
  "version_approval": {
   "approved_version": "ssq-v2",
@@ -43,9 +43,6 @@ window.SITE_DATA = {
    "total_red_hits": 9,
    "blue_hits": 0,
    "any_prize_tickets": 0,
-   "paper_stake_cny": 16,
-   "paper_fixed_return_cny": 0,
-   "paper_net_cny": -16,
    "note": "through 26144 review; 26145 (v1) review will extend this"
   },
   "ssq-v2": {
@@ -54,9 +51,6 @@ window.SITE_DATA = {
    "total_red_hits": 0,
    "blue_hits": 0,
    "any_prize_tickets": 0,
-   "paper_stake_cny": 0,
-   "paper_fixed_return_cny": 0,
-   "paper_net_cny": 0,
    "note": "starts at 26146"
   }
  },
@@ -648,8 +642,7 @@ window.SITE_DATA = {
    "C平均近50 11.667對門檻11.364（+0.303）再次貼線通過，唔事後改門檻",
    "跨組distinct紅球20再次貼下限；V22回測未顯示超出噪音改善，繼續觀察"
   ],
-  "paper_stake_cny": 8,
-  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+  "actual_purchase": "用戶未報告實際購買",
   "review_basis": "ssq-v1: issued under v1, reviewed under v1; v2 takes effect from 26146 generation after the 26145 review"
  },
  "latest_review": {
@@ -933,19 +926,13 @@ window.SITE_DATA = {
     "floating_prize_cny": null
    }
   },
-  "paper_stake_cny": 8,
-  "paper_fixed_return_cny": 0,
-  "paper_net_cny": -8,
-  "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+  "actual_purchase": "用戶未報告實際購買",
   "cumulative": {
    "issues_reviewed": 2,
    "tickets": 8,
    "total_red_hits": 9,
    "blue_hits": 0,
-   "any_prize_tickets": 0,
-   "paper_stake_cny": 16,
-   "paper_fixed_return_cny": 0,
-   "paper_net_cny": -16
+   "any_prize_tickets": 0
   },
   "theory_expectation": {
    "total_red_hits_8_tickets": 8.7273,
@@ -1394,7 +1381,7 @@ window.SITE_DATA = {
     "distinct≥22：覆蓋較分散，但200期配對回測未顯示命中/獎級改善超出噪音；26145再次distinct=20，列觀察，深檢視（20期）或累積更多回測證據先再評估，唔即時建議更改",
     "C門檻收緊（1.30）：回測差異約0；C貼線（26144、26145均+0.303）屬門檻附近嘅正常量度分布，唔事後改門檻",
     "D分獎校準：手上無逐獎級派彩/中獎注數完整序列可校準熱門度權重，唔聲稱有明確分獎改善",
-    "預算/組數：維持四注¥8紙上紀律；任何方向只影響結構紀律、覆蓋同分獎風險，唔提高中獎概率"
+    "預算/組數：維持四組紀律；任何方向只影響結構紀律、覆蓋同分獎風險，唔提高中獎概率"
    ],
    "evidence_bar_assessment": {
     "definition_compliance_failure": false,
@@ -1554,19 +1541,13 @@ window.SITE_DATA = {
      "floating_prize_cny": null
     }
    },
-   "paper_stake_cny": 8,
-   "paper_fixed_return_cny": 0,
-   "paper_net_cny": -8,
-   "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+   "actual_purchase": "用戶未報告實際購買",
    "cumulative": {
     "issues_reviewed": 1,
     "tickets": 4,
     "total_red_hits": 4,
     "blue_hits": 0,
-    "any_prize_tickets": 0,
-    "paper_stake_cny": 8,
-    "paper_fixed_return_cny": 0,
-    "paper_net_cny": -8
+    "any_prize_tickets": 0
    },
    "theory_expectation": {
     "total_red_hits_4_tickets": 4.3636,
@@ -1982,19 +1963,13 @@ window.SITE_DATA = {
      "floating_prize_cny": null
     }
    },
-   "paper_stake_cny": 8,
-   "paper_fixed_return_cny": 0,
-   "paper_net_cny": -8,
-   "actual_purchase": "用戶未報告實際購買；金額只作紙上假設",
+   "actual_purchase": "用戶未報告實際購買",
    "cumulative": {
     "issues_reviewed": 2,
     "tickets": 8,
     "total_red_hits": 9,
     "blue_hits": 0,
-    "any_prize_tickets": 0,
-    "paper_stake_cny": 16,
-    "paper_fixed_return_cny": 0,
-    "paper_net_cny": -16
+    "any_prize_tickets": 0
    },
    "theory_expectation": {
     "total_red_hits_8_tickets": 8.7273,
@@ -2443,7 +2418,7 @@ window.SITE_DATA = {
      "distinct≥22：覆蓋較分散，但200期配對回測未顯示命中/獎級改善超出噪音；26145再次distinct=20，列觀察，深檢視（20期）或累積更多回測證據先再評估，唔即時建議更改",
      "C門檻收緊（1.30）：回測差異約0；C貼線（26144、26145均+0.303）屬門檻附近嘅正常量度分布，唔事後改門檻",
      "D分獎校準：手上無逐獎級派彩/中獎注數完整序列可校準熱門度權重，唔聲稱有明確分獎改善",
-     "預算/組數：維持四注¥8紙上紀律；任何方向只影響結構紀律、覆蓋同分獎風險，唔提高中獎概率"
+     "預算/組數：維持四組紀律；任何方向只影響結構紀律、覆蓋同分獎風險，唔提高中獎概率"
     ],
     "evidence_bar_assessment": {
      "definition_compliance_failure": false,
