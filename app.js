@@ -153,21 +153,17 @@
     var src = (r.sources || []).map(function (s) { return esc(s.name || ""); }).filter(Boolean).join("、");
     return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</h2>" +
       "<p>開獎號碼：</p>" + balls(r.winning_reds, r.winning_blue) + rows +
-      "<p>紙上投入 ¥" + (r.paper_stake_cny || 8) + "，回報 ¥" + (r.paper_fixed_return_cny || 0) + "，淨額 ¥" + (r.paper_net_cny != null ? r.paper_net_cny : -8) + "。</p>" +
       (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + esc(r.structural_conclusion) + "</p>" : "") +
       "<p class='muted'>來源：" + src + " · 覆盤時間：" + esc(r.reviewed_at || "") + "</p></div>";
   }).join("");
   mainHtml += reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
 
-  mainHtml += '<div class="card"><h2>累計（紙上）vs 理論期望</h2><div class="big-stats">' +
+  mainHtml += '<div class="card"><h2>累計 vs 理論期望</h2><div class="big-stats">' +
     '<div class="stat"><div class="v">' + (cum.issues_reviewed || 0) + '</div><div class="k">已覆盤期數</div></div>' +
     '<div class="stat"><div class="v">' + (cum.total_red_hits || 0) + '</div><div class="k">紅球命中（期望 4.3636/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.blue_hits || 0) + '</div><div class="k">藍球命中（期望 0.25/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數（期望 0.268/期）</div></div>' +
-    '<div class="stat"><div class="v">¥' + (cum.paper_stake_cny || 0) + '</div><div class="k">紙上投入</div></div>' +
-    '<div class="stat"><div class="v">¥' + (cum.paper_fixed_return_cny || 0) + '</div><div class="k">紙上回報</div></div>' +
-    '<div class="stat"><div class="v">¥' + (cum.paper_net_cny != null ? cum.paper_net_cny : 0) + '</div><div class="k">紙上淨額</div></div>' +
-    "</div><p>金額屬紙上假設（每期 ¥8），唔代表已購買。</p></div>";
+    "</div></div>";
 
   var def = D.definitions || {};
   mainHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
@@ -435,12 +431,8 @@
     '<button type="button" id="prize-clear" class="action-btn">清除全部</button></div>' +
     '<div id="prize-result"></div>' +
     "<p class='muted'>固定獎金：三等 ¥3,000、四等 ¥200、五等 ¥10、六等 ¥5；一、二等浮動獎金未核實。</p></div>" +
-    '<div class="card"><h2>預算（紙上 vs 實際）</h2><div class="big-stats">' +
-    '<div class="stat"><div class="v">¥8</div><div class="k">每期紙上（四注）</div></div>' +
-    '<div class="stat"><div class="v">¥' + (cum.paper_stake_cny || 0) + '</div><div class="k">累計紙上投入</div></div>' +
-    '<div class="stat"><div class="v">¥' + (cum.paper_fixed_return_cny || 0) + '</div><div class="k">累計紙上回報</div></div>' +
-    '<div class="stat"><div class="v">¥' + (cum.paper_net_cny != null ? cum.paper_net_cny : 0) + '</div><div class="k">累計紙上淨額</div></div></div>' +
-    "<p>紙上金額只作量度，唔代表已購買。下面實際購買紀錄只存你部機嘅瀏覽器，唔會上傳，亦唔會影響紙上累計。</p>" +
+    '<div class="card"><h2>實際購買紀錄</h2>' +
+    "<p>實際購買紀錄只存你部機嘅瀏覽器，唔會上傳。</p>" +
     '<div class="controls"><label>期號 <input id="act-issue" type="text" value="' + esc(D.pending_issue || "") + '"></label>' +
     '<label>實際金額 ¥ <input id="act-amount" type="number" step="0.01" min="0"></label>' +
     '<label>備註 <input id="act-note" type="text"></label>' +

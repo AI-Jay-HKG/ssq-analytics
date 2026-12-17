@@ -181,7 +181,7 @@ def main():
         "cumulative_by_version": ledger.get("cumulative_by_version"),
         "honesty": "雙色球每期獨立隨機開獎，頭獎機率 1/17,721,088，任何獎項機率約 6.71%。"
                    "300 期回測顯示冇任何策略可靠地贏過隨機；本系統價值係紀律、結構合規同量度覆盤，唔係預測優勢。"
-                   "所有金額均為紙上假設（每期 ¥8），唔係投注建議。",
+                   "推介屬分析量度，唔係投注建議。",
         "pending_issue": ledger.get("pending_next_issue"),
         "pending_date": ledger.get("pending_draw_date"),
         "generation": gen,
