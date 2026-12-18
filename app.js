@@ -208,7 +208,7 @@
   var gov = D.governance || {};
   var reviewRules = '<div class="card"><h2>結構檢視管治</h2>' +
     "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
-    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
+    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持（變體改善要過多重測試修正門檻：試得越多變體，門檻越高，唔好將噪音當優化）、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
 
   reviewRules += '<div class="card"><h2>覆盤點做</h2><p>' + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
     "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + wk(esc(D.updated_at)) + "。</p></div>";
