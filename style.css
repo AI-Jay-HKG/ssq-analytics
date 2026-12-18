@@ -126,3 +126,9 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
 details.fold{margin-top:6px}
 details.fold summary{cursor:pointer;color:#1a56db;font-size:.92em;padding:4px 0}
 details.fold summary:hover{text-decoration:underline}
+
+.subnav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;background:var(--bg,#fff)}
+.sub-btn{border:1px solid #c9d4e8;background:#eef3fb;color:#1a56db;border-radius:999px;padding:6px 14px;font-size:.92em;cursor:pointer}
+.sub-btn.active{background:#1a56db;color:#fff;border-color:#1a56db}
+.subpage{display:none}
+.subpage.active{display:block}

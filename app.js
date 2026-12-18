@@ -88,9 +88,27 @@
     return '<ul class="check-list">' + lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
 
+  function subPages(id, pages) {
+    var el = document.getElementById(id);
+    el.innerHTML = '<div class="subnav">' + pages.map(function (p, i) {
+      return '<button type="button" class="sub-btn' + (i === 0 ? " active" : "") + '" data-sub="' + i + '">' + p.label + "</button>";
+    }).join("") + "</div>" + pages.map(function (p, i) {
+      return '<div class="subpage' + (i === 0 ? " active" : "") + '" data-subpage="' + i + '">' +
+        (p.intro ? '<p class="tab-intro">' + p.intro + "</p>" : "") + p.html + "</div>";
+    }).join("");
+    el.querySelectorAll(".sub-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        el.querySelectorAll(".sub-btn").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        el.querySelectorAll(".subpage").forEach(function (x) { x.classList.toggle("active", x.dataset.subpage === b.dataset.sub); });
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+
   // ---------- Tab 1: 下一期推介 / Tab 2: 覆盤 ----------
   var picksHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>" +
-    '<p class="tab-intro">呢頁只睇下一期四組推介；過往每期成績喺「覆盤」頁，揀號方法喺「方法說明」頁。</p>';
+    '<p class="tab-intro">呢頁只睇下一期四組推介；揀號方法喺上面「揀號方法」，過往成績喺「覆盤」頁。</p>';
   picksHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
   var searchInfo = (gen.generation && gen.generation.search) || gen.search || {};
   var candCounts = searchInfo.candidate_counts || {};
@@ -129,7 +147,7 @@
   if (gbc) {
     picksHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
       "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong>（範圍：" + esc(gbc.scope || "") + "）</p>" +
-      '<p class="muted">詳細檢視理由喺「覆盤」頁嘅「結構檢視（開獎前基準）」卡。</p></div>';
+      '<p class="muted">詳細檢視理由喺上面「揀號方法」嘅「結構檢視（開獎前基準）」卡。</p></div>';
   }
 
   var prop = D.pending_direction_proposal;
@@ -138,7 +156,16 @@
       "</p><p>未經批准，維持現行版本。換唔換新方向？</p></div>";
   }
 
-  var reviewHtml = '<p class="tab-intro">呢頁睇過往每期覆盤同累計成績；下一期推介喺「下一期推介」頁。</p>';
+  var def = D.definitions || {};
+  var picksMethod = '<div class="card"><h2>四組點揀（框架定義）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p></div>";
+  if (gbc) {
+    picksMethod += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
+      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
+      "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
+      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
+  }
+
+  var reviewHtml = "";
   // Reviews
   var reviewsHtml = (D.reviews || []).slice().reverse().map(function (r, ri) {
     var res = r.results || {};
@@ -156,39 +183,36 @@
     }
     return '<div class="card"><details class="fold"><summary>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</summary>" + body + "</details></div>";
   }).join("");
-  reviewHtml += reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
+  var reviewListHtml = reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
 
-  reviewHtml += '<div class="card"><h2>累計 vs 理論期望</h2><div class="big-stats">' +
+  var reviewCumHtml = '<div class="card"><h2>累計 vs 理論期望</h2><div class="big-stats">' +
     '<div class="stat"><div class="v">' + (cum.issues_reviewed || 0) + '</div><div class="k">已覆盤期數</div></div>' +
     '<div class="stat"><div class="v">' + (cum.total_red_hits || 0) + '</div><div class="k">紅球命中（期望 4.3636/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.blue_hits || 0) + '</div><div class="k">藍球命中（期望 0.25/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數（期望 0.268/期）</div></div>' +
     "</div></div>";
 
-  if (gbc) {
-    reviewHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
-      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
-      "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
-      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
-  }
-
   var gov = D.governance || {};
-  var methodHtml = '<p class="tab-intro">呢頁講揀號方法同覆盤規則；想睇號碼去「下一期推介」頁，想睇成績去「覆盤」頁。</p>';
-  methodHtml += '<div class="card"><h2>結構檢視管治</h2>' +
+  var reviewRules = '<div class="card"><h2>結構檢視管治</h2>' +
     "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
     "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
 
-  var def = D.definitions || {};
-  methodHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
+  reviewRules += '<div class="card"><h2>覆盤點做</h2><p>' + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
     "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + esc(D.updated_at) + "。</p></div>";
-  document.getElementById("method-content").innerHTML = methodHtml;
 
   var recent30Html = '<div class="card"><h2>最近 30 期開獎</h2>' + (D.recent30 || []).map(function (d) {
     return '<div class="recent-row"><span class="recent-meta">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</span>" +
       '<span class="recent-balls">' + (d.reds || []).map(function (n) { return smallBall(n); }).join("") + smallBall(d.blue, true) + "</span></div>";
   }).join("") + "</div>";
-  document.getElementById("picks-content").innerHTML = picksHtml;
-  document.getElementById("review-content").innerHTML = reviewHtml;
+  subPages("picks-content", [
+    { label: "四組推介", intro: "下一期四組號碼喺呢度；每組撳「點解揀呢組」睇合規檢查同框架分。", html: picksHtml },
+    { label: "揀號方法", intro: "四組點樣按框架細則推算，同開獎前結構檢視基準。", html: picksMethod }
+  ]);
+  subPages("review-content", [
+    { label: "逐期覆盤", intro: "每期開獎後逐組命中同結構檢視；最新一期展開，舊期數撳標題展開。", html: reviewListHtml },
+    { label: "累計成績", intro: "累計命中同理論期望對照；貼近理論即係同隨機冇分別。", html: reviewCumHtml },
+    { label: "管治規則", intro: "覆盤點做、幾時先會建議改方向；未經批准唔會自行改版。", html: reviewRules }
+  ]);
 
   // ---------- Tab 2: 統計 ----------
   function barRow(label, value, max, suffix, cls) {
@@ -234,8 +258,7 @@
     var list = zd.map(function (c, i) { return { range: i + " 個", count: c }; });
     return "<h4>" + labels[zi] + "</h4>" + distBars(list);
   }).join("");
-  document.getElementById("stats-content").innerHTML =
-    '<div class="card"><h2>點睇呢啲數字</h2>' +
+  var statsOverview = '<div class="card"><h2>點睇呢啲數字</h2>' +
     "<p><strong>遺漏</strong>：嗰個號碼已經幾多期冇出過。遺漏長唔代表「到期」會出，每期獨立隨機。</p>" +
     "<p><strong>近50／近100</strong>：最近 50／100 期出過幾多次，睇近期熱唔熱。</p>" +
     "<p><strong>和值</strong>：6 個紅球加埋嘅總和；<strong>跨度</strong>：最大紅球減最小紅球。兩個都只係形容組合形狀，唔影響中獎機會。</p>" +
@@ -249,16 +272,25 @@
     '</div><div><h3>遺漏較長紅球</h3>' +
     (st.red_longest_omission || []).slice(0, 6).map(function (x) { return "<p>" + smallBall(x[0]) + " " + x[1] + " 期</p>"; }).join("") +
     "</div></div><p class='muted'>活躍唔代表會延續，遺漏長唔代表到期；每期獨立隨機。</p></div>" +
-    '<div class="card"><h2>紅球頻率 / 近50 / 近100 / 遺漏</h2>' + sortBtns("sort-red") + '<div id="red-table">' + numTable(st.reds || [], false, "num") + "</div></div>" +
-    '<div class="card"><h2>藍球頻率 / 近50 / 近100 / 遺漏</h2>' + sortBtns("sort-blue") + '<div id="blue-table">' + numTable(st.blues || [], true, "num") + "</div></div>" +
-    '<div class="card"><h2>結構分布</h2><h3>和值分布</h3>' + distBars(dist.sum || []) +
+    "";
+  var statsRed = '<div class="card"><h2>紅球頻率 / 近50 / 近100 / 遺漏</h2>' + sortBtns("sort-red") + '<div id="red-table">' + numTable(st.reds || [], false, "num") + "</div></div>";
+  var statsBlue = '<div class="card"><h2>藍球頻率 / 近50 / 近100 / 遺漏</h2>' + sortBtns("sort-blue") + '<div id="blue-table">' + numTable(st.blues || [], true, "num") + "</div></div>";
+  var statsDist = '<div class="card"><h2>結構分布</h2><h3>和值分布</h3>' + distBars(dist.sum || []) +
     "<h3>跨度分布</h3>" + distBars(dist.span || []) +
     "<h3>奇數個數分布</h3>" + oddBars +
-    "<h3>三區分布（每區紅球個數）</h3>" + zoneBars + "</div>" +
-    '<div class="card"><h2>紅球配對共現（最高 12 對）</h2><div class="pair-grid">' +
+    "<h3>三區分布（每區紅球個數）</h3>" + zoneBars + "</div>";
+  var statsPairs = '<div class="card"><h2>紅球配對共現（最高 12 對）</h2><div class="pair-grid">' +
     (st.pairs_top12 || []).map(function (x) {
       return '<div class="pair-cell">' + smallBall(x.pair[0]) + smallBall(x.pair[1]) + " " + x.count + " 次</div>";
-    }).join("") + "</div><p class='muted'>共現次數高只係隨機波動，唔構成選號優勢。</p></div>" + recent30Html;
+    }).join("") + "</div><p class='muted'>共現次數高只係隨機波動，唔構成選號優勢。</p></div>";
+  subPages("stats-content", [
+    { label: "總覽", intro: "先睇點解讀呢啲數字，同隨機性一致性檢查結論。", html: statsOverview },
+    { label: "紅球", intro: "每個紅球出現次數、近50/近100 同遺漏期數，可排序。", html: statsRed },
+    { label: "藍球", intro: "每個藍球出現次數、近50/近100 同遺漏期數，可排序。", html: statsBlue },
+    { label: "結構分布", intro: "和值、跨度、奇偶、三區嘅歷史分布形狀。", html: statsDist },
+    { label: "配對共現", intro: "邊啲紅球成日一齊出；共現高只係隨機波動。", html: statsPairs },
+    { label: "最近開獎", intro: "最近 30 期開獎號碼一覽。", html: recent30Html }
+  ]);
   function wireSort(btnId, tableId, items, blue) {
     var box = document.getElementById(btnId);
     if (!box) return;
@@ -401,13 +433,12 @@
     return "<tr><td>" + names[k] + "</td><td class='num'>" + cell(s.avg_red_hits) + "</td><td class='num'>" + cell(s.blue_hit_rate) +
       "</td><td class='num'>" + cell(s.any_prize_rate) + "</td><td class='num'>" + cell(s.red_ge3_rate) + "</td></tr>";
   }).join("");
-  document.getElementById("backtest-content").innerHTML =
-    '<div class="card"><h2>v1 回測：最近 300 期 expanding window（' + esc((bt.window || {}).from_issue || "") + "–" + esc((bt.window || {}).to_issue || "") + "）</h2>" +
+  var btV1 = '<div class="card"><h2>v1 回測：最近 300 期 expanding window（' + esc((bt.window || {}).from_issue || "") + "–" + esc((bt.window || {}).to_issue || "") + "）</h2>" +
     "<p>方法：每期只用之前嘅數據生成四組，再同當期開獎對照；括號內為標準誤。理論值：平均紅球命中 1.0909、藍球命中率 0.0625、任意獎級率 0.0671。</p>" +
     '<div class="table-scroll"><table><tr><th>組別</th><th class="num">平均紅球命中</th><th class="num">藍球命中率</th><th class="num">任意獎級率</th><th class="num">紅球≥3率</th></tr>' +
     btRows + "</table></div>" +
-    "<p>結論：四組全部喺理論值噪音範圍內，冇可靠優勢。C 組任意獎級率偏高只屬多重比較噪音（差距約 1.56 個標準誤，唔足以證明優勢）。</p></div>" +
-    (function () {
+    "<p>結論：四組全部喺理論值噪音範圍內，冇可靠優勢。C 組任意獎級率偏高只屬多重比較噪音（差距約 1.56 個標準誤，唔足以證明優勢）。</p></div>";
+  var btV2 = (function () {
       var sc = bt.scored_comparison_2026_12_16;
       if (!sc) return "";
       var at = sc.avg_total_red_hits_per_draw || {};
@@ -422,6 +453,10 @@
         "</table></div>" +
         "<p>命中差距喺噪音範圍（配對差 z −0.80），兩版中獎期望冇可靠分別，唔聲稱 v2 中獎機會高啲；v2 價值係號碼名副其實係框架最高分、重跑必得同一答案、冇生成失敗。</p></div>";
     })();
+  subPages("backtest-content", [
+    { label: "v1 回測", intro: "舊抽樣版 300 期回測：四組表現同理論值對照。", html: btV1 },
+    { label: "v2 對比", intro: "現行評分版同 v1 嘅 300 期配對比較。", html: btV2 || '<div class="card"><p>未有 v2 對照數據。</p></div>' }
+  ]);
 
   // ---------- Tab 5: 對獎預算 ----------
   var FIXED = { 3: 3000, 4: 200, 5: 10, 6: 5 };
@@ -441,8 +476,7 @@
         return '<button type="button" class="pick-btn ' + cls + '" data-n="' + (i + 1) + '">' + pad(i + 1) + "</button>";
       }).join("") + "</div>";
   }
-  document.getElementById("prize-content").innerHTML =
-    '<div class="card"><h2>對獎</h2>' +
+  var prizeCheck = '<div class="card"><h2>對獎</h2>' +
     "<p>開獎紅球（揀 6 個）：</p>" + pickerHtml("win-reds", 33, "red-pick") +
     "<p>開獎藍球（揀 1 個）：</p>" + pickerHtml("win-blues", 16, "blue-pick") +
     "<hr><p>投注紅球（揀 6 個）：</p>" + pickerHtml("bet-reds", 33, "red-pick") +
@@ -451,8 +485,8 @@
     '<button type="button" id="prize-load" class="action-btn">載入 ' + esc(D.pending_issue || "") + " 四組</button>" +
     '<button type="button" id="prize-clear" class="action-btn">清除全部</button></div>' +
     '<div id="prize-result"></div>' +
-    "<p class='muted'>固定獎金：三等 ¥3,000、四等 ¥200、五等 ¥10、六等 ¥5；一、二等浮動獎金未核實。</p></div>" +
-    '<div class="card"><h2>實際購買紀錄</h2>' +
+    "<p class='muted'>固定獎金：三等 ¥3,000、四等 ¥200、五等 ¥10、六等 ¥5；一、二等浮動獎金未核實。</p></div>";
+  var prizeBudget = '<div class="card"><h2>實際購買紀錄</h2>' +
     "<p>實際購買紀錄只存你部機嘅瀏覽器，唔會上傳。</p>" +
     '<div class="controls"><label>期號 <input id="act-issue" type="text" value="' + esc(D.pending_issue || "") + '"></label>' +
     '<label>實際金額 ¥ <input id="act-amount" type="number" step="0.01" min="0"></label>' +
@@ -460,6 +494,10 @@
     '<button type="button" id="act-add" class="action-btn">記錄實際購買</button></div>' +
     '<div id="act-list"></div>' +
     "<p>預算紀律：先定預算，輸咗唔追數，唔借錢買。</p></div>";
+  subPages("prize-content", [
+    { label: "對獎", intro: "揀開獎號碼同你嘅投注號碼，即時計獎級；可載入本期四組。", html: prizeCheck },
+    { label: "預算", intro: "記錄你實際買咗幾多；紀錄只存你部機瀏覽器，唔會上傳。", html: prizeBudget }
+  ]);
   function setPicker(gridId, sel, isBlue, single) {
     document.querySelectorAll("#" + gridId + " .pick-btn").forEach(function (b) {
       var n = +b.dataset.n;
