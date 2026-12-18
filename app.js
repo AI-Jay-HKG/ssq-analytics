@@ -1,5 +1,18 @@
 (function () {
   var D = window.SITE_DATA || {};
+  function wk(s) {
+    s = String(s == null ? "" : s);
+    var m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return s;
+    var names = ["日", "一", "二", "三", "四", "五", "六"];
+    var wd = null;
+    if (/T\d{2}:\d{2}/.test(s)) {
+      var t = new Date(s);
+      if (!isNaN(t)) wd = names[new Date(t.getTime() + 8 * 3600 * 1000).getUTCDay()];
+    }
+    if (wd == null) wd = names[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+    return s.replace(m[0], m[0] + "（星期" + wd + "）");
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -23,10 +36,10 @@
   document.getElementById("site-title").textContent = D.site_title || "雙色球量化分析系統";
   document.getElementById("site-subtitle").textContent = D.site_subtitle || "SSQ Analytics";
   document.getElementById("framework-badge").textContent = "框架 " + (D.framework_version || "");
-  document.getElementById("updated-at").textContent = "數據更新：" + (D.updated_at || "");
+  document.getElementById("updated-at").textContent = "數據更新：" + wk(D.updated_at || "");
   var latest = (D.latest_draws || [])[0] || {};
   document.getElementById("latest-line").innerHTML =
-    "最新一期：第 " + esc(latest.issue || "—") + " 期 · " + esc(latest.date || "") + " · 紅球 " +
+    "最新一期：第 " + esc(latest.issue || "—") + " 期 · " + wk(esc(latest.date || "")) + " · 紅球 " +
     (latest.reds || []).map(pad).join(" ") + " + 藍 " + pad(latest.blue || 0) +
     " · 共 " + ((D.stats || {}).draws || 0) + " 期 · 框架 " + esc(D.framework_version || "SSQ v2");
 
@@ -109,7 +122,7 @@
   // ---------- Tab 1: 下一期推介 / Tab 2: 覆盤 ----------
   var picksHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>" +
     '<p class="tab-intro">呢頁只睇下一期四組推介；揀號方法喺上面「揀號方法」，過往成績喺「覆盤」頁。</p>';
-  picksHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
+  picksHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + wk(esc(D.pending_date || "")) + " 21:15 開獎</h2>";
   var searchInfo = (gen.generation && gen.generation.search) || gen.search || {};
   var candCounts = searchInfo.candidate_counts || {};
   picksHtml += ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
@@ -160,7 +173,7 @@
   var picksMethod = '<div class="card"><h2>四組點揀（框架定義）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p></div>";
   if (gbc) {
     picksMethod += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
-      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
+      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + wk(esc(gbc.checked_at || "")) + "</p>" +
       "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
       '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
   }
@@ -177,11 +190,11 @@
     var src = (r.sources || []).map(function (s) { return esc(s.name || ""); }).filter(Boolean).join("、");
     var body = "<p>開獎號碼：</p>" + balls(r.winning_reds, r.winning_blue) + rows +
       (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + esc(r.structural_conclusion) + "</p>" : "") +
-      "<p class='muted'>來源：" + src + " · 覆盤時間：" + esc(r.reviewed_at || "") + "</p>";
+      "<p class='muted'>來源：" + src + " · 覆盤時間：" + wk(esc(r.reviewed_at || "")) + "</p>";
     if (ri === 0) {
-      return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</h2>" + body + "</div>";
+      return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + wk(esc(r.draw_date || "")) + "）</h2>" + body + "</div>";
     }
-    return '<div class="card"><details class="fold"><summary>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</summary>" + body + "</details></div>";
+    return '<div class="card"><details class="fold"><summary>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + wk(esc(r.draw_date || "")) + "）</summary>" + body + "</details></div>";
   }).join("");
   var reviewListHtml = reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
 
@@ -198,10 +211,10 @@
     "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
 
   reviewRules += '<div class="card"><h2>覆盤點做</h2><p>' + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
-    "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + esc(D.updated_at) + "。</p></div>";
+    "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + wk(esc(D.updated_at)) + "。</p></div>";
 
   var recent30Html = '<div class="card"><h2>最近 30 期開獎</h2>' + (D.recent30 || []).map(function (d) {
-    return '<div class="recent-row"><span class="recent-meta">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</span>" +
+    return '<div class="recent-row"><span class="recent-meta">第 ' + esc(d.issue) + " 期 · " + wk(esc(d.date)) + "</span>" +
       '<span class="recent-balls">' + (d.reds || []).map(function (n) { return smallBall(n); }).join("") + smallBall(d.blue, true) + "</span></div>";
   }).join("") + "</div>";
   subPages("picks-content", [
