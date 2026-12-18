@@ -88,12 +88,12 @@
     return '<ul class="check-list">' + lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
 
-  // ---------- Tab 1: 推介覆盤 ----------
-  var mainHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>";
-  mainHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
+  // ---------- Tab 1: 下一期推介 / Tab 2: 覆盤 ----------
+  var picksHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>";
+  picksHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
   var searchInfo = (gen.generation && gen.generation.search) || gen.search || {};
   var candCounts = searchInfo.candidate_counts || {};
-  mainHtml += ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
+  picksHtml += ["A", "B", "C", "D"].filter(function (k) { return sets[k]; }).map(function (k) {
     var pass = checks[k] && checks[k].pass;
     var s = sets[k];
     var extra = "";
@@ -118,14 +118,14 @@
       (cross.total_score != null ? "；框架總分 " + cross.total_score : "") +
       (cross.total_scaled_exact != null ? "；總縮放分 " + Number(cross.total_scaled_exact).toLocaleString() + "（scale " + Number(cross.scale || 0).toLocaleString() + "，等於證明最高分）" : "") +
       (searchInfo.search_nodes != null ? "；搜尋節點 " + Number(searchInfo.search_nodes).toLocaleString() : "");
-  mainHtml += "<p>跨組檢查：distinct 紅球 " + (cross.distinct_reds || "—") + "（需 ≥20）、藍球不同 " + (cross.distinct_blues || "—") +
+  picksHtml += "<p>跨組檢查：distinct 紅球 " + (cross.distinct_reds || "—") + "（需 ≥20）、藍球不同 " + (cross.distinct_blues || "—") +
     " 個、最大兩兩重疊 " + (cross.max_pairwise_red_overlap != null ? cross.max_pairwise_red_overlap : "—") +
     "（需 ≤1）；" + genMethod + "，基準至第 " +
     esc(gen.based_on_latest_issue || "") + " 期，共 " + (gen.draws_used || st.draws || "") + " 期。</p></div>";
 
   var gbc = D.governance_baseline_check;
   if (gbc) {
-    mainHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
+    picksHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
       "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
       "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
       '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
@@ -133,15 +133,11 @@
 
   var prop = D.pending_direction_proposal;
   if (prop) {
-    mainHtml += '<div class="card proposal"><h2>優化建議（待你決定）</h2><p>' + esc(JSON.stringify(prop)) +
+    picksHtml += '<div class="card proposal"><h2>優化建議（待你決定）</h2><p>' + esc(JSON.stringify(prop)) +
       "</p><p>未經批准，維持現行版本。換唔換新方向？</p></div>";
   }
 
-  var gov = D.governance || {};
-  mainHtml += '<div class="card"><h2>結構檢視管治</h2>' +
-    "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
-    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
-
+  var reviewHtml = "";
   // Reviews
   var reviewsHtml = (D.reviews || []).slice().reverse().map(function (r) {
     var res = r.results || {};
@@ -156,24 +152,30 @@
       (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + esc(r.structural_conclusion) + "</p>" : "") +
       "<p class='muted'>來源：" + src + " · 覆盤時間：" + esc(r.reviewed_at || "") + "</p></div>";
   }).join("");
-  mainHtml += reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
+  reviewHtml += reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
 
-  mainHtml += '<div class="card"><h2>累計 vs 理論期望</h2><div class="big-stats">' +
+  reviewHtml += '<div class="card"><h2>累計 vs 理論期望</h2><div class="big-stats">' +
     '<div class="stat"><div class="v">' + (cum.issues_reviewed || 0) + '</div><div class="k">已覆盤期數</div></div>' +
     '<div class="stat"><div class="v">' + (cum.total_red_hits || 0) + '</div><div class="k">紅球命中（期望 4.3636/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.blue_hits || 0) + '</div><div class="k">藍球命中（期望 0.25/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數（期望 0.268/期）</div></div>' +
     "</div></div>";
 
+  var gov = D.governance || {};
+  reviewHtml += '<div class="card"><h2>結構檢視管治</h2>' +
+    "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
+    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
+
   var def = D.definitions || {};
-  mainHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
+  reviewHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
     "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + esc(D.updated_at) + "。</p></div>";
 
-  mainHtml += '<div class="card"><h2>最近 30 期</h2>' + (D.recent30 || []).map(function (d) {
+  reviewHtml += '<div class="card"><h2>最近 30 期</h2>' + (D.recent30 || []).map(function (d) {
     return '<div class="recent-row"><span class="recent-meta">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</span>" +
       '<span class="recent-balls">' + (d.reds || []).map(function (n) { return smallBall(n); }).join("") + smallBall(d.blue, true) + "</span></div>";
   }).join("") + "</div>";
-  document.getElementById("main-content").innerHTML = mainHtml;
+  document.getElementById("picks-content").innerHTML = picksHtml;
+  document.getElementById("review-content").innerHTML = reviewHtml;
 
   // ---------- Tab 2: 統計 ----------
   function barRow(label, value, max, suffix, cls) {
