@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-17 22:27 HKT",
+ "updated_at": "2026-12-18 09:47 HKT",
  "framework_version": "SSQ v2（26146 起）",
  "version_approval": {
   "approved_version": "ssq-v2",
@@ -888,10 +888,48 @@ window.SITE_DATA = {
     "name": "中國福利彩票 cwl.gov.cn（官方，優先）",
     "url": "https://www.cwl.gov.cn/",
     "status": "被网宿云安全平台封鎖（首頁同雙色球頁兩入口、等候/重載/更換瀏覽環境後仍封鎖），未能取得官方公告對照；搜尋未找到已索引的2026145官方公告頁，待封鎖解除後覆核"
+   },
+   {
+    "name": "中國福利彩票 cwl.gov.cn（官方，2026-12-18 覆核）",
+    "url": "https://www.cwl.gov.cn/ygkj/ssq/kjgg/",
+    "status": "2026-12-18 09:17–09:45 HKT 覆核仍被网宿云安全平台封鎖：首頁、/ygkj/ssq/kjgg/、/ygkj/wqkjgg/、/ygkj/ssq/ydjzjmx/ 多入口，等候最長600秒、重載、更換瀏覽環境（一次成功更換後仍封鎖，其後因暫無新瀏覽器可用被拒）均返回同一封鎖頁「网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...」，頁面無任何控件，未能取得2026145官方公告",
+    "checked_at": "2026-12-18T09:45:00+08:00"
+   },
+   {
+    "name": "新浪開獎新聞（2026-12-18 覆核補充）",
+    "url": "https://sports.sina.com.cn/l/2026-12-17/doc-inkenfcw6879522.shtml",
+    "issue": "2026145",
+    "reds": [
+     4,
+     9,
+     10,
+     14,
+     22,
+     32
+    ],
+    "blue": 10,
+    "date": "2026-12-17",
+    "prize_fields": "12億大派奖第18期：一等獎90注單注111萬餘元（觸發封頂，歷史最低）；二等獎467注單注4.7萬餘元，其中357注二等獎特別獎加獎5.6萬餘元（派獎後10.3萬餘元）；六等獎翻番獎625萬餘注每注加獎5元；銷量4.02億餘元；獎池餘額12.83億餘元；二等特別獎派完，26146起僅六等翻番獎（餘額119,386,680元）。第三方報道，待官方確認"
+   },
+   {
+    "name": "彩经趋势 caijingqushi.com（2026-12-18 覆核更新）",
+    "url": "https://www.caijingqushi.com/kaijiang/ssq/2026145.html",
+    "issue": "2026145",
+    "reds": [
+     4,
+     9,
+     10,
+     14,
+     22,
+     32
+    ],
+    "blue": 10,
+    "date": "2026-12-17",
+    "prize_fields": "2026-12-18 09:18 HKT 頁面：一等獎90注×1,111,111元；二等獎467注×47,911元；三等獎3,387注×3,000元；銷量4.03億；獎池12.83億。與新浪新聞注數一致；其四等500元/五等30元與基本獎級（200/10元）不符，唔採用，待官方確認"
    }
   ],
   "sources_agree": true,
-  "official_first_second_prize": "未核實：官方站被封鎖，三個獨立來源至22:15均未公布一、二等獎注數/金額、銷量同獎池；本期四組最高3紅0藍，無任何獎級，不影響計分。官方公布後再補核對。",
+  "official_first_second_prize": "未核實（官方）：2026-12-18 上午覆核，cwl.gov.cn 仍被网宿云安全平台封鎖（首頁、/ygkj/ssq/kjgg/、/ygkj/wqkjgg/、/ygkj/ssq/ydjzjmx/ 多入口，等候最長600秒、重載、更換瀏覽環境均返回同一封鎖頁「网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...」），未能取得 2026145 官方公告逐項核對。第三方來源現已公布並互相一致（待官方確認，唔作官方數字）：開獎號碼紅球04,09,10,14,22,32、藍球10，與 ledger 一致；新浪開獎新聞（12億大派奖第18期）報一等獎90注單注111萬餘元、二等獎467注單注4.7萬餘元（其中357注二等獎特別獎加獎5.6萬餘元，派獎後10.3萬餘元）、六等獎翻番獎625萬餘注、銷量4.02億餘元、獎池餘額12.83億餘元；彩經趨勢列一等90注×1,111,111元、二等467注×47,911元、銷量4.03億、獎池12.83億（其四/五等固定獎金額與基本獎級不符，唔採用）。本期四組最高3紅0藍，按基本獎級及新浪所述派獎結構（二等特別獎、六等翻番）均未達獎級，計分同累計不變；官方公告待封鎖解除後再核，26146 推介不變。",
   "results": {
    "A": {
     "reds": [
@@ -2060,7 +2098,24 @@ window.SITE_DATA = {
    }
   },
   "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項；seed重現驗證通過）；累計3期12注紅球13對理論13.091（z−0.030），逐組|z|≤1.512，喺噪音範圍；200期v2變體配對回測（distinct≥22、C 1.30、B 1.8、D≤1、藍球、跨期分散）均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26146起按已批准ssq-v2生成。",
-  "direction_change": "none"
+  "direction_change": "none",
+  "official_recheck_2026_12_18": {
+   "checked_at": "2026-12-18T09:45:00+08:00",
+   "official_status": "blocked_waf",
+   "official_block_text": "网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...",
+   "official_entries_tried": [
+    "https://www.cwl.gov.cn/",
+    "https://www.cwl.gov.cn/ygkj/ssq/kjgg/",
+    "https://www.cwl.gov.cn/ygkj/wqkjgg/",
+    "https://www.cwl.gov.cn/ygkj/ssq/ydjzjmx/"
+   ],
+   "winning_numbers_match_third_party": true,
+   "third_party_prize_figures_consistent": true,
+   "scoring_changed": false,
+   "cumulative_changed": false,
+   "generation_26146_changed": false,
+   "next_step": "待 cwl.gov.cn 封鎖解除後再核官方公告（一二等獎注數/金額、銷量、獎池確切數字）；在此之前官方數字維持未核實，唔以第三方數字代替"
+  }
  },
  "reviews": [
   {
@@ -3166,10 +3221,48 @@ window.SITE_DATA = {
      "name": "中國福利彩票 cwl.gov.cn（官方，優先）",
      "url": "https://www.cwl.gov.cn/",
      "status": "被网宿云安全平台封鎖（首頁同雙色球頁兩入口、等候/重載/更換瀏覽環境後仍封鎖），未能取得官方公告對照；搜尋未找到已索引的2026145官方公告頁，待封鎖解除後覆核"
+    },
+    {
+     "name": "中國福利彩票 cwl.gov.cn（官方，2026-12-18 覆核）",
+     "url": "https://www.cwl.gov.cn/ygkj/ssq/kjgg/",
+     "status": "2026-12-18 09:17–09:45 HKT 覆核仍被网宿云安全平台封鎖：首頁、/ygkj/ssq/kjgg/、/ygkj/wqkjgg/、/ygkj/ssq/ydjzjmx/ 多入口，等候最長600秒、重載、更換瀏覽環境（一次成功更換後仍封鎖，其後因暫無新瀏覽器可用被拒）均返回同一封鎖頁「网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...」，頁面無任何控件，未能取得2026145官方公告",
+     "checked_at": "2026-12-18T09:45:00+08:00"
+    },
+    {
+     "name": "新浪開獎新聞（2026-12-18 覆核補充）",
+     "url": "https://sports.sina.com.cn/l/2026-12-17/doc-inkenfcw6879522.shtml",
+     "issue": "2026145",
+     "reds": [
+      4,
+      9,
+      10,
+      14,
+      22,
+      32
+     ],
+     "blue": 10,
+     "date": "2026-12-17",
+     "prize_fields": "12億大派奖第18期：一等獎90注單注111萬餘元（觸發封頂，歷史最低）；二等獎467注單注4.7萬餘元，其中357注二等獎特別獎加獎5.6萬餘元（派獎後10.3萬餘元）；六等獎翻番獎625萬餘注每注加獎5元；銷量4.02億餘元；獎池餘額12.83億餘元；二等特別獎派完，26146起僅六等翻番獎（餘額119,386,680元）。第三方報道，待官方確認"
+    },
+    {
+     "name": "彩经趋势 caijingqushi.com（2026-12-18 覆核更新）",
+     "url": "https://www.caijingqushi.com/kaijiang/ssq/2026145.html",
+     "issue": "2026145",
+     "reds": [
+      4,
+      9,
+      10,
+      14,
+      22,
+      32
+     ],
+     "blue": 10,
+     "date": "2026-12-17",
+     "prize_fields": "2026-12-18 09:18 HKT 頁面：一等獎90注×1,111,111元；二等獎467注×47,911元；三等獎3,387注×3,000元；銷量4.03億；獎池12.83億。與新浪新聞注數一致；其四等500元/五等30元與基本獎級（200/10元）不符，唔採用，待官方確認"
     }
    ],
    "sources_agree": true,
-   "official_first_second_prize": "未核實：官方站被封鎖，三個獨立來源至22:15均未公布一、二等獎注數/金額、銷量同獎池；本期四組最高3紅0藍，無任何獎級，不影響計分。官方公布後再補核對。",
+   "official_first_second_prize": "未核實（官方）：2026-12-18 上午覆核，cwl.gov.cn 仍被网宿云安全平台封鎖（首頁、/ygkj/ssq/kjgg/、/ygkj/wqkjgg/、/ygkj/ssq/ydjzjmx/ 多入口，等候最長600秒、重載、更換瀏覽環境均返回同一封鎖頁「网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...」），未能取得 2026145 官方公告逐項核對。第三方來源現已公布並互相一致（待官方確認，唔作官方數字）：開獎號碼紅球04,09,10,14,22,32、藍球10，與 ledger 一致；新浪開獎新聞（12億大派奖第18期）報一等獎90注單注111萬餘元、二等獎467注單注4.7萬餘元（其中357注二等獎特別獎加獎5.6萬餘元，派獎後10.3萬餘元）、六等獎翻番獎625萬餘注、銷量4.02億餘元、獎池餘額12.83億餘元；彩經趨勢列一等90注×1,111,111元、二等467注×47,911元、銷量4.03億、獎池12.83億（其四/五等固定獎金額與基本獎級不符，唔採用）。本期四組最高3紅0藍，按基本獎級及新浪所述派獎結構（二等特別獎、六等翻番）均未達獎級，計分同累計不變；官方公告待封鎖解除後再核，26146 推介不變。",
    "results": {
     "A": {
      "reds": [
@@ -4338,7 +4431,24 @@ window.SITE_DATA = {
     }
    },
    "structural_conclusion": "無需改方向：四組同跨組檢查全部通過v1定義（C貼線+0.303、distinct紅球20貼下限，屬觀察項；seed重現驗證通過）；累計3期12注紅球13對理論13.091（z−0.030），逐組|z|≤1.512，喺噪音範圍；200期v2變體配對回測（distinct≥22、C 1.30、B 1.8、D≤1、藍球、跨期分散）均未顯示超出噪音嘅改善；數據完整性正常，派獎屬臨時推廣唔令舊設定不適用。26146起按已批准ssq-v2生成。",
-   "direction_change": "none"
+   "direction_change": "none",
+   "official_recheck_2026_12_18": {
+    "checked_at": "2026-12-18T09:45:00+08:00",
+    "official_status": "blocked_waf",
+    "official_block_text": "网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...",
+    "official_entries_tried": [
+     "https://www.cwl.gov.cn/",
+     "https://www.cwl.gov.cn/ygkj/ssq/kjgg/",
+     "https://www.cwl.gov.cn/ygkj/wqkjgg/",
+     "https://www.cwl.gov.cn/ygkj/ssq/ydjzjmx/"
+    ],
+    "winning_numbers_match_third_party": true,
+    "third_party_prize_figures_consistent": true,
+    "scoring_changed": false,
+    "cumulative_changed": false,
+    "generation_26146_changed": false,
+    "next_step": "待 cwl.gov.cn 封鎖解除後再核官方公告（一二等獎注數/金額、銷量、獎池確切數字）；在此之前官方數字維持未核實，唔以第三方數字代替"
+   }
   }
  ],
  "backtest": {
