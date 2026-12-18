@@ -95,8 +95,8 @@ def stats(rows):
     bom_sorted = sorted(bom.values())
     return {
         "draws": n,
-        "red_chi_square_df32": round(rchi, 1),
-        "blue_chi_square_df15": round(bchi, 1),
+        "red_chi_square_df32": round(rchi, 2),
+        "blue_chi_square_df15": round(bchi, 2),
         "reds": [{"n": i, "count": rfreq[i], "omission": rom[i], "last50": r50[i], "last100": r100[i]} for i in range(1, 34)],
         "blues": [{"n": i, "count": bfreq[i], "omission": bom[i], "last50": b50[i], "last100": b100[i]} for i in range(1, 17)],
         "red_hottest": sorted(rfreq.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
@@ -104,11 +104,11 @@ def stats(rows):
         "red_longest_omission": sorted(rom.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
         "blue_longest_omission": sorted(bom.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
         "red_last50_top6": sorted(r50.items(), key=lambda kv: (-kv[1], kv[0]))[:6],
-        "sum_mean": round(sum(sums) / n, 1) if n else 0,
+        "sum_mean": round(sum(sums) / n, 3) if n else 0,
         "sum_median": pct(0.5),
         "sum_p10": pct(0.1),
         "sum_p90": pct(0.9),
-        "span_mean": round(sum(spans) / n, 1) if n else 0,
+        "span_mean": round(sum(spans) / n, 3) if n else 0,
         "avg_red_omission": round(sum(rom.values()) / 33, 3),
         "avg_red_last50": round(sum(r50.values()) / 33, 3),
         "avg_blue_omission": round(sum(bom.values()) / 16, 3),
@@ -174,8 +174,11 @@ def main():
     # measurement, but they must never reach the public payload.
     def strip_paper_amounts(obj):
         if isinstance(obj, dict):
+            # actual_purchase is the user's private purchase record; it must
+            # never reach the public payload even if a future ledger entry
+            # carries a real amount or note (2026-12-18 debug hardening).
             return {k: strip_paper_amounts(v) for k, v in obj.items()
-                    if not k.startswith("paper_")}
+                    if not k.startswith("paper_") and k != "actual_purchase"}
         if isinstance(obj, list):
             return [strip_paper_amounts(v) for v in obj]
         if isinstance(obj, str):
@@ -213,7 +216,7 @@ def main():
             "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
             "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",
             "theory": "理論值：每組每期紅球命中 1.0909、藍球 0.0625、任何獎項 0.0671；四組合計紅球 4.3636。",
-            "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 906,192 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。",
+            "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 1,107,568 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。",
         },
     }
     # Final sweep over the whole payload (generation/reviews/governance

@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "雙色球量化分析系統",
  "site_subtitle": "SSQ Analytics",
- "updated_at": "2026-12-18 09:47 HKT",
+ "updated_at": "2026-12-18 11:58 HKT",
  "framework_version": "SSQ v2（26146 起）",
  "version_approval": {
   "approved_version": "ssq-v2",
@@ -10,7 +10,7 @@ window.SITE_DATA = {
   "approved_by_user_quote": "換雙色球評分版，26146 生效",
   "formula_version": "ssq-v2-scored-1",
   "generation": "engine_ssq_scored.make_sets_scored(engine_ssq.load_draws())",
-  "change_scope": "generation method only: exhaustive scoring of all 906,192 red combinations with v1 thresholds and v1 score formulas (exact scaled arithmetic), proven global optimum quadruple, lexicographic tie-break, no randomness, no seed. Strategy thresholds, score formulas, cross-set rules, blue rules, statistics, review and governance rules unchanged.",
+  "change_scope": "generation method only: exhaustive scoring of all 1,107,568 red combinations with v1 thresholds and v1 score formulas (exact scaled arithmetic), proven global optimum quadruple, lexicographic tie-break, no randomness, no seed. Strategy thresholds, score formulas, cross-set rules, blue rules, statistics, review and governance rules unchanged.",
   "backtest_basis": {
    "window": "300 draws 2024147-2026144 expanding window; paired subset 296 (v1 failed to generate in 4)",
    "avg_total_red_hits_per_draw": {
@@ -34,7 +34,8 @@ window.SITE_DATA = {
    "honesty": "hit-rate difference is noise; no win-probability edge claimed for either version"
   },
   "previous_version": "ssq-v1 (26143-26145; 26145 issued under v1 and reviewed under v1)",
-  "known_character": "higher cross-draw repetition (same set as previous draw: A 41%, B 26%, C 38%, D 55% in backtest) and distinct reds near the 20 floor (mean 20.26 vs v1 20.53); neither affects win probability"
+  "known_character": "higher cross-draw repetition (same set as previous draw: A 41%, B 26%, C 38%, D 55% in backtest) and distinct reds near the 20 floor (mean 20.26 vs v1 20.53); neither affects win probability",
+  "change_scope_correction": "2026-12-18 debug: red-combination total corrected 906,192 -> 1,107,568 (=C(33,6)); engine always enumerated C(33,6), picks and proofs unaffected."
  },
  "cumulative_by_version": {
   "ssq-v1": {
@@ -818,8 +819,7 @@ window.SITE_DATA = {
     "same_as_26145": false,
     "red_overlap_with_26145_same_strategy": 4
    }
-  },
-  "actual_purchase": "用戶未報告實際購買"
+  }
  },
  "latest_review": {
   "issue": "26145",
@@ -1006,7 +1006,6 @@ window.SITE_DATA = {
     "floating_prize_cny": null
    }
   },
-  "actual_purchase": "用戶未報告實際購買",
   "cumulative": {
    "issues_reviewed": 3,
    "tickets": 12,
@@ -2264,7 +2263,6 @@ window.SITE_DATA = {
      "floating_prize_cny": null
     }
    },
-   "actual_purchase": "用戶未報告實際購買",
    "cumulative": {
     "issues_reviewed": 1,
     "tickets": 4,
@@ -2686,7 +2684,6 @@ window.SITE_DATA = {
      "floating_prize_cny": null
     }
    },
-   "actual_purchase": "用戶未報告實際購買",
    "cumulative": {
     "issues_reviewed": 2,
     "tickets": 8,
@@ -3339,7 +3336,6 @@ window.SITE_DATA = {
      "floating_prize_cny": null
     }
    },
-   "actual_purchase": "用戶未報告實際購買",
    "cumulative": {
     "issues_reviewed": 3,
     "tickets": 12,
@@ -4629,8 +4625,8 @@ window.SITE_DATA = {
  },
  "stats": {
   "draws": 3542,
-  "red_chi_square_df32": 46.9,
-  "blue_chi_square_df15": 8.2,
+  "red_chi_square_df32": 46.91,
+  "blue_chi_square_df15": 8.19,
   "reds": [
    {
     "n": 1,
@@ -5140,11 +5136,11 @@ window.SITE_DATA = {
     12
    ]
   ],
-  "sum_mean": 101.0,
+  "sum_mean": 100.992,
   "sum_median": 101,
   "sum_p10": 74,
   "sum_p90": 128,
-  "span_mean": 24.3,
+  "span_mean": 24.257,
   "avg_red_omission": 3.909,
   "avg_red_last50": 9.091,
   "avg_blue_omission": 15.062,
@@ -6070,6 +6066,6 @@ window.SITE_DATA = {
   "sets": "每期四組（紅球 6/33 + 藍球 1/16）：A 均衡型（奇偶 3、總和 85–120、三區各有、跨度 ≥18）、B 遺漏型（平均遺漏達門檻、含遺漏首 8、藍球遺漏高）、C 近熱型（近 50 期平均達門檻、含近熱首 10、藍球近熱）、D 避熱門型（熱門度低、含大號、藍球避開熱門）；跨組每對重疊 ≤1、合共 ≥20 個不同紅球、四個不同藍球。",
   "review": "每期開獎後覆盤：逐組紅球命中同藍球、獎項、累計命中對理論值（每組每期紅球 1.0909、藍球 0.0625）、各組結構合規檢查（連達標邊際）、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",
   "theory": "理論值：每組每期紅球命中 1.0909、藍球 0.0625、任何獎項 0.0671；四組合計紅球 4.3636。",
-  "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 906,192 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。"
+  "generation": "生成方法：26145 及之前用 SSQ v1（種子隨機抽樣，抽中候選入面揀最高分）；26146 起用 SSQ v2 純框架評分——枚舉全部 1,107,568 個紅球組合，逐一按同一套門檻同評分公式計分，揀證明到嘅全球最高總分四組，完全冇隨機成分、冇種子，重跑必得同一答案。門檻、評分公式、跨組規則、藍球規則同 v1 完全相同，v2 只改「點揀」。300 期配對回測：兩版命中差距喺噪音範圍（z −0.80），v2 框架總分每期必高過 v1 而且冇生成失敗。v2 已知性格：相鄰期號碼重複率高、distinct 紅球貼近下限 20，唔影響中獎概率。"
  }
 };

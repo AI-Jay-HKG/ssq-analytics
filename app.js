@@ -2,16 +2,21 @@
   var D = window.SITE_DATA || {};
   function wk(s) {
     s = String(s == null ? "" : s);
-    var m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
-    if (!m) return s;
     var names = ["日", "一", "二", "三", "四", "五", "六"];
-    var wd = null;
-    if (/T\d{2}:\d{2}/.test(s)) {
-      var t = new Date(s);
-      if (!isNaN(t)) wd = names[new Date(t.getTime() + 8 * 3600 * 1000).getUTCDay()];
-    }
-    if (wd == null) wd = names[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
-    return s.replace(m[0], m[0] + "（星期" + wd + "）");
+    // Annotate EVERY YYYY-MM-DD in the string (a string can carry several
+    // dates, e.g. source names); each gets its own weekday. ISO timestamps
+    // use the Hong Kong weekday of the instant; bare dates use the date.
+    return s.replace(/(\d{4})-(\d{2})-(\d{2})/g, function (m, y, mo, d, offset) {
+      var rest = s.slice(offset + m.length);
+      var wd = null;
+      var tm = rest.match(/^T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/);
+      if (tm) {
+        var t = new Date(m + tm[0]);
+        if (!isNaN(t)) wd = names[new Date(t.getTime() + 8 * 3600 * 1000).getUTCDay()];
+      }
+      if (wd == null) wd = names[new Date(Date.UTC(+y, +mo - 1, +d)).getUTCDay()];
+      return m + "（星期" + wd + "）";
+    });
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -80,15 +85,22 @@
       lines.push("三區 " + (m.zones || []).join("-") + "（每區 1–3）");
       lines.push("跨度 " + m.span + "（需 ≥18）");
       lines.push("連號對 " + m.consecutive_pairs + "、最大連號 " + m.max_run + "（需 ≤1 對、無三連）");
-      lines.push("藍球遺漏 " + m.blue_omission);
+      lines.push("藍球遺漏 " + m.blue_omission + (st.avg_blue_omission != null ? "（需 ≤平均+4 = " + (st.avg_blue_omission + 4).toFixed(2) + "）" : ""));
     } else if (k === "B") {
-      lines.push("平均遺漏 " + m.avg_red_omission + "（門檻 " + (1.6 * m.overall_avg_red_omission).toFixed(2) + "）");
+      // Margins from exact integer sums (metrics carry rounded averages):
+      // sum_omission = round(avg*6), total omission = round(overall*33).
+      var bThr = 1.6 * Math.round(m.overall_avg_red_omission * 33) / 33;
+      var bMargin = Math.round(m.avg_red_omission * 6) / 6 - bThr;
+      lines.push("平均遺漏 " + m.avg_red_omission + "（門檻 " + bThr.toFixed(3) + "，邊際 " + (bMargin >= 0 ? "+" : "") + bMargin.toFixed(3) + (bMargin < 0 ? "，未達門檻" : (bMargin < 0.5 ? "，貼線通過" : "")) + "）");
       lines.push("遺漏 Top8 入選 " + m.red_omission_top8_count + "（需 ≥2）");
       lines.push("三區 " + (m.zones || []).join("-") + "（每區 ≥1）");
-      lines.push("藍球遺漏 " + m.blue_omission + "（需 ≥75 百分位）");
+      lines.push("藍球遺漏 " + m.blue_omission + "（需 ≥75 百分位" + (st.blue_omission_p75 != null ? " " + st.blue_omission_p75 : "") + "）");
     } else if (k === "C") {
-      var margin = (m.avg_red_last50 - 1.25 * m.overall_avg_red_last50).toFixed(3);
-      lines.push("平均近50 " + m.avg_red_last50 + "（門檻 " + (1.25 * m.overall_avg_red_last50).toFixed(2) + "，邊際 +" + margin + (Math.abs(margin) < 0.5 ? "，貼線通過" : "") + "）");
+      // Exact margin: sum_last50/6 - 1.25*(300/33); rounded inputs gave
+      // +2.469 for 26146 where the exact margin is +2.470.
+      var cThr = 1.25 * 300 / 33;
+      var cMargin = Math.round(m.avg_red_last50 * 6) / 6 - cThr;
+      lines.push("平均近50 " + m.avg_red_last50 + "（門檻 " + cThr.toFixed(3) + "，邊際 " + (cMargin >= 0 ? "+" : "") + cMargin.toFixed(3) + (cMargin < 0 ? "，未達門檻" : (cMargin < 0.5 ? "，貼線通過" : "")) + "）");
       lines.push("近50 Top10 入選 " + m.red_last50_top10_count + "（需 ≥2）");
       lines.push("三區 " + (m.zones || []).join("-") + "（每區 ≥1）");
       lines.push("藍球近50 " + m.blue_last50 + "（需 ≥4）");
@@ -157,25 +169,44 @@
     esc(gen.based_on_latest_issue || "") + " 期，共 " + (gen.draws_used || st.draws || "") + " 期。</p></div>";
 
   var gbc = D.governance_baseline_check;
-  if (gbc) {
+  var gbcCurrent = gbc && String(gbc.pending_issue || gbc.pendingIssue || "") === String(D.pending_issue || "");
+  if (gbcCurrent) {
     picksHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
       "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong>（範圍：" + esc(gbc.scope || "") + "）</p>" +
       '<p class="muted">詳細檢視理由喺上面「揀號方法」嘅「結構檢視（開獎前基準）」卡。</p></div>';
+  } else {
+    // Stored baseline belongs to an older pending issue; show the current
+    // generation's own definition checks instead of a stale baseline.
+    var allPass = ["A", "B", "C", "D"].every(function (k) { return checks[k] && checks[k].pass; });
+    picksHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
+      "<p>第 " + esc(D.pending_issue || "") + " 期四組定義檢查" + (allPass ? "全部通過" : "有未通過項目，見各組明細") +
+      "；跨組 distinct 紅球 " + (cross.distinct_reds != null ? cross.distinct_reds : "—") + "（需 ≥20" +
+      (cross.distinct_reds === 20 ? "，啱啱達下限，屬觀察項" : "") + "）、最大兩兩重疊 " +
+      (cross.max_pairwise_red_overlap != null ? cross.max_pairwise_red_overlap : "—") + "（需 ≤1）。開獎後覆盤會再做完整結構檢視。</p></div>";
   }
 
   var prop = D.pending_direction_proposal;
   if (prop) {
-    picksHtml += '<div class="card proposal"><h2>優化建議（待你決定）</h2><p>' + esc(JSON.stringify(prop)) +
-      "</p><p>未經批准，維持現行版本。換唔換新方向？</p></div>";
+    var propLines = "";
+    if (typeof prop === "string") {
+      propLines = "<p>" + wk(esc(prop)) + "</p>";
+    } else {
+      propLines = '<ul class="check-list">' + Object.keys(prop).map(function (key) {
+        var v = prop[key];
+        return "<li>" + esc(key) + "：" + wk(esc(typeof v === "object" ? JSON.stringify(v) : v)) + "</li>";
+      }).join("") + "</ul>";
+    }
+    picksHtml += '<div class="card proposal"><h2>優化建議（待你決定）</h2>' + propLines +
+      "<p>未經批准，維持現行版本。換唔換新方向？</p></div>";
   }
 
   var def = D.definitions || {};
   var picksMethod = '<div class="card"><h2>四組點揀（框架定義）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p></div>";
-  if (gbc) {
+  if (gbcCurrent) {
     picksMethod += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
       "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + wk(esc(gbc.checked_at || "")) + "</p>" +
       "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
-      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
+      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + wk(esc(r)) + "</li>"; }).join("") + "</ul></div>";
   }
 
   var reviewHtml = "";
@@ -189,8 +220,9 @@
     }).join("");
     var src = (r.sources || []).map(function (s) { return esc(s.name || ""); }).filter(Boolean).join("、");
     var body = "<p>開獎號碼：</p>" + balls(r.winning_reds, r.winning_blue) + rows +
-      (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + esc(r.structural_conclusion) + "</p>" : "") +
-      "<p class='muted'>來源：" + src + " · 覆盤時間：" + wk(esc(r.reviewed_at || "")) + "</p>";
+      (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + wk(esc(r.structural_conclusion)) + "</p>" : "") +
+      (r.official_first_second_prize ? "<h3>官方獎級核實</h3><p>" + wk(esc(r.official_first_second_prize)) + "</p>" : "") +
+      "<p class='muted'>來源：" + wk(src) + " · 覆盤時間：" + wk(esc(r.reviewed_at || "")) + "</p>";
     if (ri === 0) {
       return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + wk(esc(r.draw_date || "")) + "）</h2>" + body + "</div>";
     }
@@ -198,17 +230,59 @@
   }).join("");
   var reviewListHtml = reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
 
+  // Cumulative vs theory with SE/z, split by framework version (mirrors the
+  // private tool). Theory per ticket: reds 36/33, blue 1/16, any prize
+  // 1/16 + (15/16)*P(reds>=5); red variance is hypergeometric.
+  var P_ANY = 1188988 / 17721088; // exact: blue hit, or reds>=4 without blue (5th tier at 4+0)
+  var VAR_RED = 6 * (6 / 33) * (27 / 33) * (27 / 32);
+  function cumRow(label, t, reds, blues, prizes) {
+    function zCell(obs, exp, se) {
+      if (!t || !se) return "—";
+      var z = (obs - exp) / se;
+      return (z >= 0 ? "+" : "") + z.toFixed(2);
+    }
+    var rExp = t * 36 / 33, rSe = Math.sqrt(t * VAR_RED);
+    var bExp = t / 16, bSe = Math.sqrt(t * (1 / 16) * (15 / 16));
+    var aExp = t * P_ANY, aSe = Math.sqrt(t * P_ANY * (1 - P_ANY));
+    return "<tr><td>" + label + "</td><td>" + t + "</td>" +
+      "<td>" + reds + "（期望 " + rExp.toFixed(2) + "，z " + zCell(reds, rExp, rSe) + "）</td>" +
+      "<td>" + blues + "（期望 " + bExp.toFixed(2) + "，z " + zCell(blues, bExp, bSe) + "）</td>" +
+      "<td>" + prizes + "（期望 " + aExp.toFixed(2) + "，z " + zCell(prizes, aExp, aSe) + "）</td></tr>";
+  }
+  var cumRows = "";
+  var cbv = D.cumulative_by_version || {};
+  Object.keys(cbv).sort().forEach(function (v) {
+    var c = cbv[v] || {};
+    cumRows += cumRow(esc(v) + "（" + (c.issues_reviewed || 0) + " 期）", c.tickets || 0, c.total_red_hits || 0, c.blue_hits || 0, c.any_prize_tickets || 0);
+  });
+  cumRows += cumRow("總累計（" + (cum.issues_reviewed || 0) + " 期）", cum.tickets || 0, cum.total_red_hits || 0, cum.blue_hits || 0, cum.any_prize_tickets || 0);
+  var stratHits = { A: 0, B: 0, C: 0, D: 0 };
+  (D.reviews || []).forEach(function (r) {
+    ["A", "B", "C", "D"].forEach(function (k) {
+      if (r.results && r.results[k]) stratHits[k] += r.results[k].red_hits || 0;
+    });
+  });
+  var stratRows = ["A", "B", "C", "D"].map(function (k) {
+    var t = (D.reviews || []).length;
+    var exp = t * 36 / 33, se = Math.sqrt(t * VAR_RED);
+    var z = se ? (stratHits[k] - exp) / se : 0;
+    return "<tr><td>" + names[k] + "</td><td>" + stratHits[k] + "</td><td>" + exp.toFixed(2) + "</td><td>" + (se ? (z >= 0 ? "+" : "") + z.toFixed(2) : "—") + "</td></tr>";
+  }).join("");
   var reviewCumHtml = '<div class="card"><h2>累計 vs 理論期望</h2><div class="big-stats">' +
     '<div class="stat"><div class="v">' + (cum.issues_reviewed || 0) + '</div><div class="k">已覆盤期數</div></div>' +
     '<div class="stat"><div class="v">' + (cum.total_red_hits || 0) + '</div><div class="k">紅球命中（期望 4.3636/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.blue_hits || 0) + '</div><div class="k">藍球命中（期望 0.25/期）</div></div>' +
     '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數（期望 0.268/期）</div></div>' +
-    "</div></div>";
+    "</div>" +
+    "<p>z 值即係實際同理論期望差幾多個標準誤：|z| 喺 2 以內即係同隨機期望冇明顯分別，唔構成改方向證據。版本分開計：ssq-v1 已於 26145 結束，ssq-v2 由 26146 起。</p>" +
+    '<div class="table-scroll"><table class="cum-table"><thead><tr><th>版本</th><th>注數</th><th>紅球命中</th><th>藍球命中</th><th>中獎注數</th></tr></thead><tbody>' + cumRows + "</tbody></table></div>" +
+    "<h3>逐組紅球命中</h3>" +
+    '<div class="table-scroll"><table class="cum-table"><thead><tr><th>組別</th><th>紅球命中</th><th>理論期望</th><th>z</th></tr></thead><tbody>' + stratRows + "</tbody></table></div></div>";
 
   var gov = D.governance || {};
   var reviewRules = '<div class="card"><h2>結構檢視管治</h2>' +
     "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
-    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持（變體改善要過多重測試修正門檻：試得越多變體，門檻越高，唔好將噪音當優化）、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
+    "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗；累計偏離持續超出噪音且回測支持（變體改善要過多重測試修正門檻：配對 z ≥ max(2, Bonferroni 門檻)，試嘅變體越多門檻越高，唔好將噪音當優化）；回測顯示實質、可重複嘅結構改善；D 熱門度用派彩校準後有明確分獎改善；數據、玩法或獎級規則變化令舊設定不再適用。未達門檻一律維持現行版本。</p></div>";
 
   reviewRules += '<div class="card"><h2>覆盤點做</h2><p>' + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
     "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + wk(esc(D.updated_at)) + "。</p></div>";
@@ -271,6 +345,48 @@
     var list = zd.map(function (c, i) { return { range: i + " 個", count: c }; });
     return "<h4>" + labels[zi] + "</h4>" + distBars(list);
   }).join("");
+  // Chi-square survival function (regularized upper incomplete gamma,
+  // Numerical Recipes series/continued fraction) for honest p-values.
+  function chiSf(x, k) {
+    var a = k / 2, xx = x / 2, i;
+    function gammln(z) {
+      var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+      var y = z, tmp = z + 5.5;
+      tmp -= (z + 0.5) * Math.log(tmp);
+      var ser = 1.000000000190015;
+      for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / z);
+    }
+    if (xx < a + 1) {
+      var ap = a, sum = 1 / a, del = sum;
+      for (i = 0; i < 1000; i++) {
+        ap += 1; del *= xx / ap; sum += del;
+        if (Math.abs(del) < Math.abs(sum) * 1e-14) break;
+      }
+      return 1 - sum * Math.exp(-xx + a * Math.log(xx) - gammln(a));
+    }
+    var tiny = 1e-300, b = xx + 1 - a, c = 1 / tiny, d = 1 / b, h = d;
+    for (i = 1; i < 1000; i++) {
+      var an = -i * (i - a);
+      b += 2; d = an * d + b;
+      if (Math.abs(d) < tiny) d = tiny;
+      c = b + an / c;
+      if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; var delta = d * c; h *= delta;
+      if (Math.abs(delta - 1) < 1e-14) break;
+    }
+    return Math.exp(-xx + a * Math.log(xx) - gammln(a)) * h;
+  }
+  function chiConclusion(rchi, bchi) {
+    // Alert thresholds mirror the private tool (approx. 0.1% tail).
+    var alert = rchi > 62.5 || bchi > 37.7;
+    var rp = chiSf(rchi, 32), bp = chiSf(bchi, 15);
+    var head = alert
+      ? "隨機性檢查結論：觸發警戒（紅球 χ² = " + rchi + "；藍球 χ² = " + bchi + "），分佈同隨機有明顯出入，要先查數據來源，唔作選號依據。"
+      : "隨機性檢查結論：未觸發警戒（紅球 χ² = " + rchi + "；藍球 χ² = " + bchi + "；警戒門檻紅 62.5／藍 37.7，約 0.1% 尾）。";
+    return "<p>" + head + "</p>" +
+      "<p>近似 p 值：紅球 " + rp.toFixed(3) + "、藍球 " + bp.toFixed(3) + "。紅球每期不重複抽取、33 個計數互相牽連，近似 p 值會誇大顯著性，所以只作一致性參考；數值貼近 5% 水平屬邊際，唔代表號碼有規律可跟。</p>";
+  }
   var statsOverview = '<div class="card"><h2>點睇呢啲數字</h2>' +
     "<p><strong>遺漏</strong>：嗰個號碼已經幾多期冇出過。遺漏長唔代表「到期」會出，每期獨立隨機。</p>" +
     "<p><strong>近50／近100</strong>：最近 50／100 期出過幾多次，睇近期熱唔熱。</p>" +
@@ -278,7 +394,7 @@
     "<p><strong>卡方檢定（χ²）</strong>：檢查號碼分佈係咪同完全隨機差唔多。「與隨機一致」即係熱冷偏差唔出奇，唔可以預測下一期。</p>" +
     "<p><strong>熱門度</strong>：估計幾多人會揀呢組號碼（例如生日號、幸運號）。熱門度低只係中獎時可能少啲人分，唔會提高中獎機會。</p></div>" +
     '<div class="card"><h2>隨機性一致性檢查（' + st.draws + ' 期）</h2>' +
-    "<p>隨機性檢查結論：與隨機一致（紅球 χ² = " + st.red_chi_square_df32 + "；藍球 χ² = " + st.blue_chi_square_df15 + "）。</p>" +
+    chiConclusion(st.red_chi_square_df32, st.blue_chi_square_df15) +
     "<p>和值平均 " + st.sum_mean + "、中位數 " + st.sum_median + "、常見範圍（P10–P90）" + st.sum_p10 + "–" + st.sum_p90 + "；跨度平均 " + st.span_mean + "；紅球平均遺漏 " + st.avg_red_omission + " 期。</p>" +
     '<div class="two-col"><div><h3>近50期較活躍紅球</h3>' +
     (st.red_last50_top6 || []).map(function (x) { return "<p>" + smallBall(x[0]) + " " + x[1] + " 次</p>"; }).join("") +
