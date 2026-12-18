@@ -89,7 +89,8 @@
   }
 
   // ---------- Tab 1: 下一期推介 / Tab 2: 覆盤 ----------
-  var picksHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>";
+  var picksHtml = '<div class="card honesty"><h2>先講清楚</h2><p>' + esc(D.honesty) + "</p></div>" +
+    '<p class="tab-intro">呢頁只睇下一期四組推介；過往每期成績喺「覆盤」頁，揀號方法喺「方法說明」頁。</p>';
   picksHtml += '<div class="card"><h2>第 ' + esc(D.pending_issue || "—") + " 期四組紙上組合 · " + esc(D.pending_date || "") + " 21:15 開獎</h2>";
   var searchInfo = (gen.generation && gen.generation.search) || gen.search || {};
   var candCounts = searchInfo.candidate_counts || {};
@@ -107,8 +108,9 @@
         "（" + Number(top.score).toFixed(4) + "）· 跨組成本 " + (s.cross_set_cost != null ? Number(s.cross_set_cost).toFixed(4) : "—") + "</li>";
     }
     return '<p class="set-name">' + names[k] + ' <span class="tag ' + (pass ? "ok" : "bad") + '">' + (pass ? "✓ 符合框架定義" : "✗ 未符合定義") + "</span></p>" +
-      balls(s.reds, s.blue) + checkLines(k) +
-      (extra ? '<ul class="check-list">' + extra + "</ul>" : "");
+      balls(s.reds, s.blue) +
+      '<details class="fold"><summary>點解揀呢組（合規檢查同框架分）</summary>' + checkLines(k) +
+      (extra ? '<ul class="check-list">' + extra + "</ul>" : "") + "</details>";
   }).join("");
   var genSeed = gen.seed_key || (gen.generation && gen.generation.seed_key);
   var genVer = gen.framework_version || (genSeed ? "ssq-v1" : "ssq-v2");
@@ -126,9 +128,8 @@
   var gbc = D.governance_baseline_check;
   if (gbc) {
     picksHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
-      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
-      "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
-      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
+      "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong>（範圍：" + esc(gbc.scope || "") + "）</p>" +
+      '<p class="muted">詳細檢視理由喺「覆盤」頁嘅「結構檢視（開獎前基準）」卡。</p></div>';
   }
 
   var prop = D.pending_direction_proposal;
@@ -137,9 +138,9 @@
       "</p><p>未經批准，維持現行版本。換唔換新方向？</p></div>";
   }
 
-  var reviewHtml = "";
+  var reviewHtml = '<p class="tab-intro">呢頁睇過往每期覆盤同累計成績；下一期推介喺「下一期推介」頁。</p>';
   // Reviews
-  var reviewsHtml = (D.reviews || []).slice().reverse().map(function (r) {
+  var reviewsHtml = (D.reviews || []).slice().reverse().map(function (r, ri) {
     var res = r.results || {};
     var rows = ["A", "B", "C", "D"].filter(function (k) { return res[k]; }).map(function (k) {
       var x = res[k];
@@ -147,10 +148,13 @@
         "、藍球" + (x.blue_hit ? "命中" : "未中") + "、" + (x.prize ? esc(x.prize) : "無獎") + "</p>" + balls(x.reds, x.blue, x.matched_reds);
     }).join("");
     var src = (r.sources || []).map(function (s) { return esc(s.name || ""); }).filter(Boolean).join("、");
-    return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</h2>" +
-      "<p>開獎號碼：</p>" + balls(r.winning_reds, r.winning_blue) + rows +
+    var body = "<p>開獎號碼：</p>" + balls(r.winning_reds, r.winning_blue) + rows +
       (r.structural_conclusion ? "<h3>結構檢視</h3><p>" + esc(r.structural_conclusion) + "</p>" : "") +
-      "<p class='muted'>來源：" + src + " · 覆盤時間：" + esc(r.reviewed_at || "") + "</p></div>";
+      "<p class='muted'>來源：" + src + " · 覆盤時間：" + esc(r.reviewed_at || "") + "</p>";
+    if (ri === 0) {
+      return '<div class="card"><h2>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</h2>" + body + "</div>";
+    }
+    return '<div class="card"><details class="fold"><summary>覆盤紀錄 — 第 ' + esc(r.issue || "") + " 期（" + esc(r.draw_date || "") + "）</summary>" + body + "</details></div>";
   }).join("");
   reviewHtml += reviewsHtml || '<div class="card"><h2>覆盤紀錄</h2><p>未有覆盤紀錄。</p></div>';
 
@@ -161,16 +165,25 @@
     '<div class="stat"><div class="v">' + (cum.any_prize_tickets || 0) + '</div><div class="k">中獎注數（期望 0.268/期）</div></div>' +
     "</div></div>";
 
+  if (gbc) {
+    reviewHtml += '<div class="card"><h2>結構檢視（開獎前基準）</h2>' +
+      "<p>範圍：" + esc(gbc.scope || "") + " · 檢視時間：" + esc(gbc.checked_at || "") + "</p>" +
+      "<p><strong>結論：" + esc(gbc.conclusion || "") + "</strong></p>" +
+      '<ul class="check-list">' + (gbc.reasons || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
+  }
+
   var gov = D.governance || {};
-  reviewHtml += '<div class="card"><h2>結構檢視管治</h2>' +
+  var methodHtml = '<p class="tab-intro">呢頁講揀號方法同覆盤規則；想睇號碼去「下一期推介」頁，想睇成績去「覆盤」頁。</p>';
+  methodHtml += '<div class="card"><h2>結構檢視管治</h2>' +
     "<p>已批准版本：" + esc(gov.approved_framework_version || "ssq-v2") + "（26146 起；26145 及之前為 ssq-v1）。每次覆盤自動檢視各組結構，檢視優化需要或更好方向；有建議會清楚說明原因再問換唔換，唔自行改版，沉默唔等於批准。</p>" +
     "<p>深檢視間隔：每 " + esc(gov.deep_review_every_reviewed_issues || 20) + " 期。證據門檻：定義合規失敗、累計偏離持續超出噪音且回測支持、回測實質可重複改善、數據或規則變化令舊設定不適用。</p></div>";
 
   var def = D.definitions || {};
-  reviewHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
+  methodHtml += '<div class="card"><h2>框架定義（SSQ v2）</h2><p>' + esc(def.sets) + "</p><p>" + esc(def.generation || "") + "</p><p>" + esc(def.review) + "</p><p>" + esc(def.theory) + "</p>" +
     "<p class='muted'>公開版數據由覆盤排程更新，上次更新：" + esc(D.updated_at) + "。</p></div>";
+  document.getElementById("method-content").innerHTML = methodHtml;
 
-  reviewHtml += '<div class="card"><h2>最近 30 期</h2>' + (D.recent30 || []).map(function (d) {
+  var recent30Html = '<div class="card"><h2>最近 30 期開獎</h2>' + (D.recent30 || []).map(function (d) {
     return '<div class="recent-row"><span class="recent-meta">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</span>" +
       '<span class="recent-balls">' + (d.reds || []).map(function (n) { return smallBall(n); }).join("") + smallBall(d.blue, true) + "</span></div>";
   }).join("") + "</div>";
@@ -245,7 +258,7 @@
     '<div class="card"><h2>紅球配對共現（最高 12 對）</h2><div class="pair-grid">' +
     (st.pairs_top12 || []).map(function (x) {
       return '<div class="pair-cell">' + smallBall(x.pair[0]) + smallBall(x.pair[1]) + " " + x.count + " 次</div>";
-    }).join("") + "</div><p class='muted'>共現次數高只係隨機波動，唔構成選號優勢。</p></div>";
+    }).join("") + "</div><p class='muted'>共現次數高只係隨機波動，唔構成選號優勢。</p></div>" + recent30Html;
   function wireSort(btnId, tableId, items, blue) {
     var box = document.getElementById(btnId);
     if (!box) return;

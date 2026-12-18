@@ -121,3 +121,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
   .bar-val.wide { flex: 1 1 100%; text-align: left; padding-left: 2.8rem; }
   .table-scroll table { min-width: 480px; font-size: .85rem; }
 }
+
+.tab-intro{color:var(--muted,#666);font-size:.92em;margin:4px 2px 12px}
+details.fold{margin-top:6px}
+details.fold summary{cursor:pointer;color:#1a56db;font-size:.92em;padding:4px 0}
+details.fold summary:hover{text-decoration:underline}
