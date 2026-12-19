@@ -1,9 +1,9 @@
 # 雙色球量化分析系統 | SSQ Analytics
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-jay-hkg.github.io/ssq-analytics/)
+[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-quant-hk.github.io/ssq-analytics/)
 
-**網站（即時睇）**：https://ai-jay-hkg.github.io/ssq-analytics/
+**網站（即時睇）**：https://ai-quant-hk.github.io/ssq-analytics/
 
 中國福利彩票雙色球分析框架公開版：每期四組紙上推介（均衡／遺漏／近熱／避熱門），
 開獎後逐組覆盤、累計命中對理論值量度，方向變更要證據達門檻先提出。
@@ -40,8 +40,8 @@
 
 ## 相關項目
 
-- [香港賽馬量化分析系統](https://ai-jay-hkg.github.io/hk-racing-analytics/) — 賽前分析、臨場版、逐場覆盤
-- [香港六合彩量化分析系統](https://ai-jay-hkg.github.io/hk-marksix-analytics/) — 六合彩四組推介＋七字複式，逐期覆盤
+- [香港賽馬量化分析系統](https://ai-quant-hk.github.io/hk-racing-analytics/) — 賽前分析、臨場版、逐場覆盤
+- [香港六合彩量化分析系統](https://ai-quant-hk.github.io/hk-marksix-analytics/) — 六合彩四組推介＋七字複式，逐期覆盤
 
 ## English
 
