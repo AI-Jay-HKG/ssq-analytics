@@ -251,7 +251,7 @@
   }
   var cumRows = "";
   var cbv = D.cumulative_by_version || {};
-  Object.keys(cbv).sort().forEach(function (v) {
+  Object.keys(cbv).sort().reverse().forEach(function (v) {
     var c = cbv[v] || {};
     cumRows += cumRow(esc(v) + "（" + (c.issues_reviewed || 0) + " 期）", c.tickets || 0, c.total_red_hits || 0, c.blue_hits || 0, c.any_prize_tickets || 0);
   });
@@ -583,8 +583,8 @@
         "<p>命中差距喺噪音範圍（配對差 z −0.80），兩版中獎期望冇可靠分別，唔聲稱 v2 中獎機會高啲；v2 價值係號碼名副其實係框架最高分、重跑必得同一答案、冇生成失敗。</p></div>";
     })();
   subPages("backtest-content", [
-    { label: "v1 回測", intro: "舊抽樣版 300 期回測：四組表現同理論值對照。", html: btV1 },
-    { label: "v2 對比", intro: "現行評分版同 v1 嘅 300 期配對比較。", html: btV2 || '<div class="card"><p>未有 v2 對照數據。</p></div>' }
+    { label: "v2 對比", intro: "現行評分版同 v1 嘅 300 期配對比較。", html: btV2 || '<div class="card"><p>未有 v2 對照數據。</p></div>' },
+    { label: "v1 回測", intro: "舊抽樣版 300 期回測：四組表現同理論值對照。", html: btV1 }
   ]);
 
   // ---------- Tab 5: 對獎預算 ----------
